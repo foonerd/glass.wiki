@@ -1,0 +1,34 @@
+# Contracts
+
+Glass reads these. It does not rename them in the first cut. A change here is its own migration.
+
+## Meter FIFO
+
+| | |
+| --- | --- |
+| Path | `/tmp/myfifo` |
+| Record | 4 bytes |
+| Layout | Left `u16` little-endian, then right `u16` little-endian |
+| Reader rule | Drain the pipe and keep the latest record |
+
+## Spectrum FIFO
+
+| | |
+| --- | --- |
+| Path | `/tmp/myfifosa` |
+| Record | `4 × bin_count` bytes |
+| Layout | One `i32` little-endian per bin, in order |
+| Writer | The ALSA scope writes one bin per `write` |
+| Reader rule | Drain the pipe and keep the latest whole record |
+
+`bin_count` comes from the scope configuration. The scaffold `Bins` vector is that record, scaled later inside `plot`.
+
+## Process boundary
+
+The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.
+
+Skins and fonts stay files. `SkinDesc` names them. `expose` opens the image files.
+
+## Out of this contract
+
+Peppy OS, the rescaler, and the legacy bookworm meter and spectrum plugins are not part of Glass.
