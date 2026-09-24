@@ -5,7 +5,7 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.4.0**. Further work stays on **0.4.z** until a cut is delivered for testing on a Volumio display. Do not open 0.5.0 for an internal step. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is **0.4.1**. Further work stays on **0.4.z** until a cut is delivered for testing on a Volumio display. Do not open 0.5.0 for an internal step. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
 
 A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
 
