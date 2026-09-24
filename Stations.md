@@ -22,7 +22,7 @@ The player binary polls the local FIFO and player events. `glass-remote` polls U
 
 ## plot
 
-`step(skin, input) -> Scene`. Pure. The scaffold scene carries the skin name, whether levels are present, and the bin count. Angles, bar heights, and layers replace those fields as skins land.
+`step(skin, input) -> Scene`. Pure. `left` and `right` are fractions of `meter_max`. Each bar is a fraction of `spectrum_max`. Both are clamped to 0..1.
 
 ## expose
 

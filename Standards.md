@@ -5,7 +5,7 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.0.1**. It is the initial cut. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is **0.1.0**. `0.0.1` was the initial scaffold. `0.1.0` is the first player that reads the installed FIFOs and produces a scene. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
 
 A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
 

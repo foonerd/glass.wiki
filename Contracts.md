@@ -21,7 +21,7 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 | Writer | The ALSA scope writes one bin per `write` |
 | Reader rule | Drain the pipe and keep the latest whole record |
 
-`bin_count` comes from the scope configuration. The scaffold `Bins` vector is that record, scaled later inside `plot`.
+`bin_count` defaults to 20, matching the Volumio ALSA template. A bin equal to `spectrum_max` (100) is a full bar. `plot` turns the raw values into fractions.
 
 ## Process boundary
 
