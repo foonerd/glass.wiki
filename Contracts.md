@@ -27,6 +27,10 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 `[current] frame.rate` in the plugin `config.txt`. The UI allows 10 through 60. Missing file or key is 30. The player sleeps `1 / frame.rate` between steps.
 
+## Theme size
+
+`meter.folder` is `WIDTHxHEIGHT` plus optional text. That is the frame size. `screen.width` and `screen.height` override it when both are set. The background file is `bgr.filename` in `meters.txt`, or `screen.bgr` when the meter sets one. `random` and `list` use the first meter in the file. The picture is copied at its own size and is not scaled.
+
 ## Process boundary
 
 The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.

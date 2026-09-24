@@ -5,7 +5,7 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.2.0**. `0.0.1` was the initial scaffold. `0.1.0` reads the installed FIFOs and writes a PPM. `0.2.0` uploads that frame when `DISPLAY` is set. `--headless` skips the window. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is **0.3.0**. `0.2.0` uploads the frame when `DISPLAY` is set. `0.3.0` sizes that frame from the selected theme folder and copies the theme background. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
 
 A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
 
