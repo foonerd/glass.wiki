@@ -30,10 +30,10 @@ The player binary polls the local FIFO and player events. `glass-remote` polls U
 
 ## pane
 
-`show(frame)` uploads one frame to the display. `publish(scene)` sends a scene onward. No pixels on the publish path.
+`Surface::open` starts SDL2 and opens one window when `DISPLAY` is set. `plugin/run_glass.sh` exports `SDL_VIDEODRIVER=x11` when the X socket exists, and on x64 sets `SDL_RENDER_DRIVER=x11`, `SDL_FRAMEBUFFER_ACCELERATION=0`, and `_X11_NO_MITSHM=1` before exec. `Surface::show` uploads one RGBA frame. `--headless` does not open the window and does not raster, unless `--output` is also set. `write_ppm` writes that same frame as an RGB PPM. `publish(scene)` sends a scene onward. No pixels on the publish path.
 
 ## Binaries
 
-`bins/glass` runs poll, then `step`. It calls `raster` and `show` only when a window is open. It calls `publish` only when it is serving a remote.
+`bins/glass` runs poll, then `step`. It rasters when a window is open or `--output` is set. It calls `publish` only when it is serving a remote.
 
-`bins/glass-remote` runs poll, `step`, `raster`, and `show`.
+`bins/glass-remote` runs poll, `step`, and `raster`. It does not open a window.

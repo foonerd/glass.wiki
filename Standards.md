@@ -5,7 +5,7 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.1.0**. `0.0.1` was the initial scaffold. `0.1.0` is the first player that reads the installed FIFOs and produces a scene. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is **0.2.0**. `0.0.1` was the initial scaffold. `0.1.0` reads the installed FIFOs and writes a PPM. `0.2.0` uploads that frame when `DISPLAY` is set. `--headless` skips the window. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
 
 A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
 
@@ -54,6 +54,7 @@ While the version is `0.x`, a breaking change still uses that footer so the chan
 | `0.0.1` | Initial. The line exists. It does not read a FIFO or draw. |
 | `0.0.z` | Further cuts while the line is still initial. Any change may break. Bump the patch for each cut that is tagged. |
 | `0.1.0` | First usable player: it reads the installed FIFO and produces a scene. |
+| `0.2.0` | The frame is uploaded with SDL2 on `DISPLAY=:0`. |
 | `0.y.0` | A breaking change after `0.1.0`, or a new usable slice. |
 | `0.y.z` | A fix that does not break the scene or the FIFO reader. |
 | `1.0.0` | The FIFO records, the `Scene`, and the player binary behavior are frozen for the plugin. |

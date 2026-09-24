@@ -23,6 +23,10 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 `bin_count` defaults to 20, matching the Volumio ALSA template. A bin equal to `spectrum_max` (100) is a full bar. `plot` turns the raw values into fractions.
 
+## Frame rate
+
+`[current] frame.rate` in the plugin `config.txt`. The UI allows 10 through 60. Missing file or key is 30. The player sleeps `1 / frame.rate` between steps.
+
 ## Process boundary
 
 The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.
