@@ -51,7 +51,13 @@ Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.col
 
 The player reports the art location in its state. A location that starts with `/` is a path the player serves on `localhost:3000`; anything else is fetched as given. The answer must carry an image content type. `intake` fetches in the background with a three second limit and keeps the bytes under the temp directory, keyed by the location; a picture fetched earlier for the same location is reused.
 
-The meter places the picture with `albumart.pos` as `x,y` and `albumart.dimension` as `w,h`. Both are required. The picture is decoded by content and stretched to `w` by `h`, drawn over the screen picture and under the meter face. `albumart.mask` and `albumart.border` are not read.
+The meter places the picture with `albumart.pos` as `x,y` and `albumart.dimension` as `w,h`. Both are required. The picture is decoded by content and stretched to `w` by `h`, drawn over the screen picture and under the meter face. `albumart.mask` names a picture in the theme folder; it is stretched to the box and its white is cut away, its black kept. `albumart.border` is a width in pixels drawn inside the box in `font.color`.
+
+## Type area
+
+`playinfo.type.pos` places the area. `playinfo.type.dimension` is its box; `1,1`, zero or absent means no box, which only text mode accepts. `playinfo.type.mode` is `icon`, `text` or `both`; the meter's value wins over the player's `[current]` value, and the default is `icon`. `playinfo.type.align` is `left`, `center` or `right` inside a box, default `center`. `playinfo.type.color` colours the label and tints an SVG icon, and defaults to `font.color`. `playinfo.type.fontsize` sets the label size; absent, it is the samplerate size, or inside a box the smaller of that and `0.45 × height`, at least 10. The label uses the samplerate font style.
+
+The key is the reported track type in lower case with spaces as underscores, `dsf` as `dsd`, cut at the first character outside `a-z`, `0-9` and `_`, then the aliases the player uses (`webradio` is `radio`, `tidal_connect` is `tidal`, and so on). The icon is `format-icons/<key>.png` then `.svg` in the theme folder, then `<key>.svg` beside the player's handlers, then Volumio's stock set, matched ignoring case. An SVG is rendered with resvg fitted inside the box and tinted with the type colour; a PNG keeps its colours. Without an icon the label is drawn: proper case for known services, upper case otherwise. In `both` mode the icon sits on the left in a square of the box's shorter side and the label three pixels to its right.
 
 ## Process boundary
 
