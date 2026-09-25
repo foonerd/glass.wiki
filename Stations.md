@@ -20,6 +20,8 @@ Shared types. No I/O.
 
 The player binary polls the local FIFO and player events. `glass-remote` polls UDP. Both implement `Source`.
 
+`PipeSource` fills `Input.metadata` with the player's title, artist and album. It asks the player once a second over HTTP (`/api/v1/getState` on localhost) and reuses the answer for the frames in between. `PipeSource::without_player()` never asks, for tests and recordings on a host without a player.
+
 ## plot
 
 `step(skin, input) -> Scene`. Pure. `left` and `right` are fractions of `meter_max`. Each bar is a fraction of `spectrum_max`. Both are clamped to 0..1.
