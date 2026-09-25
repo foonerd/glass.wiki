@@ -5,7 +5,7 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.4.1**. Further work stays on **0.4.z** until a cut is delivered for testing on a Volumio display. Do not open 0.5.0 for an internal step. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is **0.4.4**. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
 
 A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
 
@@ -53,11 +53,11 @@ While the version is `0.x`, a breaking change still uses that footer so the chan
 | --- | --- |
 | `0.0.1` | Initial. The line exists. It does not read a FIFO or draw. |
 | `0.0.z` | Further cuts while the line is still initial. Any change may break. Bump the patch for each cut that is tagged. |
-| `0.4.0` | Theme background and the meter indicator. Not yet a delivered test. |
-| `0.4.z` | Every further cut until a slice can be judged on a Volumio display. Do not open 0.5.0 for an internal step. |
-| `0.5.0` | The first cut that is delivered for testing: the selected theme, live meters, on the glass. |
+| `0.4.0` | Theme background and the meter indicator. |
+| `0.4.z` | Every further cut, including the ones delivered for testing on a Volumio display. |
+| `0.5.0` | Reserved for a major functional change, for example the plugin running Glass as its engine, or the first touch controls. |
 | `1.0.0` | The FIFO records, the `Scene`, and the player binary behavior are frozen for the plugin. |
 
-Until that delivered test, the patch number moves. The minor number stays at 4.
+The patch number moves with every cut. The minor number moves only for a major functional change.
 
 `CHANGELOG.md` has one section per version. The section heading is the date of the tag, `## [0.0.1] - 2026-09-24`.
