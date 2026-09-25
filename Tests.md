@@ -31,6 +31,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 | `glass --theme ... --meter ... --output /tmp/frame.png` | Every frame written as a PNG, for a still of a moving meter. |
 | `glass --fps 60 --theme ... --meter ...` | The same meter at 60 frames a second for one run; the player's own `frame.rate` stays. Pair with `GLASS_PROFILE=1` to see whether a frame fits its 16.7 ms. |
 | `glass --threads 1 --theme ... --meter ...` | Paint every frame on one thread (or on `N`). Without the flag a frame takes from one thread up to one a core as it needs; the profile line's `painters` field shows how many it settled on. |
+| `GLASS_PROFILE=1 glass ...` | Besides the timings, the profile line says how much of the frame the last frames painted and in how many boxes: a still player paints nothing, a needle meter a few percent, a turning record its own box. |
 
 `--settle` covers the fade in, the level ramp, the album art fetch and the fanart answer; make it longer for themes that fetch art over the network on a slow link. Snapshots are the frame as rendered, alpha included, at the theme's size. Copy them off the device with `scp` (quote names with spaces) or look at them in the browser through the player's own file share.
 
