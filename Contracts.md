@@ -45,7 +45,21 @@ Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`;
 | `playinfo.samplerate.pos` | `samplerate bitdepth` as the player reports them | `light` |
 | `time.remaining.pos` | `mm:ss` left in the track, red in the last ten seconds, absent when the source has no length | `digi` |
 
-Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold` and `font.size.digi`, with the player's defaults 30, 35, 40 and 40. `playinfo.maxwidth` clips the title, artist and album lines. Text does not scroll.
+Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white; the samplerate line takes `playinfo.type.color` first. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic` and `font.size.digi`, with the player's defaults 30, 35, 40, the regular size, and 40. The style word `italic` uses `font.italic`, or `PeppyFont-Italic.ttf` beside the player's handlers, and falls back to the regular face.
+
+### Boxes, alignment and scrolling
+
+Every title, artist, album and next line has a box: its own `playinfo.<field>.maxwidth`, else `playinfo.maxwidth`, else the width left on screen from its position minus 20 pixels, or six tenths of the screen when the lines are centred. `playinfo.align` is `left` (default), `center` or `right` and places a text that fits; the legacy `playinfo.center = True` means centred. A text wider than its box moves: it runs to its end, pauses 400 ms, and comes back, drawn at the box's left edge minus its offset and clipped to the box.
+
+Speed comes from the player's `[current] scrolling.mode`: `default` is 40 pixels a second everywhere; `custom` takes `scrolling.speed.title`, `.artist` and `.album`; otherwise the meter's `playinfo.scrolling.speed.title`, `.artist`, `.album`, then its `playinfo.scrolling.speed`, then 40.
+
+### Next track
+
+`playinfo.next.title.pos`, `playinfo.next.artist.pos` and `playinfo.next.album.pos` show the track after the current one in the player's queue, each with its own colour and maxwidth, in the regular style unless the position says otherwise. The queue is read once a second only when a meter uses them.
+
+### Ticker
+
+`playinfo.ticker = True` adds one line at `playinfo.ticker.pos`: artist, title and album, non-empty parts only, joined by `playinfo.ticker.separator` (default ` · `) with `playinfo.ticker.space_between` spaces on each side, then `Next: Artist - Title` when `playinfo.ticker.append_next` is set and a next track exists, then `playinfo.ticker.end_spaces` spaces (default 8). Three copies of that segment loop without a pause in `playinfo.ticker.direction`, `rtl` (default) or `ltr`, at `playinfo.ticker.speed` or the meter's scrolling speed. `playinfo.ticker.maxwidth` is always capped to the visible width from the position. `playinfo.ticker.color` defaults to the title colour. `playinfo.ticker.replace = True` hides the separate title, artist, album and next lines. Values are trimmed as the player's parser trims them, so spacing around the separator comes from `space_between`.
 
 ## Album art
 
