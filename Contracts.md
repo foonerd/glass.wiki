@@ -126,9 +126,19 @@ The set is asked for when the artist changes, and asked again on every track cha
 
 A `merge` crossfades the old picture out and the new one in over the transition length. A `fade` takes the old one out over the first half and the new one in over the second, or the new one in alone when there is no old picture. The length is at least 50 ms.
 
+## Turntable
+
+`rotation.quality` in the player's `[current]` paces turning pictures: `low`, `medium` (default) and `high` are the engine's presets, and `custom` takes `rotation.fps` and applies `rotation.speed` as a multiplier to every turning speed; the presets multiply by one. `reel.direction` is the default turning direction, `cw` or `ccw`.
+
+A record is `vinyl.filename` with `vinyl.center`, the point it turns about; `vinyl.pos` is kept for themes that set it; `vinyl.dimension` stretches the picture first; `vinyl.direction` overrides the default. `vinyl.filename` is a theme picture, or `album,theme` to prefer the file `album` from the playing track's folder with `theme` as the fallback (`,theme` is the theme alone). The record turns at `albumart.rotation.speed` turns a minute while the player plays, while a stop is only a transition, and while the tonearm moves; when playback stops it slows to a halt over the tonearm's lift time (a second and a half without a tonearm) with an ease-out. A meter with a tonearm and no record but a reel turns that reel as the record, at `reel.rotation.speed` when the art speed is not set.
+
+`albumart.rotation = True` turns the album art with the record, on the record's centre (its own centre when there is no record), at `albumart.rotation.speed`. Turning art is cut to the ellipse of its box when it has no `albumart.mask`; a spindle of radius 5 and a ring of radius a tenth of the box (at least 3) are drawn on the centre in `font.color`, and `albumart.border` becomes a round border.
+
+A tonearm is `tonearm.filename` with `tonearm.pivot.image` (the pivot inside the picture) placed on `tonearm.pivot.screen`; the picture is drawn unturned at 0 degrees and positive angles turn it counter-clockwise, so `-90` points down. It rests at `tonearm.angle.rest`, drops onto the record over `tonearm.drop.duration` seconds to the angle the track's progress gives between `tonearm.angle.start` and `tonearm.angle.end`, follows the progress, and lifts back over `tonearm.lift.duration` when playback stops, when less than a second and a half remains, or when the progress jumps by more than two degrees, in which case it drops again where the track now is. Moves ease out. Progress is the position over the track's length; a source without a length keeps the arm at rest.
+
 ## Drawing order
 
-From the bottom: the screen picture, the meter face, the album art, background folder layers, background fanart, the needles or bars, the spectrum, the texts and the time, the type area, overlay folder layers, overlay fanart, and the meter foreground last.
+From the bottom: the screen picture, the meter face, the record, the album art, background folder layers, background fanart, the needles or bars, the spectrum, the texts and the time, the tonearm, the type area, overlay folder layers, overlay fanart, and the meter foreground last.
 
 ## Type area
 
