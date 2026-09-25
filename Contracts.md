@@ -172,7 +172,9 @@ The key is the reported track type in lower case with spaces as underscores, `ds
 
 ## Process boundary
 
-The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.
+The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin: `run_glass.sh` sets up the display the way the plugin's own launcher does and starts `glass`.
+
+While a window is open, `glass` creates the run flag `/tmp/peppyrunning` (mode 777) as it starts and removes it as it leaves. The plugin stops the player by removing the flag: `glass` checks it twice a second and leaves within half a second, fading out first when it faded in. A finger or a mouse button lifted on the window ends the player when the theme sets `exit.on.touch` or `stop.display.on.touch`; before leaving it writes `1` into the file named by the `PEPPY_USER_DISMISS_FILE` environment variable, which the launcher sets, but only while the run flag still stands, so the plugin can tell a person's dismiss from its own stop and re-arm its timeout. Closing the window from outside ends the player without the marker. `position.type = center` (default) centres the frame in the window; any other value puts its top left at `position.x`, `position.y`. The pointer is hidden.
 
 Skins and fonts stay files. `SkinDesc` names them. `expose` opens the image files.
 
