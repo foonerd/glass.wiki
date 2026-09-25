@@ -136,9 +136,19 @@ A record is `vinyl.filename` with `vinyl.center`, the point it turns about; `vin
 
 A tonearm is `tonearm.filename` with `tonearm.pivot.image` (the pivot inside the picture) placed on `tonearm.pivot.screen`; the picture is drawn unturned at 0 degrees and positive angles turn it counter-clockwise, so `-90` points down. It rests at `tonearm.angle.rest`, drops onto the record over `tonearm.drop.duration` seconds to the angle the track's progress gives between `tonearm.angle.start` and `tonearm.angle.end`, follows the progress, and lifts back over `tonearm.lift.duration` when playback stops, when less than a second and a half remains, or when the progress jumps by more than two degrees, in which case it drops again where the track now is. Moves ease out. Progress is the position over the track's length; a source without a length keeps the arm at rest.
 
+## Cassette
+
+A meter with a reel centre and no tonearm or record is a cassette. `reel.left.filename` and `reel.right.filename` are theme pictures, or `album,theme` to prefer the file `album` from the playing track's folder, scaled to the theme picture's size, with `theme` as the fallback; `reel.left.center` and `reel.right.center` are the points they turn about, and `reel.left.pos` and `reel.right.pos` are kept for themes that set them. Both reels turn at `reel.rotation.speed` turns a minute while the player plays or a stop is only a transition, in `reel.direction` from the meter, else from the player's `[current]`, default `ccw`. Under `rotation.quality = custom`, `spool.left.speed` and `spool.right.speed` from the player scale each reel; the presets scale by one.
+
+`spool.adaptive` in the meter, else in the player's `[current]`, makes the reels follow the tape: with counter-clockwise reels the left one is the supply, turning at half speed when the tape starts and one and a half times at the end, and the right one the take-up, the other way round; clockwise reels swap the roles. The factor moves with the playback progress.
+
+## Queue mode
+
+`queue.mode = queue` in the player's `[current]` makes progress run over the whole queue: the lengths of the tracks before the playing one plus its position, over the sum of every track's length, with the time left measured to the end of the queue. The queue is read from the player every ten seconds. Track progress applies when the queue is empty or has no length, when the playing track has no length, or when the source is a stream (`volatile`). Reels and the tonearm follow this progress.
+
 ## Drawing order
 
-From the bottom: the screen picture, the meter face, the record, the album art, background folder layers, background fanart, the needles or bars, the spectrum, the texts and the time, the tonearm, the type area, overlay folder layers, overlay fanart, and the meter foreground last.
+From the bottom: the screen picture, the meter face, the reels, the record, the album art, background folder layers, background fanart, the needles or bars, the spectrum, the texts and the time, the tonearm, the type area, overlay folder layers, overlay fanart, and the meter foreground last.
 
 ## Type area
 
