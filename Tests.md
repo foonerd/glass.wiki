@@ -16,7 +16,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 
 ## Profiling
 
-`GLASS_PROFILE=1 glass` prints a line every 60 frames with the average time of one frame's parts in microseconds: the pipe and player poll, the plot step, the raster with its stages (the base copy, the layers under the meters, the meters, the spectrum, the texts, the tonearm and indicators, the foreground and fade), and the upload to the window. Compare runs on the same device, theme and frame rate. A Raspberry Pi 5 with a 32-bit system at 1280 by 720 and 30 frames a second sits near 5 ms a frame and 10 percent of one core.
+`GLASS_PROFILE=1 glass` prints a line every 60 frames with the average time of one frame's parts in microseconds: the pipe and player poll, the plot step, the raster with its stages (the base copy, the layers under the meters, the meters, the spectrum, the texts, the tonearm and indicators, the foreground and fade), and the upload to the window. Compare runs on the same device, theme and frame rate. A Raspberry Pi 5 with a 32-bit system at 1280 by 720 sits near 5 ms a frame and 10 percent of one core on a meter theme at 30 frames a second, and near 12 ms a frame and 41 percent on a turntable theme with a turning record and tonearm at 60 frames a second.
 
 ## Reviewing themes on a player
 
@@ -29,6 +29,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 | `glass --theme 1280x720_custom_3 --meter random --interval 10` | Every meter of the theme in random order, ten seconds each. A comma list plays in order. |
 | `glass --headless --theme 1280x720_custom_3 --snapshot /tmp/snap --settle 4` | Each meter of the theme for four seconds, then `/tmp/snap/1280x720_custom_3/<meter>.png` of the settled frame, and leaves. Add `--meter a,b` for a subset. Without `--headless` the window shows the walk too. |
 | `glass --theme ... --meter ... --output /tmp/frame.png` | Every frame written as a PNG, for a still of a moving meter. |
+| `glass --fps 60 --theme ... --meter ...` | The same meter at 60 frames a second for one run; the player's own `frame.rate` stays. Pair with `GLASS_PROFILE=1` to see whether a frame fits its 16.7 ms. |
 
 `--settle` covers the fade in, the level ramp, the album art fetch and the fanart answer; make it longer for themes that fetch art over the network on a slow link. Snapshots are the frame as rendered, alpha included, at the theme's size. Copy them off the device with `scp` (quote names with spaces) or look at them in the browser through the player's own file share.
 
