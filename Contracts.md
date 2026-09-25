@@ -118,9 +118,17 @@ A meter may show up to five pictures from the playing track's folder, `folderlay
 
 `scale` is `fit` (default: kept in proportion and centred in the box) or `stretch`. `border` is a width in pixels drawn inside the box in `font.color`, only when a picture is shown. `zorder` is `overlay` (default) or `background`.
 
+## Artist fanart
+
+A meter offers a fanart slot with `fanart.pos` (`x,y`) and `fanart.dimension` (`w,h`); `fanart.scale` is `fit` (default) or `stretch`, `fanart.zorder` `background` (default) or `overlay`. Whether anything shows is the player's decision: Glass asks the player's `peppy_screensaver_artistfanart` endpoint (`POST /api/v1/pluginEndpoint` with the artist and the track location) and gets the picture references, the interval in milliseconds, the transition (`none`, `fade`, `merge`), its length, and the order (`sequential`, `random`). A reference is a path under `/data/plugins`; when that file is missing it is fetched through `/albumart?sectionimage=` instead.
+
+The set is asked for when the artist changes, and asked again on every track change and whenever the interval has passed since the last advance; an answer with a different set restarts the show, an answer with the same set moves it one picture on. Sequential order takes the next picture round the set; random order takes any other picture. The starting picture and the time of the last advance are remembered per artist and set for as long as the player runs, and a new artist with no memory starts at the first picture, or at random in random order. The first picture of a new set fades or merges in from what is below.
+
+A `merge` crossfades the old picture out and the new one in over the transition length. A `fade` takes the old one out over the first half and the new one in over the second, or the new one in alone when there is no old picture. The length is at least 50 ms.
+
 ## Drawing order
 
-From the bottom: the screen picture, the meter face, the album art, background folder layers, the needles or bars, the spectrum, the texts and the time, the type area, overlay folder layers, and the meter foreground last.
+From the bottom: the screen picture, the meter face, the album art, background folder layers, background fanart, the needles or bars, the spectrum, the texts and the time, the type area, overlay folder layers, overlay fanart, and the meter foreground last.
 
 ## Type area
 
