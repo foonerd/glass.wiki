@@ -47,6 +47,12 @@ Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`;
 
 Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold` and `font.size.digi`, with the player's defaults 30, 35, 40 and 40. `playinfo.maxwidth` clips the title, artist and album lines. Text does not scroll.
 
+## Album art
+
+The player reports the art location in its state. A location that starts with `/` is a path the player serves on `localhost:3000`; anything else is fetched as given. The answer must carry an image content type. `intake` fetches in the background with a three second limit and keeps the bytes under the temp directory, keyed by the location; a picture fetched earlier for the same location is reused.
+
+The meter places the picture with `albumart.pos` as `x,y` and `albumart.dimension` as `w,h`. Both are required. The picture is decoded by content and stretched to `w` by `h`, drawn over the screen picture and under the meter face. `albumart.mask` and `albumart.border` are not read.
+
 ## Process boundary
 
 The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.
