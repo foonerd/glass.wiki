@@ -35,6 +35,25 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 `[current] meter` names one section of `meters.txt`, or is `random`, or a comma list of sections. `random` draws every section of the file once before starting over; a list cycles in order. The meter changes after `random.meter.interval` seconds (default 60), or with the next title when `random.change.title` is true, in which case the timer does not run. A change reloads the meter's pictures, fonts and text motion. `meter.visible = False` in a section that sets `config.extend = True` hides the needles.
 
+## Meter types
+
+`meter.type` in the meter section is `circular` or `linear`; `channels` is 2 (default) or 1. Every origin below is offset by `meter.x` and `meter.y`, and may lie off screen.
+
+A circular meter turns the `indicator.filename` picture about an origin: `left.origin.x/y` and `right.origin.x/y`, or `mono.origin.x/y` for one channel showing the mono level. The picture's bottom centre sits on the origin and its centre `distance` pixels along the needle. The angle is `start + (stop − start) × level`, positive degrees to the left of vertical. `left.start.angle`, `left.stop.angle`, `right.start.angle` and `right.stop.angle` give a channel its own pair; when the shared `start.angle` and `stop.angle` are absent, the left pair stands in. `left.needle.flip` and `right.needle.flip` mirror that channel's picture before it turns. `steps.per.degree` is not used: the needle turns to the exact angle.
+
+A linear meter shows the picture as a bar. Its steps are `position.regular` of `step.width.regular` pixels, then `position.overload` of `step.width.overload`; a level reaches step `floor(level × (regular + overload + 1))`, and the bar is that step's width in pixels, at least one. The channel origins are `left.x/y` and `right.x/y`, or `mono.x/y` for one channel. `direction` says which end of the picture shows and where it is anchored:
+
+| Direction | Left channel | Right channel |
+| --- | --- | --- |
+| `left-right` (default) | the first `w` columns, at the origin | same |
+| `right-left` | the last `w` columns, ending at the picture's right edge | same |
+| `bottom-top` | the last `w` rows, ending at the picture's bottom edge | same |
+| `top-bottom` | the first `w` rows, at the origin | same |
+| `edges-center` | the first `w` columns, at the origin | the last `w` columns, ending at the origin when `flip.right.x` is set, else starting at it |
+| `center-edges` | the last `w` columns, ending at the origin | the first `w` columns, at the origin |
+
+`indicator.type = single` draws the whole picture moved by `w` pixels along the direction instead. `flip.left.x` and `flip.right.x` mirror a channel's picture. `meter.visible = False` under `config.extend` draws no level at all.
+
 ## Level conditioning
 
 `[data.source]` in the plugin `config.txt` shapes the pipe levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
