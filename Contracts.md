@@ -31,6 +31,22 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 `meter.folder` is `WIDTHxHEIGHT` plus optional text. That is the frame size. `screen.width` and `screen.height` override it when both are set. The background file is `bgr.filename` in `meters.txt`, or `screen.bgr` when the meter sets one. `random` and `list` use the first meter in the file. The picture is copied at its own size and is not scaled.
 
+## Theme text
+
+Fonts come from `[current]` in the plugin `config.txt`: `font.path` joined with `font.light`, `font.regular` and `font.bold`. The clock font is `font.digi` when set, otherwise `DSEG7Classic-Italic.ttf` in the `fonts` directory beside the player's handlers.
+
+Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the em box sits at `y`.
+
+| Key | Text | Default style |
+| --- | --- | --- |
+| `playinfo.title.pos` | Title | `bold` |
+| `playinfo.artist.pos` | Artist, or `Artist - Album` when the meter has no album line | `light` |
+| `playinfo.album.pos` | Album on its own line | `light` |
+| `playinfo.samplerate.pos` | `samplerate bitdepth` as the player reports them | `light` |
+| `time.remaining.pos` | `mm:ss` left in the track, red in the last ten seconds, absent when the source has no length | `digi` |
+
+Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold` and `font.size.digi`, with the player's defaults 30, 35, 40 and 40. `playinfo.maxwidth` clips the title, artist and album lines. Text does not scroll.
+
 ## Process boundary
 
 The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin. The binary it will start is `glass`.
