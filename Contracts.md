@@ -112,6 +112,16 @@ The player reports the art location in its state. A location that starts with `/
 
 The meter places the picture with `albumart.pos` as `x,y` and `albumart.dimension` as `w,h`. Both are required. The picture is decoded by content and stretched to `w` by `h`, drawn over the screen picture and under the meter face. `albumart.mask` names a picture in the theme folder; it is stretched to the box and its white is cut away, its black kept. `albumart.border` is a width in pixels drawn inside the box in `font.color`.
 
+## Folder layers
+
+A meter may show up to five pictures from the playing track's folder, `folderlayer.1.*` to `folderlayer.5.*`, plus the legacy `folderlayer.*` when `folderlayer.enabled = True`. A layer exists when it has `pos` (`x,y`) and `dimension` (`w,h`). `files` lists names to try in order, default `back.png, Back.png, back.jpg, Back.jpg, logo.png, Logo.png`; a name with a slash, a `..`, or an extension other than png, jpg, jpeg, gif or webp is skipped. The track's folder is its location as the player reports it, without a leading `music-library/` or `mnt/`, under `/mnt`; the first file that exists is shown and the folder is looked up again only when the track's folder changes. A source that is not a file shows nothing.
+
+`scale` is `fit` (default: kept in proportion and centred in the box) or `stretch`. `border` is a width in pixels drawn inside the box in `font.color`, only when a picture is shown. `zorder` is `overlay` (default) or `background`.
+
+## Drawing order
+
+From the bottom: the screen picture, the meter face, the album art, background folder layers, the needles or bars, the spectrum, the texts and the time, the type area, overlay folder layers, and the meter foreground last.
+
 ## Type area
 
 `playinfo.type.pos` places the area. `playinfo.type.dimension` is its box; `1,1`, zero or absent means no box, which only text mode accepts. `playinfo.type.mode` is `icon`, `text` or `both`; the meter's value wins over the player's `[current]` value, and the default is `icon`. `playinfo.type.align` is `left`, `center` or `right` inside a box, default `center`. `playinfo.type.color` colours the label and tints an SVG icon, and defaults to `font.color`. `playinfo.type.fontsize` sets the label size; absent, it is the samplerate size, or inside a box the smaller of that and `0.45 × height`, at least 10. The label uses the samplerate font style.
