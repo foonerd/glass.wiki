@@ -29,7 +29,15 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 ## Theme size
 
-`meter.folder` is `WIDTHxHEIGHT` plus optional text. That is the frame size. `screen.width` and `screen.height` override it when both are set. The background file is `bgr.filename` in `meters.txt`, or `screen.bgr` when the meter sets one. `random` and `list` use the first meter in the file. The picture is copied at its own size and is not scaled.
+`meter.folder` is `WIDTHxHEIGHT` plus optional text. That is the frame size. `screen.width` and `screen.height` override it when both are set. The background file is `bgr.filename` in `meters.txt`, or `screen.bgr` when the meter sets one. The picture is copied at its own size and is not scaled.
+
+## Meter selection
+
+`[current] meter` names one section of `meters.txt`, or is `random`, or a comma list of sections. `random` draws every section of the file once before starting over; a list cycles in order. The meter changes after `random.meter.interval` seconds (default 60), or with the next title when `random.change.title` is true, in which case the timer does not run. A change reloads the meter's pictures, fonts and text motion. `meter.visible = False` in a section that sets `config.extend = True` hides the needles.
+
+## Level conditioning
+
+`[data.source]` in the plugin `config.txt` shapes the pipe levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
 
 ## Theme text
 
@@ -44,8 +52,18 @@ Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`;
 | `playinfo.album.pos` | Album on its own line | `light` |
 | `playinfo.samplerate.pos` | `samplerate bitdepth` as the player reports them | `light` |
 | `time.remaining.pos` | `mm:ss` left in the track, red in the last ten seconds, absent when the source has no length | `digi` |
+| `time.elapsed.pos` | `mm:ss` played | `digi` |
+| `time.total.pos` | `mm:ss` of the track's length | `digi` |
 
-Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white; the samplerate line takes `playinfo.type.color` first. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic` and `font.size.digi`, with the player's defaults 30, 35, 40, the regular size, and 40. The style word `italic` uses `font.italic`, or `PeppyFont-Italic.ttf` beside the player's handlers, and falls back to the regular face.
+Colours are `playinfo.title.color`, `playinfo.artist.color`, `playinfo.album.color`, `playinfo.samplerate.color` and `time.remaining.color`, falling back to `font.color`, then white; the samplerate line takes `playinfo.type.color` first. `time.elapsed.color` and `time.total.color` fall back to the remaining colour. Sizes are `font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic` and `font.size.digi`, with the player's defaults 30, 35, 40, the regular size, and 40. The style word `italic` uses `font.italic`, or `PeppyFont-Italic.ttf` beside the player's handlers, and falls back to the regular face.
+
+### Time
+
+The remaining time is the track's length minus the whole seconds played, truncated; `218.051` with `4.356` played shows `03:34`. Position advances once a second between the player's reports while the status is `play`. Elapsed is the whole seconds played, total the whole seconds of length.
+
+A time field's style word is `digi` or absent for the clock font, `light` or `bold` for those text fonts, and any other word for the regular font. In the clock style, `time.<field>.font` names a font file of its own, found as an absolute path, then inside the theme folder, then under `font.path`, and falling back to the clock font, and `time.<field>.fontsize` sets its size, default `font.size.digi`. In a text style the field uses that style's size.
+
+While the player keeps the display up after a pause, it writes `/tmp/peppy_persist` as `seconds:start_ms:mode`. With mode `countdown` and a status other than `play`, the remaining field shows the seconds left of that period in orange (`242,165,0`); with `freeze` or no file it shows the track time. The file is read once a second with the player state.
 
 ### Boxes, alignment and scrolling
 
