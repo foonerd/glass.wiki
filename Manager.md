@@ -13,17 +13,23 @@ The page is `plugin/manager/manage.html`, one file with no framework. It reads t
 - **Backups.** The settings backups: create, restore, delete.
 - **Status.** The plugin's version and binary, whether the display is up, the theme on show and its rotation, the player's state as the channel saw it last and the displays connected to it, the audio rings in `/dev/shm`, the catalog, the free space in the player's internal storage, and the manager's own address.
 
-Installs, uploads and removals run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
+- **Upgrades.** The status tab shows the installed version and the latest release on GitHub (checked at most once a day, or on demand). When the release is newer, one press upgrades: the plugin zip is downloaded and checked against the digest the release carries, a settings backup named `before-<version>` is written, the installed plugin is kept as a zip under `/data/INTERNAL/glass/upgrade/`, the meter and spectrum configurations are snapshotted, the player's own plugin manager replaces the plugin and runs its install script (the settings in `/data/configuration` stay), the configurations go back, and the player's backend restarts so the new code loads. Music keeps playing through the restart. The page follows the job, waits for the new version to answer, and reloads. The kept version can be put back the same way, from the same tab.
+
+Installs, uploads, removals and upgrades run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
 
 ## Files on the player
 
-```
+```text
 /data/INTERNAL/glass/
   catalog/index.json      the index as last fetched, with its ETag
   catalog/installed.json  what was installed from the catalog, by name and checksum
   catalog/thumbs/         catalog thumbnails as they were looked at
   catalog/downloads/      zips while they install (empty otherwise)
   previews/<theme>/       <meter>.png and <meter>.thumb.png, with a stamp
+  upgrade/latest.json     the latest release as last checked
+  upgrade/state.json      the kept version and the last upgrade's outcome
+  upgrade/previous-<v>.zip  the plugin as it was before the last upgrade
+  upgrade/config/         the meter and spectrum configurations across an upgrade
 ```
 
 Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the manager belong to the player's user.
@@ -33,7 +39,7 @@ Themes land in the trees the display reads, `base.folder` of the meter and spect
 Every route is under `/api` and answers JSON. An error is `{ "error": "<code>", "message": "..." }` with a 4xx or 5xx status; a code that starts with `GLASS.` is the key of one of the plugin's strings.
 
 | Route | What it does |
-|---|---|
+| --- | --- |
 | `GET /` | The page. |
 | `GET /api/i18n?lang=xx` | The plugin's strings in a language, English behind them. |
 | `GET /api/status` | The status page's data. |
@@ -54,6 +60,10 @@ Every route is under `/api` and answers JSON. An error is `{ "error": "<code>", 
 | `POST /api/artwork/clear-cache` | Clear the cached fanart pictures. |
 | `GET /api/settings`, `POST /api/settings` | `themeTagRules`, `doNotDeleteThemes`. |
 | `GET /api/backups`, `POST /api/backups`, `POST /api/backups/:name/restore`, `DELETE /api/backups/:name` | The settings backups. |
+| `GET /api/update` | The installed version, the latest release (version, notes, size, digest), whether it is newer, the kept previous version, the last upgrade's outcome. Reads GitHub when the last look is older than a day. |
+| `POST /api/update/check` | Read the latest release now. |
+| `POST /api/update/install` | Upgrade to the latest release; answers 202 with the job (`downloading`, `verifying`, `backing-up`, `applying`, `restarting`). The backend restarts a few seconds after `restarting`; the job is gone with it, and `GET /api/status` answers with the new version once it is up. |
+| `POST /api/update/rollback` | Put the kept previous version back, the same way. |
 
 A folder name is one the display accepts: letters, digits, spaces, dots, underscores, brackets, plus and hyphens, starting with a letter or digit. Anything else is refused with `bad-folder`.
 
