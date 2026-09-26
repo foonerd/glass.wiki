@@ -25,7 +25,7 @@ Glass reads these. It does not rename them in the first cut. A change here is it
 
 ## Frame rate
 
-`[current] frame.rate` in the plugin `config.txt`. The UI allows 10 through 60. Missing file or key is 30. The player sleeps `1 / frame.rate` between steps.
+`[current] frame.rate` in the plugin's `config/meter.txt`. The UI allows 10 through 60. Missing file or key is 30. The player sleeps `1 / frame.rate` between steps.
 
 ## Theme size
 
@@ -64,11 +64,11 @@ In a section, `spectrum.x` and `spectrum.y` place the box on screen, and everyth
 
 ## Level conditioning
 
-`[data.source]` in the plugin `config.txt` shapes the pipe levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
+`[data.source]` in the plugin's `config/meter.txt` shapes the pipe levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
 
 ## Theme text
 
-Fonts come from `[current]` in the plugin `config.txt`: `font.path` joined with `font.light`, `font.regular` and `font.bold`. The clock font is `font.digi` when set, otherwise `DSEG7Classic-Italic.ttf` in the `fonts` directory beside the player's handlers.
+Fonts come from `[current]` in the plugin's `config/meter.txt`: `font.path` joined with `font.light`, `font.regular` and `font.bold`. The clock font is `font.digi` when set, otherwise `DSEG7Classic-Italic.ttf` in the `fonts` directory beside the player's handlers.
 
 Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the em box sits at `y`.
 
@@ -90,7 +90,7 @@ The remaining time is the track's length minus the whole seconds played, truncat
 
 A time field's style word is `digi` or absent for the clock font, `light` or `bold` for those text fonts, and any other word for the regular font. In the clock style, `time.<field>.font` names a font file of its own, found as an absolute path, then inside the theme folder, then under `font.path`, and falling back to the clock font, and `time.<field>.fontsize` sets its size, default `font.size.digi`. In a text style the field uses that style's size.
 
-While the player keeps the display up after a pause, it writes `/tmp/peppy_persist` as `seconds:start_ms:mode`. With mode `countdown` and a status other than `play`, the remaining field shows the seconds left of that period in orange (`242,165,0`); with `freeze` or no file it shows the track time. The file is read once a second with the player state.
+While the player keeps the display up after a pause, it writes `/tmp/glass_persist` as `seconds:start_ms:mode`. With mode `countdown` and a status other than `play`, the remaining field shows the seconds left of that period in orange (`242,165,0`); with `freeze` or no file it shows the track time. The file is read once a second with the player state.
 
 ### Boxes, alignment and scrolling
 
@@ -120,7 +120,7 @@ A meter may show up to five pictures from the playing track's folder, `folderlay
 
 ## Artist fanart
 
-A meter offers a fanart slot with `fanart.pos` (`x,y`) and `fanart.dimension` (`w,h`); `fanart.scale` is `fit` (default) or `stretch`, `fanart.zorder` `background` (default) or `overlay`. Whether anything shows is the player's decision: Glass asks the player's `peppy_screensaver_artistfanart` endpoint (`POST /api/v1/pluginEndpoint` with the artist and the track location) and gets the picture references, the interval in milliseconds, the transition (`none`, `fade`, `merge`), its length, and the order (`sequential`, `random`). A reference is a path under `/data/plugins`; when that file is missing it is fetched through `/albumart?sectionimage=` instead.
+A meter offers a fanart slot with `fanart.pos` (`x,y`) and `fanart.dimension` (`w,h`); `fanart.scale` is `fit` (default) or `stretch`, `fanart.zorder` `background` (default) or `overlay`. Whether anything shows is the player's decision: Glass asks the player's `glass_artistfanart` endpoint (`POST /api/v1/pluginEndpoint` with the artist and the track location) and gets the picture references, the interval in milliseconds, the transition (`none`, `fade`, `merge`), its length, and the order (`sequential`, `random`). A reference is a path under `/data/plugins`; when that file is missing it is fetched through `/albumart?sectionimage=` instead.
 
 The set is asked for when the artist changes, and asked again on every track change and whenever the interval has passed since the last advance; an answer with a different set restarts the show, an answer with the same set moves it one picture on. Sequential order takes the next picture round the set; random order takes any other picture. The starting picture and the time of the last advance are remembered per artist and set for as long as the player runs, and a new artist with no memory starts at the first picture, or at random in random order. The first picture of a new set fades or merges in from what is below.
 
@@ -172,9 +172,9 @@ The key is the reported track type in lower case with spaces as underscores, `ds
 
 ## Process boundary
 
-The Volumio plugin is the process that starts and stops the player binary. `plugin/` in the glass repo is the slot for that plugin: `run_glass.sh` sets up the display the way the plugin's own launcher does and starts `glass`.
+The Volumio plugin is the process that starts and stops the player binary. It lives in `plugin/` in the glass repo and is packaged by `scripts/package.sh`; `run_glass.sh` sets up the display and starts `glass` with `GLASS_HOME` pointing at the plugin's directory. Under that home the binary reads `config/meter.txt` and `config/spectrum.txt`, and finds the clock font and the fallback face in `fonts` and the player's icon set in `format-icons`. `GLASS_CONFIG` names another meter configuration for a review; its spectrum configuration, fonts and icons are found from it the same way.
 
-While a window is open, `glass` creates the run flag `/tmp/peppyrunning` (mode 777) as it starts and removes it as it leaves. The plugin stops the player by removing the flag: `glass` checks it twice a second and leaves within half a second, fading out first when it faded in. A finger or a mouse button lifted on the window ends the player when the theme sets `exit.on.touch` or `stop.display.on.touch`; before leaving it writes `1` into the file named by the `PEPPY_USER_DISMISS_FILE` environment variable, which the launcher sets, but only while the run flag still stands, so the plugin can tell a person's dismiss from its own stop and re-arm its timeout. Closing the window from outside ends the player without the marker. `position.type = center` (default) centres the frame in the window; any other value puts its top left at `position.x`, `position.y`. The pointer is hidden.
+While a window is open, `glass` creates the run flag `/tmp/glass_running` (mode 777) as it starts and removes it as it leaves. The plugin stops the player by removing the flag: `glass` checks it twice a second and leaves within half a second, fading out first when it faded in. A finger or a mouse button lifted on the window ends the player when the theme sets `exit.on.touch` or `stop.display.on.touch`; before leaving it writes `1` into the file named by the `GLASS_DISMISS_FILE` environment variable, which the launcher sets, but only while the run flag still stands, so the plugin can tell a person's dismiss from its own stop and re-arm its timeout. Closing the window from outside ends the player without the marker. `position.type = center` (default) centres the frame in the window; any other value puts its top left at `position.x`, `position.y`. The pointer is hidden.
 
 Skins and fonts stay files. `SkinDesc` names them. `expose` opens the image files.
 
