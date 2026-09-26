@@ -2,26 +2,9 @@
 
 Glass reads these. It does not rename them in the first cut. A change here is its own migration.
 
-## Meter FIFO
+## Levels and spectrum
 
-| | |
-| --- | --- |
-| Path | `/tmp/myfifo` |
-| Record | 4 bytes |
-| Layout | Left `u16` little-endian, then right `u16` little-endian |
-| Reader rule | Drain the pipe and keep the latest record |
-
-## Spectrum FIFO
-
-| | |
-| --- | --- |
-| Path | `/tmp/myfifosa` |
-| Record | `4 × bin_count` bytes |
-| Layout | One `i32` little-endian per bin, in order |
-| Writer | The ALSA scope writes one bin per `write` |
-| Reader rule | Drain the pipe and keep the latest whole record |
-
-`bin_count` defaults to 20, matching the Volumio ALSA template. A bin equal to `spectrum_max` (100) is a full bar. `plot` turns the raw values into fractions.
+The display reads the tap's ring, described under The tap below: the peak of each channel and the raw spectrum, a hop at a time. From those it makes what a theme expects. The level falls no faster than 500 ms from full scale to nothing, as the old scope had it, then goes through the conditioning below. The theme's bins are cut from the raw spectrum on the old logarithmic mapping of the two channels' average, smoothed at 60 percent against the last value, and squeezed with a logarithm onto the theme's `max.value`. A ring that has not been written for half a second reads as silence, so the needles fall when the player stops; a ring gone for three seconds is looked for again once a second.
 
 ## Frame rate
 
@@ -64,7 +47,7 @@ In a section, `spectrum.x` and `spectrum.y` place the box on screen, and everyth
 
 ## Level conditioning
 
-`[data.source]` in the plugin's `config/meter.txt` shapes the pipe levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
+`[data.source]` in the plugin's `config/meter.txt` shapes the tap's levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 … 3 dB onto 0 … 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
 
 ## Theme text
 
