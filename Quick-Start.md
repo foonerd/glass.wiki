@@ -22,16 +22,17 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 
 ## Install
 
-1. Download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases).
-2. Copy it to the player and install it from the command line, as the `volumio` user:
+1. Download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases), and copy it to the player's home directory, with `scp` or a USB stick.
+2. Install it from the command line, as the `volumio` user. The zip stays outside the folder it is unpacked into:
 
 ```sh
 ssh volumio@volumio.local
 mkdir glass && cd glass
-# copy glass-<version>.zip here, with scp or a USB stick, then:
-miniunzip glass-<version>.zip
+miniunzip ../glass-<version>.zip
 volumio plugin install
 ```
+
+Answer yes to Volumio's warning about plugins installed by hand. `volumio plugin install` compresses the folder it is run in and moves the result to its staging place; a second zip inside the folder makes that move fail with `mv: target '/tmp/plugins/glass.zip': No such file or directory`, which is why the zip is unpacked from the parent directory.
 
 3. In Volumio, open Settings, Plugins, Installed Plugins, and turn Glass on. If the player asks to restart, restart it: the audio tap joins the sound path at start.
 
