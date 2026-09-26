@@ -15,21 +15,34 @@ A player with no screen of its own, a headless box in a rack, sets its display t
 ## Running a remote
 
 ```text
-glass --remote hanger.local            # a player by name or address
-glass --remote discover                # listen ten seconds for players' beacons and take the first
-glass --remote hanger.local --name Kitchen --cache /var/lib/glass-remote
-glass --remote 192.168.1.20 --manager-port 5590   # a player whose manager port was moved
+glass --remote                         # as the remote's settings say; a first start shows where the settings page is
+glass --remote hanger.local            # add this player and show it
+glass --remote discover                # listen ten seconds for players' beacons and add the first
+glass --remote --settings              # the settings page in a browser, of the remote already running or of this one
+glass --remote 192.168.1.20 --manager-port 5590 --name Kitchen --cache /var/lib/glass-remote --config /etc/glass-remote.json
 ```
 
-A player named by hand is asked, through its manager, which ports it uses, so ports moved on the Remotes tab are found; when the manager does not answer the defaults are used and said. A player found by its beacon carries its ports in the beacon.
+A remote is set up on a page of its own, served by the same `glass` process on port 5583 (`page_port` in its configuration) at `http://<remote>:5583/`, and reachable from any browser on the network; the manager's Remotes tab links to it. The page holds:
 
-On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is, and draws. When the player's theme changes, the channel says so and the remote starts itself again with the new theme. A touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`.
+- **Players.** The players this remote knows, by name and address, with one on show; a player is found on the network (its beacon, six seconds of listening) or typed as a host name or address with its manager port. A player named by hand is asked, through its manager, which ports it uses, so ports moved on the Remotes tab are found.
+- **Theme.** Follow the player: its theme and meter as it shows them, the remote starting its session again when the player's theme changes. Or an own theme: one of the player's installed themes, kept whatever the player shows, with this remote's own meter rotation (all at random, a list, or one meter, on a timer of 15 to 1000 seconds or with the title). The theme's files come from the player either way.
+- **Display.** Full screen (the theme fitted to the screen, keeping its shape, or pixel for pixel, centred), a window, or a frameless window at a fixed position; a frame rate of the remote's own, else the player's. Escape or Q closes the window.
+- **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched.
+- **This remote.** Its name, as the player's manager lists it, and the page's port.
+
+A change applies while the display runs: the session starts again in the same process with the new settings, and the window stays up when its mode has not changed. The configuration is `$XDG_CONFIG_HOME/glass-remote/config.json` (`~/.config/glass-remote/config.json`; `%APPDATA%\glass-remote\config.json` on Windows), or the file `--config` names; `--remote HOST` and `--remote discover` add to it and `--name` sets the name in it. When no player is set, or the player cannot be reached, or its theme cannot be brought, the window says so and where the page is, and tries again every five seconds.
+
+On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, with the theme, meter and rotation as the page says, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is and where its page is, and draws. A touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`. Starting a second remote on a machine where one runs opens nothing: it says where the running one's page is, and with `--settings` opens it.
 
 Every other switch of `glass` applies: `--headless`, `--output`, `--fps`, `--meter`, `--theme` (a theme the remote has in its home).
 
+### Installing on Linux
+
+The release archives hold `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same.
+
 ## The manager's Remotes tab
 
-Lists the remotes connected to the channel (name, address, release, screen, since when) and those receiving frames (with the count sent), the ports, and whether the frames daemon runs.
+Lists the remotes connected to the channel (name, address, release, screen, since when, and a link to each one's settings page) and those receiving frames (with the count sent), the ports, and whether the frames daemon runs.
 
 ## The wire, protocol 1
 
@@ -80,8 +93,10 @@ A remote talks to the address the beacon came from. A beacon with another protoc
 The [[Contracts]] page's channel, line for line, on the channel port. Two lines are added. Up, once after connecting, from a remote:
 
 ```json
-{"kind":"hello","remote":{"id":"kitchen-pi","name":"Kitchen","release":"0.7.0","screen":[1280,720]}}
+{"kind":"hello","remote":{"id":"kitchen-pi","name":"Kitchen","page":"http://192.168.1.31:5583/","release":"0.7.3","screen":[1280,720]}}
 ```
+
+`page` is the remote's settings page, left out when it serves none.
 
 Down, when the configuration changes:
 
@@ -104,6 +119,10 @@ Down, when the configuration changes:
 
 `glass-serve` is the frames daemon, started by the plugin as the player's user: `glass-serve --port 5580 --rate 60 --status /tmp/glass_serve.json`. It reads the live ring the way the display does, keeps the subscriber table, sends the frames, and writes its subscribers and the ring's state to the status file every two seconds. The plugin starts it again five seconds after it leaves.
 
+## The remote's page API
+
+The page's routes, on the remote's own port, answer JSON: `GET /api/state` (the configuration, the status: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the page's address), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the player's installed themes with their meters, from its manager).
+
 ## What is not there yet
 
-Vinyl and folder pictures from the album folder, and a theme assigned per remote from the manager, come with 0.7.1. Windows and Android builds come after.
+Vinyl and folder pictures from the album folder come next in 0.7.x. Windows and Android builds come after.
