@@ -10,7 +10,8 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 | --- | --- |
 | [[Quick-Start]] | Install Glass, choose a theme, set it up. The entry point. |
 | [[Settings]] | Every setting on the plugin's page. |
-| [[Manager]] | The manager's tabs and its API. |
+| [[Manager]] | The manager's tabs. |
+| [[Manager-API]] | Every route of the manager: parameters, answers, errors. |
 | [[Artwork]] | Album art, folder pictures and the artist fanart slideshow: where pictures come from. |
 | [[Catalog]] | Installing themes from the community collection, and contributing. |
 | [[Backups]] | Keeping settings, and moving them between players. |

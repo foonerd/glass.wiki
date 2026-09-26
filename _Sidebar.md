@@ -4,6 +4,7 @@
 - [[Quick-Start]]
 - [[Settings]]
 - [[Manager]]
+- [[Manager-API]]
 - [[Artwork]]
 - [[Catalog]]
 - [[Backups]]

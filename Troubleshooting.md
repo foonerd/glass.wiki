@@ -86,6 +86,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | The remote finds no player | Serving is off on the player's Remotes tab, or the remote is on another network, where the beacon does not reach: add the player by name or address on the remote's settings page. |
 | The remote shows the theme but nothing moves | The Remotes tab lists the remote as connected but not receiving frames: UDP to the frames port (5580) is blocked between the two machines, or the player's port was moved and the remote was started before it asked the manager. |
 | Needles flying about on the remote while the player is smooth | A remote or a player older than 0.7.4. Upgrade both. |
+| The remote stops moving after a track change while the player goes on | A remote or a player older than 0.7.6: the daemon numbered its packets by the ring, which starts again with every stream. Upgrade either; both is best. |
 | The remote does not follow a theme change | The remote is set to a theme of its own; or its channel is down, which the Remotes tab shows. Since 0.7.5 a remote hears the configuration on every connection. |
 | The remote's settings page does not open | It is served on port 5583 of the remote's machine, not the player's; the first screen names the address. |
 

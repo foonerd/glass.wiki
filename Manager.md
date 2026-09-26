@@ -52,38 +52,7 @@ Themes land in the trees the display reads, `base.folder` of the meter and spect
 
 ## The API
 
-Every route is under `/api` and answers JSON. An error is `{ "error": "<code>", "message": "..." }` with a 4xx or 5xx status; a code that starts with `GLASS.` is the key of one of the plugin's strings.
-
-| Route | What it does |
-| --- | --- |
-| `GET /` | The page. |
-| `GET /api/i18n?lang=xx` | The plugin's strings in a language, English behind them. |
-| `GET /api/status` | The status page's data. |
-| `GET /api/themes` | The installed themes: folder, meters, spectra, size, whether on show, preview state (`none`, `stale`, `fresh`, `queued`, `rendering`), the catalog entry it came from. |
-| `POST /api/themes/:folder/activate` | Put the theme on show. |
-| `DELETE /api/themes/:folder` | Remove the theme from both trees. |
-| `GET /api/themes/:folder/previews` | The rendered meters with their picture URLs. |
-| `POST /api/themes/:folder/render` | Draw the previews unless fresh; `{ "force": true }` draws again, `{ "wait": true }` answers when done. |
-| `GET /api/themes/:folder/preview/:meter[?thumb=1]` | A rendered picture. |
-| `GET /api/meter`, `POST /api/meter` | The rotation of the theme on show: `mode` (`random`, `list`, `single`), `names`, `onTitle`, `interval` (15 to 1000 s). |
-| `GET /api/catalog` | The catalog with each entry's state (`absent`, `installed`, `update`, `present`); fetches the index when none is kept. |
-| `POST /api/catalog/refresh` | Fetch the index again. |
-| `GET /api/catalog/thumb/:name` | An entry's thumbnail, cached. |
-| `POST /api/catalog/install` | `{ "name": "..." }` starts an install; answers 202 with the job. |
-| `POST /api/upload?name=file.zip` | The zip as the request body starts an install; answers 202 with the job. |
-| `GET /api/jobs`, `GET /api/jobs/:id` | Jobs: `state` (`queued`, `downloading`, `checking`, `unpacking`, `rendering`, `done`, `failed`), `progress`, `folders`, `error`. |
-| `GET /api/artwork`, `POST /api/artwork` | The fanart settings. |
-| `POST /api/artwork/clear-cache` | Clear the cached fanart pictures. |
-| `GET /api/settings`, `POST /api/settings` | `themeTagRules`, `doNotDeleteThemes`. |
-| `GET /api/backups`, `POST /api/backups`, `POST /api/backups/:name/restore`, `DELETE /api/backups/:name` | The settings backups. |
-| `GET /api/backups/:name/download` | The backup as `glass-backup-<name>.zip`: `manifest.json`, `config.json`, `peppymeter_config.txt`, `spectrum_config.txt`. |
-| `POST /api/backups/upload?name=file.zip` | The zip as the request body becomes a backup; the four files may sit at the zip root or under one folder. Refused with `bad-backup` when they are not all there, or with the plugin's backup error codes when they do not parse. |
-| `GET /api/update` | The installed version, the latest release (version, notes, size, digest), whether it is newer, the kept previous version, the last upgrade's outcome. Reads GitHub when the last look is older than a day. |
-| `POST /api/update/check` | Read the latest release now. |
-| `POST /api/update/install` | Upgrade to the latest release; answers 202 with the job (`downloading`, `verifying`, `backing-up`, `applying`, `restarting`). The backend restarts a few seconds after `restarting`; the job is gone with it, and `GET /api/status` answers with the new version once it is up. |
-| `POST /api/update/rollback` | Put the kept previous version back, the same way. |
-
-A folder name is one the display accepts: letters, digits, spaces, dots, underscores, brackets, plus and hyphens, starting with a letter or digit. Anything else is refused with `bad-folder`.
+Every tab works through routes under `/api`, and so can anything else on the network. The [[Manager-API]] page has each route with its parameters, its answer and its errors.
 
 ## Theme zips
 

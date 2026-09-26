@@ -89,7 +89,7 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 | 4 | u8 | protocol, 1 |
 | 5 | u8 | flags: bit 0, one-bit audio (the bins are density levels) |
 | 6 | u16 | N, the number of bins |
-| 8 | u32 | seq, wrapping |
+| 8 | u32 | seq: the daemon's own count of datagrams, wrapping; not the ring's, which starts again with every stream |
 | 12 | u64 | the player's monotonic time, ns |
 | 20 | u32 | rate, Hz |
 | 24 | u8 | channels |
@@ -101,7 +101,7 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 
 N is 1024 for the tap's 2048-point FFT: 1068 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bins' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as a frame whose two spectra are that average, which is what the display mixes them to.
 
-When the player's ring goes quiet the daemon sends one frame of silence, which a remote takes as a stop; a remote that hears nothing for half a second shows silence anyway. A remote times its meter decay by the players' stamps on the packets, the time between two at the stream's rate, so a dropped datagram lengthens the decay of the next rather than losing it; the frames field stands in for the first packet and when the stamps are out of order.
+When the player's ring goes quiet the daemon sends one frame of silence, which a remote takes as a stop; a remote that hears nothing for half a second shows silence anyway. A remote times its meter decay by the players' stamps on the packets, the time between two at the stream's rate, so a dropped datagram lengthens the decay of the next rather than losing it; the frames field stands in for the first packet and when the stamps are out of order. A remote orders packets by those stamps too, the count breaking a tie, so a daemon that numbered by the ring still feeds it across a track change.
 
 ### Subscribe (UDP, remote to player, to the frames port)
 
