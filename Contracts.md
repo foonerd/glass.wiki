@@ -178,6 +178,14 @@ While a window is open, `glass` creates the run flag `/tmp/glass_running` (mode 
 
 Skins and fonts stay files. `SkinDesc` names them. `expose` opens the image files.
 
+## The tap
+
+`glasstap` is an ALSA scope: the player's ALSA chain names it on a `meter` PCM (`scopes.0 glasstap`, with `pcm_scope_type.glasstap { lib ... }` pointing at the library), and libasound hands it the stream a period at a time inside the player's process. It measures a hop at a time, 1024 frames by default, and publishes into a shared ring.
+
+The ring is a file `/dev/shm/glasstap.<tag>.<pid>`, one per writing process; a reader takes the one written most recently and treats one not written for three seconds as left behind by a player that stopped. All values are little-endian. The header is 256 bytes: the magic `GLASSTAP` (8), version (u32, 1), header size (u32), sample rate (u32), channels (u32, 1 or 2), FFT size (u32), bins per channel (u32, half the FFT size), slot count (u32), slot size (u32), writer pid (u32), hop (u32), then at offset 48 the sequence of the last slot published (u64) and at 56 the monotonic time it was published in nanoseconds (u64); a writer stores those two last. Slot `seq` lives at `256 + (seq mod slots) * slot size` and holds: the sequence (u64), the time (u64), the frames seen so far (u64), the peak of each of two channels (f32, linear, 1.0 full scale), the RMS of each (f32), the spectrum of each (bins f32, the amplitude at each FFT bin from 0 Hz up to just under half the rate, a full-scale sine reading 1.0 at its bin), and the sequence again. The head sequence carries its top bit while the slot is being written; a reader whose head, tail and expected sequence disagree caught a write in flight and reads again. A mono stream is published as two equal channels. A DSD-over-PCM stream is measured by bit density and published with an empty spectrum.
+
+The scope's configuration keys are `fft_size` (default 2048, 64 through 32768, rounded up to a power of two), `hop` (default half the FFT size), `slots` (default 64), `ring` (the tag in the file name, default `glasstap`), and, for the two FIFOs peppyalsa wrote, `meter` and `spectrum` (paths; none by default), `meter_max`, `spectrum_max`, `spectrum_size`, `decay_ms`, `logarithmic_frequency`, `logarithmic_amplitude` and `smoothing_factor` with peppyalsa's meanings. The FIFO records are the same as peppyalsa's: two little-endian u16 levels, and `spectrum_size` little-endian i32 values. `tapdump [seconds]` prints the live ring.
+
 ## Out of this contract
 
 Peppy OS, the rescaler, and the legacy bookworm meter and spectrum plugins are not part of Glass.
