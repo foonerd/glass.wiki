@@ -1,0 +1,655 @@
+# meters.txt Reference
+
+Every theme folder holds a `meters.txt`. Each `[section]` in it is one meter: the pictures it draws, where the needles or bars sit, and the elements Glass draws around them: album art, texts, times, indicators, artwork layers, a record and tonearm, a pair of reels, a spectrum. The keys are the ones PeppyMeter Screensaver read, so existing themes run unchanged; this page is the reference as Glass reads them. The [[Themes]] page is the guide to putting a theme together.
+
+Glass paints a whole meter as one plan and repaints only the boxes that change, so nothing on this page costs a redraw of the screen. Keys Glass does not read are marked as such.
+
+Values are written as in the examples: numbers plain, positions as `x,y`, sizes as `width,height`, colours as `r,g,b` with each from 0 to 255, switches as `True` or `False`.
+
+## Basic meter keys
+
+```ini
+[Studer A810]
+meter.type = circular
+channels = 2
+bgr.filename = background.png
+fgr.filename = foreground.png
+indicator.filename = needle.png
+screen.bgr = screen.png
+```
+
+| Key | Meaning |
+| --- | --- |
+| `meter.type` | `circular` (needles) or `linear` (bars). |
+| `channels` | `1` for one needle or bar from the mixed signal, `2` for left and right. |
+| `bgr.filename` | The meter's background picture. Its size is the meter's size. |
+| `fgr.filename` | A foreground picture drawn last, above everything: bezels, glass, frames. |
+| `indicator.filename` | The needle or bar picture. |
+| `screen.bgr` | A full screen picture behind the meter, when the meter is smaller than the screen. |
+| `ui.refresh.period` | Not read. Glass draws at the frame rate set on the [[Settings]] page. |
+| `meter.preview` | Not read. The [[Manager]] draws every meter's preview itself. |
+
+## Circular meters
+
+```ini
+start.angle = 51
+stop.angle = -51
+distance = 140
+left.origin.x = 313
+left.origin.y = 720
+right.origin.x = 973
+right.origin.y = 720
+meter.x = 0
+meter.y = 0
+```
+
+| Key | Meaning |
+| --- | --- |
+| `start.angle`, `stop.angle` | The needle's angle at silence and at full scale, in degrees; 0 points up the needle's own axis, positive to the left, negative to the right. `left.start.angle`, `left.stop.angle`, `right.start.angle` and `right.stop.angle` set them per channel. |
+| `distance` | From the origin to the needle picture's pivot, in pixels. |
+| `left.origin.x`, `left.origin.y`, `right.origin.x`, `right.origin.y` | The needles' origins on screen. |
+| `mono.origin.x`, `mono.origin.y` | The one origin of a `channels = 1` meter. |
+| `meter.x`, `meter.y` | Where the meter's background sits on screen. |
+| `left.needle.flip`, `right.needle.flip` | `True` mirrors that needle's picture, for a needle drawn for the other side. |
+| `steps.per.degree` | Not read. Glass turns the needle picture to the exact angle. |
+
+A mono meter:
+
+```ini
+channels = 1
+start.angle = 75
+stop.angle = -75
+mono.origin.x = 401
+mono.origin.y = 157
+```
+
+## Linear meters
+
+```ini
+meter.type = linear
+channels = 2
+left.x = 6
+left.y = 4
+right.x = 6
+right.y = 4
+position.regular = 24
+step.width.regular = 16
+position.overload = 0
+step.width.overload = 0
+direction = left-right
+indicator.type =
+flip.left.x =
+flip.right.x =
+```
+
+| Key | Meaning |
+| --- | --- |
+| `left.x`, `left.y`, `right.x`, `right.y`, `mono.x`, `mono.y` | Where each bar starts inside the meter. |
+| `position.regular`, `step.width.regular` | How many regular steps the bar has and how wide each is, in pixels. |
+| `position.overload`, `step.width.overload` | The same for the overload steps at the end; `0` for none. |
+| `direction` | Which way the bar grows, from the table below. |
+| `indicator.type` | `single` moves the indicator picture along the bar instead of growing the bar. |
+| `flip.left.x`, `flip.right.x` | `True` mirrors that channel's picture. |
+
+| `direction` | The bar grows |
+| --- | --- |
+| `left-right` | from the left, the default |
+| `right-left` | from the right |
+| `bottom-top` | upwards |
+| `top-bottom` | downwards |
+| `edges-center` | the left channel from the left edge inwards, the right one from the right edge inwards |
+| `center-edges` | both from the middle outwards |
+
+## Extended keys
+
+```ini
+config.extend = True
+meter.visible = True
+```
+
+`config.extend = True` turns on everything below. `meter.visible = False` hides the needles or bars and keeps the rest, for a theme that is all artwork and text.
+
+## Album art
+
+```ini
+albumart.pos = 27,28
+albumart.dimension = 432,432
+albumart.rotation = True
+albumart.rotation.speed = 1.5
+albumart.mask = mask.png
+albumart.border = 2
+```
+
+| Key | Meaning |
+| --- | --- |
+| `albumart.pos`, `albumart.dimension` | The art's box. |
+| `albumart.rotation` | `True` turns the art, as a record label. This also makes the theme a turntable. |
+| `albumart.rotation.speed` | Turns a minute, for the art and the record. |
+| `albumart.mask` | A picture whose alpha cuts the art's shape: a round label, a cassette window. |
+| `albumart.border` | A border of that many pixels in `font.color`. |
+
+The art comes from the player for whatever plays, a file, a stream or a service.
+
+## Artwork from the track's folder
+
+A theme can show up to five pictures from the folder of the playing track, a back cover behind the meters, a logo above them. Each layer names its candidate files and its box; the first file found in the folder is shown, scaled into the box, and changes when the folder changes.
+
+```ini
+folderlayer.1.files = back.png,Back.png,back.jpg,Back.jpg
+folderlayer.1.pos = 40,40
+folderlayer.1.dimension = 300,300
+folderlayer.1.scale = fit
+folderlayer.1.zorder = background
+
+folderlayer.2.files = logo.png,Logo.png
+folderlayer.2.pos = 980,40
+folderlayer.2.dimension = 240,120
+folderlayer.2.zorder = overlay
+folderlayer.2.border = 2
+```
+
+| Key | Meaning |
+| --- | --- |
+| `folderlayer.N.files` | Candidate file names, tried in order, case as on disk. N is 1 to 5. Absent, `back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png`. |
+| `folderlayer.N.pos`, `folderlayer.N.dimension` | The box. Both are required; they are what enables the layer. |
+| `folderlayer.N.scale` | `fit` (keep the shape, centred in the box) or `stretch` (fill the box). Default `fit`. |
+| `folderlayer.N.zorder` | `background` (behind the meters, as album art) or `overlay` (above them, below the foreground picture). Default `overlay`. |
+| `folderlayer.N.border` | A border in `font.color` around the box, in pixels. `0` or absent for none. |
+
+The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `folderlayer.pos`, `folderlayer.dimension`, `folderlayer.scale`, `folderlayer.zorder` and `folderlayer.border`, is read as one more layer. PNG, JPEG, GIF and WebP pictures are read. Streams and web radio have no folder, so nothing is shown for them; a remote display gets the picture from the player.
+
+## Artist fanart
+
+A theme offers a fanart box; the listener turns the slideshow on in the Manager's Artwork tab. Pictures come from the artist's `fanart` folder in the library, from a personal folder on the player, from fanart.tv with a key, or from Volumio's artist art; the [[Artwork]] page has the order, the folders and the settings.
+
+```ini
+fanart.pos = 0,0
+fanart.dimension = 1280,720
+fanart.scale = fit
+fanart.zorder = background
+```
+
+| Key | Meaning |
+| --- | --- |
+| `fanart.pos`, `fanart.dimension` | The box. Both are required; there is no `fanart.enabled`. |
+| `fanart.scale` | `fit` or `stretch`. Default `fit`. |
+| `fanart.zorder` | `background` (default) or `overlay`. Fades and merges between pictures apply to background fanart; overlay fanart cuts. |
+
+`background` is the usual choice for a full screen backdrop behind the meters; `overlay` suits a small framed photo above the meters.
+
+## Turntable: the record
+
+```ini
+vinyl.filename = vinyl_disc.png
+vinyl.pos = 269,42
+vinyl.center = 466,242
+vinyl.dimension = 432,432
+vinyl.direction = cw
+```
+
+| Key | Meaning |
+| --- | --- |
+| `vinyl.filename` | The record picture. Three forms: `vinyl_disc.png` is the theme's file; `disc.png,vinyl_disc.png` looks for `disc.png` in the track's folder first and falls back to the theme's file; `,vinyl_disc.png` is the theme's file only. |
+| `vinyl.pos` | The picture's top left on screen. |
+| `vinyl.center` | The point it turns about, on screen. |
+| `vinyl.dimension` | Scale the picture to this size before the album art is laid on it. Absent, the picture's own size. |
+| `vinyl.direction` | `cw` or `ccw`. |
+
+With `albumart.rotation = True` the album art turns with the record as its label; with it `False` the record turns under a still label. `albumart.rotation.speed` sets the speed of both.
+
+<p align="center"><img src="images/theme-turntable.png" width="640" alt="A turntable theme"></p>
+
+## Turntable: the tonearm
+
+The tonearm rests, drops onto the record when playback starts, follows the track's progress from the outer groove to the inner one, and lifts at the end or when playback stops. A track change while it plays lifts it and drops it again.
+
+<p align="center"><img src="images/tonearm-reference.png" width="640" alt="Tonearm angles"></p>
+
+```ini
+tonearm.filename = tonearm.png
+tonearm.pos = 727,129
+tonearm.pivot.screen = 727,129
+tonearm.pivot.image = 75,102
+tonearm.angle.rest = -5
+tonearm.angle.start = -21
+tonearm.angle.end = -39
+tonearm.drop.duration = 1.8
+tonearm.lift.duration = 1.2
+```
+
+| Key | Meaning |
+| --- | --- |
+| `tonearm.filename` | The arm's picture, drawn as it lies at 0 degrees. |
+| `tonearm.pos` | Where the picture is drawn; usually the same as the screen pivot. |
+| `tonearm.pivot.screen` | The pivot on screen. |
+| `tonearm.pivot.image` | The pivot inside the picture. |
+| `tonearm.angle.rest` | Parked. |
+| `tonearm.angle.start` | On the first groove, at the start of the track. |
+| `tonearm.angle.end` | On the last groove, at the end. |
+| `tonearm.drop.duration`, `tonearm.lift.duration` | The two moves, in seconds. |
+
+Angles: 0 points right, negative angles turn clockwise, -90 points down. The Playback section of the [[Settings]] page decides whether the arm follows one track or the whole queue.
+
+## Cassette reels
+
+```ini
+reel.left.filename = reel_left.png
+reel.left.pos = 100,150
+reel.left.center = 137,187
+reel.right.filename = reel_right.png
+reel.right.pos = 300,150
+reel.right.center = 355,187
+reel.rotation.speed = 1.5
+reel.direction = ccw
+spool.adaptive = true
+```
+
+| Key | Meaning |
+| --- | --- |
+| `reel.left.filename`, `reel.right.filename` | The reel pictures. The same three forms as `vinyl.filename`: `cdart.png,reel.png` takes `cdart.png` from the track's folder first, scaled to the theme reel's size. |
+| `reel.left.pos`, `reel.right.pos` | Each picture's top left on screen. |
+| `reel.left.center`, `reel.right.center` | The point each turns about, on screen. |
+| `reel.rotation.speed` | Turns a minute. |
+| `reel.direction` | `ccw` (the tape path at the bottom, the usual) or `cw` (the tape path at the top). |
+| `spool.adaptive` | `true` or `false`; overrides the settings page for this theme. |
+
+With adaptive spools the reels turn as real ones do: the tape runs over the head at one speed, so a full reel turns slowly and an empty one fast. In `ccw` the left reel starts full and slow and ends empty and fast, the right one the other way round; in `cw` the roles are swapped. Progress is the track's, or the queue's when the Playback section says so.
+
+<p align="center"><img src="images/theme-cassette.png" width="640" alt="A cassette theme"></p>
+
+## Track texts
+
+```ini
+playinfo.title.pos = 830,205,bold
+playinfo.title.color = 255,255,255
+playinfo.title.maxwidth = 441
+playinfo.artist.pos = 830,40,bold
+playinfo.artist.color = 255,255,255
+playinfo.artist.maxwidth = 441
+playinfo.album.pos = 830,123,bold
+playinfo.album.color = 255,255,255
+playinfo.album.maxwidth = 441
+playinfo.align = left
+```
+
+| Key | Meaning |
+| --- | --- |
+| `playinfo.<field>.pos` | `x,y` or `x,y,style`. The style is `light`, `regular`, `bold` or `italic`; it picks the font and its size from `font.size.<style>`. |
+| `playinfo.<field>.color` | Absent, `font.color`. |
+| `playinfo.<field>.maxwidth` | The box width in pixels. Longer text scrolls inside it. |
+| `playinfo.align` | `left` (default), `center` or `right`, when the text fits its box. `playinfo.center = True` is the older way of saying `center`. |
+| `playinfo.maxwidth` | Older themes' one width for every field; read when a field has none of its own. |
+
+`italic` uses the italic face, `font.italic` in the display's configuration: true italics for Latin, Cyrillic and Greek, upright for scripts that have none, and the regular face when no italic face is installed. `font.size.italic` sets its size and defaults to `font.size.regular`.
+
+The same keys with `next.` in the middle show the next track in the queue:
+
+```ini
+playinfo.next.title.pos = 830,405,bold
+playinfo.next.title.color = 200,200,200
+playinfo.next.title.maxwidth = 441
+playinfo.next.artist.pos = 830,440,regular
+playinfo.next.album.pos = 830,470,regular
+```
+
+A field without a `pos` is not shown. Next track fields scroll and align as the others do.
+
+### The ticker
+
+One line that carries artist, title and album, and the next track when asked, and scrolls without end.
+
+```ini
+playinfo.ticker = True
+playinfo.ticker.replace = False
+playinfo.ticker.direction = rtl
+playinfo.ticker.append_next = True
+playinfo.ticker.pos = 40,420,regular
+playinfo.ticker.color = 255,255,255
+playinfo.ticker.maxwidth = 720
+playinfo.ticker.speed = 40
+playinfo.ticker.separator =  -
+playinfo.ticker.space_between = 1
+playinfo.ticker.end_spaces = 8
+```
+
+| Key | Meaning |
+| --- | --- |
+| `playinfo.ticker` | `True` turns the ticker on. |
+| `playinfo.ticker.replace` | `True` hides the separate artist, title, album and next fields; `False` shows both. |
+| `playinfo.ticker.direction` | `rtl` (default) or `ltr`. The line loops without a pause. |
+| `playinfo.ticker.append_next` | `True` adds "Next: artist - title" when there is a next track. |
+| `playinfo.ticker.pos` | `x,y,style`, as for the fields. |
+| `playinfo.ticker.color` | Absent, the title's colour. |
+| `playinfo.ticker.maxwidth` | The box width. Always kept inside the screen; absent, the width to the screen's edge. |
+| `playinfo.ticker.speed` | Pixels a second. Absent, `playinfo.scrolling.speed`. |
+| `playinfo.ticker.separator` | What sits between the parts. Absent, a middle dot with spaces. |
+| `playinfo.ticker.space_between` | Spaces on each side of the separator. Default 0. |
+| `playinfo.ticker.end_spaces` | The gap, in spaces, before the line repeats. Default 8. |
+
+The line is artist, separator, title, separator, album, non-empty parts only; then "Next: artist - title" when asked; repeated with the end spaces between copies.
+
+### Scrolling
+
+```ini
+playinfo.scrolling.speed = 40
+playinfo.scrolling.speed.artist = 15
+playinfo.scrolling.speed.title = 25
+playinfo.scrolling.speed.album = 20
+```
+
+Pixels a second, for all fields or per field. The Scrolling section of the [[Settings]] page can take the theme's values, the default of 40, or its own.
+
+## Format and sample rate
+
+The type area shows what plays: the format of a file (FLAC, MP3, DSD) or the service of a stream (Tidal, Qobuz, Spotify, web radio), as an icon, as text, or both. The sample rate line shows the rate and bit depth the player reports, the bitrate for a stream that has one, or nothing.
+
+```ini
+playinfo.type.pos = 838,285
+playinfo.type.dimension = 53,53
+playinfo.type.color = 204,176,97
+playinfo.type.mode = icon
+playinfo.type.fontsize = 18
+playinfo.type.align = center
+playinfo.samplerate.pos = 1030,300,bold
+playinfo.samplerate.maxwidth = 100
+playinfo.samplerate.color = 180,180,180
+```
+
+| Key | Meaning |
+| --- | --- |
+| `playinfo.type.pos` | The area's top left. Required for any type display. |
+| `playinfo.type.dimension` | The area's box. See the table below. `1,1` counts as no box. |
+| `playinfo.type.color` | The text's colour, and the tint of SVG icons. |
+| `playinfo.type.mode` | `icon` (default), `text`, or `both`. The theme's value wins over the settings page's. |
+| `playinfo.type.fontsize` | The label's size. Absent: the sample rate line's size, or, with a real box, at most 45 percent of the box's height and at least 10. |
+| `playinfo.type.align` | `left`, `center` (default) or `right` inside a real box, for the icon and the text. Ignored without a box; `both` fills the box. |
+| `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line. |
+| `playinfo.samplerate.color` | Absent, `playinfo.type.color`. |
+
+| Mode | `pos` | `dimension` |
+| --- | --- | --- |
+| `text` | required | optional: without it the label is drawn at `pos` in its own size; with a real box the label is clipped to the box and aligned |
+| `icon` | required | required, a real width and height, or nothing is drawn |
+| `both` | required | required; the icon at the left, the text at the right, a small gap between, the text clipped |
+
+Icons are looked for in this order: `format-icons/<key>.png` in the theme folder (drawn as authored), `format-icons/<key>.svg` in the theme folder (tinted with `playinfo.type.color`), the plugin's own `format-icons/<key>.svg`, Volumio's stock icons, then the text label. `<key>` is the format or service in lower case: `flac`, `mp3`, `dsd`, `tidal`, `spotify`, `webradio`.
+
+## Times
+
+Remaining time (a countdown), elapsed time and the track's length can each have their own position, colour, font and size.
+
+```ini
+time.remaining.pos = 585,605,bold
+time.remaining.color = 255,255,255
+time.remaining.font = fonts/MyDigi.ttf
+time.remaining.fontsize = 32
+time.elapsed.pos = 400,605
+time.elapsed.color = 255,255,255
+time.elapsed.fontsize = 28
+time.total.pos = 520,605
+time.total.font = fonts/Another.ttf
+time.total.fontsize = 30
+```
+
+| Key | Meaning |
+| --- | --- |
+| `time.remaining.pos` | The countdown. `x,y` draws it in the digital font; `x,y,style` with `light`, `regular` or `bold` draws it in that text font, and `digi` says the digital font. |
+| `time.elapsed.pos`, `time.total.pos` | Elapsed time and the track's length, as `MM:SS`, with the same forms. Absent, not shown. |
+| `time.<field>.color` | Elapsed and total fall back to the remaining time's colour. |
+| `time.<field>.font` | A font file: an absolute path, a file in the theme folder, or a file under the display's `font.path`. Absent, the digital font. |
+| `time.<field>.fontsize` | Absent, `font.size.digi`. |
+
+A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`, as before.
+
+## Fonts
+
+```ini
+font.size.light = 25
+font.size.regular = 20
+font.size.bold = 25
+font.size.italic = 20
+font.size.digi = 30
+font.color = 255,255,255
+```
+
+| Key | Meaning |
+| --- | --- |
+| `font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic` | The size each text style takes: the fields, the ticker, the next track. Italic defaults to regular's. |
+| `font.size.digi` | The digital font's size, for every time field that has no size of its own. |
+| `font.color` | The colour of any text without one, and of borders. |
+
+The font files, `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`, and `font.path`, are set once in the display's configuration and serve every theme. Volume and progress numbers and the type label have size keys of their own.
+
+## Spectrum
+
+```ini
+spectrum.visible = True
+spectrum.name = black-white
+spectrum.size = 400,200
+spectrum.pos = 100,300
+```
+
+The [[Spectrum]] page has these four keys and the spectrum theme's own file.
+
+## Playback indicators
+
+Indicators show what the player is doing. Each is a LED, a coloured shape with an optional glow, or a set of pictures, one per state, with an optional glow around the picture.
+
+<p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators"></p>
+
+| Indicator | States, in order | From |
+| --- | --- | --- |
+| `playstate` | stop, pause, play | the player's status |
+| `mute` | off, on, zero | volume and mute: `zero` is a volume of 0 without mute |
+| `shuffle` | off, on | random |
+| `repeat` | off, all, single, infinity | repeat and repeat single; infinity is the fourth state |
+| `volume` | 0 to 100 | volume |
+| `progress` | 0 to 100 percent | seek and duration |
+
+### LED indicators
+
+```ini
+mute.pos = 50,680
+mute.led = 16,16
+mute.led.shape = circle
+mute.led.color = 64,64,64,255,0,0,255,128,0
+mute.led.glow = 8
+mute.led.glow.intensity = 0.7
+mute.led.glow.color = 32,32,32,255,100,100,255,160,80
+```
+
+| Key | Meaning |
+| --- | --- |
+| `<indicator>.pos` | Top left. |
+| `<indicator>.led` | The LED's size. Setting it chooses LED mode. |
+| `<indicator>.led.shape` | `circle` or `rect`. |
+| `<indicator>.led.color` | One `r,g,b` per state, in state order: nine numbers for three states, twelve for repeat with infinity. Fewer colours than states: the last one stands for the rest. |
+| `<indicator>.led.glow` | The glow's radius in pixels; `0` for none. |
+| `<indicator>.led.glow.intensity` | The glow's opacity, 0 to 1. Default 0.5. |
+| `<indicator>.led.glow.color` | The glow's colours per state. Absent, the LED's own. |
+
+### Picture indicators
+
+```ini
+playstate.pos = 50,640
+playstate.icon = stop.png,pause.png,play.png
+playstate.icon.glow = 4
+playstate.icon.glow.intensity = 0.6
+playstate.icon.glow.color = 64,64,64,255,200,0,0,255,0
+```
+
+| Key | Meaning |
+| --- | --- |
+| `<indicator>.icon` | One file per state, in state order. Fewer files than states: the last one stands for the rest. |
+| `<indicator>.icon.glow`, `<indicator>.icon.glow.intensity`, `<indicator>.icon.glow.color` | A glow around the picture's edge, as for a LED. |
+
+<p align="center"><img src="images/icon-indicators.png" width="640" alt="Picture indicators with glow"></p>
+
+### Where infinity belongs
+
+Volumio cycles repeat as off, all, single, infinity; shuffle is a separate switch. Put infinity on `repeat` as its fourth file or its fourth colour, and leave `shuffle` with two:
+
+```ini
+shuffle.pos = 420,223
+shuffle.icon = shuffle_off.png,shuffle_on.png
+
+repeat.pos = 344,223
+repeat.icon = repeat_off.png,repeat_all.png,repeat_single.png,repeat_infinity.png
+```
+
+A third file on `shuffle.icon` is read for older themes: when repeat has no fourth state, infinity shows on shuffle, while repeat still shows all or single beside it. That is what those themes asked for, not a fault of the drawing. To fix such a theme, move the infinity picture to `repeat.icon` as the fourth file and drop it from `shuffle.icon`.
+
+### Volume
+
+```ini
+volume.pos = 100,50
+volume.style = numeric
+volume.color = 255,255,255
+volume.font.size = 32
+```
+
+| Style | Keys |
+| --- | --- |
+| `numeric` | `volume.color`, `volume.font.size`. The number, 0 to 100. |
+| `slider`, drawn | `volume.dim`, `volume.color` (the fill), `volume.bg.color`, `volume.slider.orientation`, `volume.fill.radius`. |
+| `slider`, from pictures | `volume.slider.tip` (required), `volume.slider.track`, `volume.slider.orientation`, `volume.slider.travel`, `volume.slider.tip.offset`, and the fill keys. |
+| `knob` | `volume.knob.image`, `volume.knob.angle.start`, `volume.knob.angle.end`. |
+| `arc` | `volume.arc.width`, `volume.arc.angle.start`, `volume.arc.angle.end`, `volume.color`, `volume.bg.color`. |
+
+A drawn slider needs no pictures:
+
+```ini
+volume.pos = 100,50
+volume.dim = 200,20
+volume.style = slider
+volume.color = 0,200,255
+volume.bg.color = 40,40,40
+volume.fill.radius = 10
+```
+
+`volume.slider.orientation` is `vertical` (fills from the bottom) or `horizontal` (fills from the left); absent, a box taller than wide is vertical. `volume.fill.radius` rounds the ends of the background and the fill, in pixels; about half the bar's width gives a pill.
+
+<p align="center"><img src="images/volume-slider-procedural.png" width="560" alt="A drawn slider"></p>
+
+A slider from pictures moves a tip along a track:
+
+```ini
+volume.pos = 580,150
+volume.dim = 42,256
+volume.style = slider
+volume.slider.track = fader_track.png
+volume.slider.tip = fader_tip.png
+volume.slider.orientation = vertical
+volume.slider.travel = 5,211
+volume.slider.tip.offset = 0,0
+volume.fill.color = 200,0,0
+volume.fill.width = 10
+volume.fill.offset = 0,0
+volume.fill.radius = 5
+```
+
+| Key | Meaning |
+| --- | --- |
+| `volume.slider.track` | The track picture, optional; it may be part of the background. |
+| `volume.slider.tip` | The tip picture. Setting it chooses the picture slider. |
+| `volume.slider.travel` | Where the tip's top (vertical) or left (horizontal) edge sits at the two ends of the travel, relative to `volume.pos`. Vertical: 100 percent at the first value, 0 at the second. Horizontal: 0 percent at the first, 100 at the second. |
+| `volume.slider.tip.offset` | A nudge of the tip, `dx,dy`. |
+| `volume.fill.color` | A fill from the zero end up to the tip, as a progress bar has. Absent, tip only. |
+| `volume.fill.width` | The fill's thickness across the track. Absent, the tip's. |
+| `volume.fill.offset` | A nudge of the fill, `dx,dy`, to lay it in the groove when the tip picture is not centred on it. |
+| `volume.fill.radius` | Rounded ends of the fill. |
+
+The travel is worked out from the pictures: for a vertical slider, the first value is the top padding, the second is the box height minus the tip height minus the bottom padding. A 256 pixel track with a 40 pixel tip and 5 pixels of padding gives `5,211`. The tip is centred across the track.
+
+<p align="center"><img src="images/volume-slider-travel.png" width="560" alt="Vertical slider travel"></p>
+
+<p align="center"><img src="images/volume-slider-travel-horizontal.png" width="560" alt="Horizontal slider travel"></p>
+
+A knob turns a picture:
+
+```ini
+volume.pos = 100,100
+volume.dim = 80,80
+volume.style = knob
+volume.knob.image = volume_knob.png
+volume.knob.angle.start = 225
+volume.knob.angle.end = -45
+```
+
+The knob picture has its mark pointing right, on a transparent background, and turns about its centre from the start angle at 0 percent to the end angle at 100. Angles: 0 points right, positive turns counter clockwise, so 90 is up and -90 is down; a real knob sweeps 270 degrees from 7 o'clock (225) to 5 o'clock (-45).
+
+<p align="center"><img src="images/volume-knob-angle.png" width="560" alt="Knob angles"></p>
+
+An arc draws a gauge with no pictures:
+
+```ini
+volume.pos = 100,100
+volume.dim = 160,160
+volume.style = arc
+volume.color = 0,255,100
+volume.bg.color = 50,50,50
+volume.arc.width = 12
+volume.arc.angle.start = 225
+volume.arc.angle.end = -45
+```
+
+The arc's centre is the middle of the box and its radius is half the box's smaller side less the stroke; the fill grows from the start angle towards the end angle, with the knob's angle convention. Common sweeps: 225 to -45 (a knob's 270 degrees), 180 to 0 (the top half, left to right), -90 to 90 (the bottom half).
+
+<p align="center"><img src="images/volume-arc.png" width="560" alt="Arc gauge"></p>
+
+### Progress
+
+```ini
+progress.pos = 50,700
+progress.dim = 400,6
+progress.color = 0,200,255
+progress.bg.color = 40,40,40
+progress.border = 1
+progress.border.color = 100,100,100
+progress.fill.radius = 3
+```
+
+Progress takes the same styles and keys as volume with `progress.` in front: `progress.style` is `slider` (default), `arc`, `knob` or `numeric`, with `progress.slider.orientation`, `progress.slider.track`, `progress.slider.tip`, `progress.slider.travel`, `progress.slider.tip.offset`, `progress.fill.color`, `progress.fill.width`, `progress.fill.offset`, `progress.fill.radius`, `progress.arc.width`, `progress.arc.angle.start`, `progress.arc.angle.end`, `progress.knob.image`, `progress.knob.angle.start`, `progress.knob.angle.end`, `progress.font.size` and `progress.color`. Two keys are progress's own:
+
+| Key | Meaning |
+| --- | --- |
+| `progress.border`, `progress.border.color` | A border of that many pixels around the bar. |
+| `progress.marker.N.pos`, `progress.marker.N.image`, `progress.marker.N.label`, `progress.marker.N.fontsize` | Up to ten fixed marks along the bar, N from 1 without gaps, each at a percentage with a picture or a label. |
+| `progress.head.image`, `progress.head.offset` | A picture that rides at the current position, nudged by `dx,dy`. |
+
+A vertical bar fills from the bottom; a horizontal one from the left. The picture slider's travel runs 0 percent at the first value to 100 at the second for a horizontal bar, and 100 at the first to 0 at the second for a vertical one.
+
+```ini
+progress.marker.1.pos = 0
+progress.marker.1.label = |
+progress.marker.2.pos = 100
+progress.marker.2.label = |
+progress.head.image = progress_head_arrow.png
+progress.head.offset = 0,0
+```
+
+| Style | Pictures | Keys |
+| --- | --- | --- |
+| `slider`, drawn | none | orientation, colour, background colour, radius, border |
+| `slider`, from pictures | a tip, and a track if wanted | travel, tip offset, orientation, the fill keys |
+| `arc` | none | width, start and end angle |
+| `knob` | a knob | start and end angle |
+| `numeric` | none | font size, colour |
+| any | marker pictures, a head picture | markers, head |
+
+## Drawing order
+
+From the back to the front: the screen picture, the meter background, background artwork (folder layers and fanart with `zorder = background`), the needles or bars and the spectrum, reels, the record, album art, the tonearm, indicators, texts and times, overlay artwork, the foreground picture.
+
+## Keys read from the display's configuration
+
+These are not theme keys. They live in the display's own `meter.txt`, are set from the [[Settings]] page and the [[Manager]], and apply to every theme: `meter.folder` and `meter` (the theme and the meter selection), `random.meter.interval` and `random.change.title`, `frame.rate`, `smooth.buffer.size`, `scrolling.mode` and the three scrolling speeds, `rotation.quality`, `rotation.fps`, `rotation.speed`, `spool.left.speed`, `spool.right.speed`, `spool.adaptive`, `reel.direction`, `start.animation`, `transition.type`, `transition.duration`, `transition.color`, `transition.opacity`, `queue.mode`, `position.type`, `position.x`, `position.y`, `exit.on.touch`, `volume.gain.db`, the font files, and the `[data.source]` section that shapes the levels.
+
+## Older keys
+
+| Key | Read as |
+| --- | --- |
+| `playinfo.center = True` | `playinfo.align = center` |
+| `playinfo.maxwidth` | the width of any field without one of its own |
+| `folderlayer.enabled` with the unnumbered layer keys | one more folder layer |
+| a third file on `shuffle.icon` | infinity on shuffle when repeat has no fourth state |

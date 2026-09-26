@@ -1,12 +1,56 @@
 # Glass
 
-Technical notes for [foonerd/glass](https://github.com/foonerd/glass). The agreed design — stations, binaries, and what must stay still — is the blueprint in the [code README](https://github.com/foonerd/glass/blob/main/README.md). This wiki holds the detail under that blueprint.
+Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Volumio player's screen, moving with the music. It is a Volumio plugin with a native display, written in Rust, that reads the theme format of PeppyMeter Screensaver and takes its place: the same themes, about half the processor time, a tenth of the memory, every source measured through an audio tap that never touches the sound, a manager page for themes, the catalog, artwork, backups and upgrades, and remote displays on other screens.
 
-## Pages
+<p align="center"><img src="images/display-turntable.png" width="720" alt="Glass on a player's screen"></p>
 
-- [[Stations]] — what each crate reads and writes
-- [[Contracts]] — FIFO layouts and the player boundary Glass consumes
-- [[Tests]] — scene checks that do not need a display
-- [[Manager]] — the plugin's web application: themes, catalog, uploads, artwork, backups, status, and its API
-- [[Remotes]] — Glass on another machine: the frames over UDP, the channel over TCP, the beacon, and what a remote brings from the player
-- [[Standards]] — commit types and version rules
+## Start here
+
+| Page | What it is for |
+| --- | --- |
+| [[Quick-Start]] | Install Glass, choose a theme, set it up. The entry point. |
+| [[Settings]] | Every setting on the plugin's page. |
+| [[Manager]] | The manager's tabs and its API. |
+| [[Artwork]] | Album art, folder pictures and the artist fanart slideshow: where pictures come from. |
+| [[Catalog]] | Installing themes from the community collection, and contributing. |
+| [[Backups]] | Keeping settings, and moving them between players. |
+| [[Remotes]] | Remote displays: running one, its settings page, the wire. |
+| [[Troubleshooting]] | When something does not look right. |
+| [[Logging]] | Where Glass writes what it does, and how to look at a theme by hand. |
+
+## Making themes
+
+| Page | What it is for |
+| --- | --- |
+| [[Themes]] | What a theme is made of, and how to make a meter, a turntable or a cassette. |
+| [[Meters-Reference]] | Every key of `meters.txt`. |
+| [[Spectrum]] | Placing a spectrum in a theme and styling its bars. |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph Player
+        S[Sources: files, radio, streaming, AirPlay, Spotify] --> T[glasstap, the audio tap in the ALSA chain]
+        T --> H[Sound card]
+        T --> R[(Ring under /dev/shm: peaks, RMS, spectrum)]
+        R --> G[glass, the display]
+        R --> D[glass-serve, the frames daemon]
+        P[Plugin: state, commands, channel] --> G
+        P --> M[Manager, port 5582]
+    end
+    D -- UDP frames --> X[Remote display: glass --remote]
+    P -- TCP channel --> X
+    M -- themes, fonts, icons --> X
+```
+
+## For developers
+
+| Page | What it is for |
+| --- | --- |
+| [[Stations]] | What each crate reads and writes. |
+| [[Contracts]] | The ring's layout, the theme keys as drawn, and the player boundary Glass consumes. |
+| [[Tests]] | Scene checks that need no display, and the review workflow. |
+| [[Standards]] | Commit types and version rules. |
+
+The code is at [foonerd/glass](https://github.com/foonerd/glass); its README is the blueprint of the workspace.

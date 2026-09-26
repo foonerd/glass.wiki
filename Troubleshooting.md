@@ -1,0 +1,103 @@
+# Troubleshooting
+
+Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. Most questions end there. The [[Logging]] page has where the rest is written.
+
+<p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
+
+## The meters never appear
+
+| Check | What to do |
+| --- | --- |
+| Is Glass enabled? | Settings, Plugins, Installed Plugins. Glass stays disabled while PeppyMeter Screensaver is enabled; the settings page says so and offers to disable it. |
+| Is music playing? | The meters appear while the player plays, after the screensaver timeout. |
+| The timeout | The Display section of the [[Settings]] page. Set the Touch Display plugin's own screensaver longer than Glass's, or off. |
+| The display output | Display :0 for the player's own screen. "No screen of its own" opens no window on purpose. |
+| The Status tab's display line | "left (why)" says why the display last stopped; a display that died at once names the reason in the log. |
+
+## The meters show but do not move
+
+The Status tab's Player line says "measured" or "not measured". Not measured means the source plays below the audio tap, so it is heard but not seen. This happens when a source's own player was started before the tap joined the sound path, or picked its device while the player's ALSA file was half written at boot.
+
+| Source | What to do |
+| --- | --- |
+| Soloist Connect, Spotify Connect, AirPlay | Restart that plugin, or the player. Glass nudges Soloist itself after every rewrite of the ALSA file, so this should not recur. |
+| Local files, web radio, streaming services through the player | These pass the tap; check the Audio rings line for a live ring while playing. None means the tap is not in the sound path: restart the player once, which rebuilds it. |
+| A DSP plugin in the chain | The tap sits at the head of the chain and measures before the DSP; FusionDSP and the like are fine. |
+
+The needles' response is the Meter section's: Smooth needle for inertia, Meter sensitivity for quiet material.
+
+## The display dies at once or keeps restarting
+
+The log names the reason, prefixed `glass:` or `glass-launcher:`:
+
+| Line | Meaning |
+| --- | --- |
+| `the shipped binary for this machine is missing or is the wrong CPU` | The plugin zip did not match the player, or a library it needs is missing. Install the zip from the releases page for your player; SDL2 is part of Volumio. |
+| `could not open the window` | No X display at the number chosen, or the Touch Display plugin is not running. |
+| `the display died N s after launch; next attempt in M s` | The plugin restarts the display with a growing delay; the lines before it say what went wrong. |
+
+## Album art, artwork, fanart
+
+| Symptom | Look at |
+| --- | --- |
+| Album art missing | The theme's `albumart.pos` and `albumart.dimension`; whether the player's own interface shows art for the track. |
+| A folder picture missing | The file's name and case in the track's folder, and the theme's `folderlayer.N.files`. A stream has no folder. |
+| No fanart | The Artwork tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
+| The display slow or the player short of memory with fanart | The Artwork tab's unlimited switch: leave it off, and clear the fanart cache. |
+
+## Records, reels, the tonearm, text
+
+| Symptom | Look at |
+| --- | --- |
+| Nothing turns | `albumart.rotation`, `albumart.rotation.speed`, `vinyl.center`, `reel.<side>.center` in the theme; the Rotation section of the settings page. |
+| Turning about the wrong point | The centres are screen coordinates, not points inside the picture. |
+| The arm off the record | `tonearm.pivot.image` and the three angles; 0 points right and negative angles turn clockwise. |
+| Text cut and not scrolling | `playinfo.<field>.maxwidth`; the Scrolling section's mode and speeds. |
+| The ticker missing | `playinfo.ticker = True` and `playinfo.ticker.pos`. |
+| The window off the screen | The Display section's Meter position, or a theme drawn for a larger screen. |
+
+The [[Meters-Reference]] has every key.
+
+## Processor time
+
+Glass repaints only what changed, so a still theme is nearly free. What costs is what moves: a large spectrum, records and reels at a high rotation rate, a fanart slideshow with fades.
+
+| Lever | Where |
+| --- | --- |
+| Frame rate | The Frame rate section: 30 for needles, 20 on a Raspberry Pi 3 with a spectrum, 15 on a Zero 2 W. |
+| Rotation quality | The Rotation section: Medium redraws turning pictures 8 times a second. |
+| The spectrum's size | The theme's `spectrum.size`; fewer or narrower bars in the spectrum theme. |
+| The theme's size | An 800x480 theme on a small screen instead of a 1280x720 one scaled. |
+
+`GLASS_PROFILE` in the display's environment prints where each frame's time goes; the [[Logging]] page has it.
+
+## Remote displays
+
+| Symptom | Look at |
+| --- | --- |
+| The remote finds no player | Serving is off on the player's Remotes tab, or the remote is on another network, where the beacon does not reach: add the player by name or address on the remote's settings page. |
+| The remote shows the theme but nothing moves | The Remotes tab lists the remote as connected but not receiving frames: UDP to the frames port (5580) is blocked between the two machines, or the player's port was moved and the remote was started before it asked the manager. |
+| Needles flying about on the remote while the player is smooth | A remote or a player older than 0.7.4. Upgrade both. |
+| The remote does not follow a theme change | The remote is set to a theme of its own; or its channel is down, which the Remotes tab shows. Since 0.7.5 a remote hears the configuration on every connection. |
+| The remote's settings page does not open | It is served on port 5583 of the remote's machine, not the player's; the first screen names the address. |
+
+## Upgrades
+
+The Status tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:
+
+```sh
+sudo systemctl restart volumio
+```
+
+## Starting over
+
+Restore a backup from the Backups tab, or remove the plugin and install it again. Themes stay when "Do not delete themes" is on; the theme trees and backups are under `/data/INTERNAL/glass/`.
+
+## Reporting a problem
+
+Open an issue at [foonerd/glass](https://github.com/foonerd/glass/issues) with:
+
+1. The Glass version and the player (a Raspberry Pi model or a PC), from the Status tab.
+2. The theme and meter on show.
+3. What you did and what you saw.
+4. The log lines around the moment, from the [[Logging]] page's command.

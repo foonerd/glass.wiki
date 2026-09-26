@@ -8,17 +8,28 @@ The port and the address are set on the settings page (`managerPort`, `managerHo
 
 The page is `plugin/manager/manage.html`, one file with no framework. It reads the plugin's strings in the interface language through the API, so the manager speaks the languages the plugin does.
 
+<p align="center"><img src="images/manager-themes.png" width="720" alt="The Themes tab"></p>
+
 ## What it manages
 
 - **Themes.** Every folder under the meter templates, with the meters it holds and whether a spectrum twin stands beside it. A theme's previews are drawn by the display itself: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/` until the theme's meters file or the plugin's version changes. A theme can be put on show, given its meter rotation (all meters at random, a list, or one, moving on a timer or with the title), or removed; the last theme stays, and removing the one on show moves the display to another first.
 - **Catalog.** The index that peppy_templates publishes (`catalog/index.json`), fetched with its ETag and kept on the player. Entries are browsed by size, kind and state; the size filter starts at the theme on show. An install downloads the zip, checks its size and SHA-256 against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or spectrum tree through a staging directory that replaces the folder in one rename, records the checksum in `catalog/installed.json`, and draws the previews. A changed zip shows as an update; a folder that exists without a record shows as present.
 - **Uploads.** A theme zip sent from the browser installs the same way, in any of the layouts the catalog holds: one folder, files at the zip root, a `templates/` prefix, a bundle of folders, or meter and spectrum twins.
-- **Artwork.** The artist fanart settings, and the clearing of the fanart cache.
+- **Artwork.** The artist fanart settings, and the clearing of the fanart cache. The [[Artwork]] page has where the pictures come from and how to bring your own.
 - **Remotes.** Whether this player serves remote displays (off until turned on here), the three ports, pre-filled and applied at once with a port something else holds reported, the frames daemon's state, and the remotes connected: name, address, release, screen, since when, whether frames reach them, and a link to each remote's own settings page, opened in this window. The [[Remotes]] page has the wire and the client.
-- **Backups.** The settings backups: create, restore, delete, download as a zip, and upload a zip as a backup (checked the way a restore checks it, and named by its manifest or by the file, with a number when the name is taken). Settings move from one player to another this way.
+- **Backups.** The settings backups: create, restore, delete, download as a zip, and upload a zip as a backup (checked the way a restore checks it, and named by its manifest or by the file, with a number when the name is taken). Settings move from one player to another this way. The [[Backups]] page has the detail.
+
+<p align="center"><img src="images/manager-backups.png" width="720" alt="The Backups tab"></p>
+
+- **Catalog, in short.** The [[Catalog]] page has the tab, its filters and what an install checks.
+
+<p align="center"><img src="images/manager-catalog.png" width="720" alt="The Catalog tab"></p>
+
 - **Status.** The plugin's version and binary, whether the display is up, the theme on show and its rotation, the player's state as the channel saw it last and whether what plays is measured (a live ring under `/dev/shm` while the player reports play; none means the source plays below the tap and is heard but not measured), the displays connected to the channel, whether remote displays are served and on which ports and how many receive frames, each ring with its stream and whether it is live, the catalog, the free space in the player's internal storage, and the manager's own address.
 
 - **Upgrades.** The status tab shows the installed version and the latest release on GitHub (checked a minute after the manager starts, once a day after, and on demand; a newer release is announced in the page's header on every tab). When the release is newer, one press upgrades: the plugin zip is downloaded and checked against the digest the release carries, a settings backup named `before-<version>` is written (these automatic backups are kept to the newest five; named backups are never touched), the installed plugin is kept as a zip under `/data/INTERNAL/glass/upgrade/`, the meter and spectrum configurations are snapshotted, the player's own plugin manager replaces the plugin and runs its install script (the settings in `/data/configuration` stay), the configurations go back, and the player's backend restarts so the new code loads. Music keeps playing through the restart. The page follows the job, waits for the new version to answer, and reloads. The kept version can be put back the same way, from the same tab.
+
+<p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
 Installs, uploads, removals and upgrades run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
 

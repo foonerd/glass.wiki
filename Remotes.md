@@ -22,11 +22,18 @@ glass --remote --settings              # the settings page in a browser, of the 
 glass --remote 192.168.1.20 --manager-port 5590 --name Kitchen --cache /var/lib/glass-remote --config /etc/glass-remote.json
 ```
 
-A remote is set up on a page of its own, served by the same `glass` process on port 5583 (`page_port` in its configuration) at `http://<remote>:5583/`, and reachable from any browser on the network; the manager's Remotes tab links to it. The page holds:
+A remote is set up on a page of its own, served by the same `glass` process on port 5583 (`page_port` in its configuration) at `http://<remote>:5583/`, and reachable from any browser on the network; the manager's Remotes tab links to it.
+
+<p align="center"><img src="images/remote-page.png" width="720" alt="The remote's settings page"></p>
+
+The page holds:
 
 - **Players.** The players this remote knows, by name and address, with one on show; a player is found on the network (its beacon, six seconds of listening) or typed as a host name or address with its manager port. A player named by hand is asked, through its manager, which ports it uses, so ports moved on the Remotes tab are found.
-- **Theme.** Follow the player: its theme and meter as it shows them, the remote starting its session again when the player's theme changes. Or an own theme: one of the player's installed themes, kept whatever the player shows, with this remote's own meter rotation (all at random, a list, or one meter, on a timer of 15 to 1000 seconds or with the title). The theme's files come from the player either way.
+- **Theme.** Follow the player: its theme, its meter selection and the rest of its meter configuration, as the player has them; when any of it changes the remote starts its session again with it, and the player sends its configuration to every display that connects to the channel, so a change made while the remote was away is taken up when it returns. Each display still picks its own meter when the selection is random. Or an own theme: one of the player's installed themes, kept whatever the player shows, with this remote's own meter rotation (all at random, a list, or one meter, on a timer of 15 to 1000 seconds or with the title). The theme's files come from the player either way.
 - **Display.** Full screen (the theme fitted to the screen, keeping its shape, or pixel for pixel, centred), a window, or a frameless window at a fixed position; a frame rate of the remote's own, else the player's. Escape or Q closes the window.
+
+<p align="center"><img src="images/remote-fitted.png" width="640" alt="A 1024x600 theme fitted to a 1280x720 screen"></p>
+
 - **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched.
 - **This remote.** Its name, as the player's manager lists it, and the page's port.
 
@@ -43,6 +50,30 @@ The release archives hold `remote/linux/install.sh`: run from the unpacked archi
 ## The manager's Remotes tab
 
 Lists the remotes connected to the channel (name, address, release, screen, since when, and a link to each one's settings page) and those receiving frames (with the count sent), the ports, and whether the frames daemon runs.
+
+<p align="center"><img src="images/manager-remotes.png" width="720" alt="The Remotes tab"></p>
+
+## How a remote starts
+
+```mermaid
+sequenceDiagram
+    participant R as Remote (glass --remote)
+    participant M as Manager (port 5582)
+    participant D as Frames daemon (UDP 5580)
+    participant C as Channel (TCP 5581)
+    R->>M: GET /api/remote/status (ports, name)
+    R->>M: GET /api/remote/config, theme files, fonts, icons
+    M-->>R: what changed since last time, by checksum
+    R->>D: subscribe, every 5 s
+    D-->>R: one datagram per hop, at most 60 a second
+    R->>C: hello (name, screen, settings page)
+    C-->>R: state, config
+    Note over R: draws; a config with another version starts the session again
+```
+
+## Windows and Android
+
+The display is portable, its window is SDL2, and builds for Windows and Android are the next steps of the roadmap; until they are published from the project's own workflow, Linux is the supported remote.
 
 ## The wire, protocol 1
 
@@ -64,9 +95,9 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 | 24 | u8 | channels |
 | 25 | u8 | reserved |
 | 26 | u16 | frames in the hop (the ring's count since the last datagram, not its running total) |
-| 28 | f32 ×2 | peak left, right (1.0 full scale) |
-| 36 | f32 ×2 | RMS left, right |
-| 44 | u8 ×N | the two channels' average spectrum: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
+| 28 | f32 x2 | peak left, right (1.0 full scale) |
+| 36 | f32 x2 | RMS left, right |
+| 44 | u8 xN | the two channels' average spectrum: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
 
 N is 1024 for the tap's 2048-point FFT: 1068 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bins' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as a frame whose two spectra are that average, which is what the display mixes them to.
 
@@ -113,7 +144,7 @@ Down, when the configuration changes:
 | `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts` and `assets.icons` (name, sha256, bytes), `webfonts` (the Lato files the configuration names, served by the player's own web server under `/app/themes/volumio3/assets/variants/volumio/fonts/`). |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name` | One of the plugin's fonts or format icons. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
-| `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=…` | One file of the theme, only from inside it. |
+| `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=...` | One file of the theme, only from inside it. |
 
 ## On the player
 

@@ -1,0 +1,81 @@
+# Artwork
+
+A theme can show three kinds of picture besides its own: the album art of what plays, pictures from the playing track's folder, and a slideshow of the artist's fanart. The theme says where each goes; this page says where the pictures come from and what the Artwork tab of the [[Manager]] sets.
+
+## Album art
+
+The art the player shows for the track, a file's embedded or folder art, a stream's or a service's own. A theme places it with `albumart.pos` and `albumart.dimension`, and may cut it with a mask, frame it with a border, or turn it as a record's label. Nothing to set: it is there whenever the player has it.
+
+## Pictures from the track's folder
+
+A theme can show up to five pictures from the folder of the playing track: a back cover, a booklet page, a band logo. Name them as the theme's `folderlayer.N.files` say (`back.png`, `logo.png` by default) and put them beside the music. Files and folders only; a stream has no folder. A remote display gets the picture from the player.
+
+## The artist fanart slideshow
+
+A theme with a `fanart.pos` and `fanart.dimension` offers a box for pictures of the playing artist; the slideshow runs when the Artwork tab's switch is on. Pictures are looked for in this order, and the first source that has any is used:
+
+```mermaid
+flowchart TD
+    A[Playing artist] --> B{"Personal folder on the player? /data/albumart/personal/artist/&lt;Artist&gt;/"}
+    B -- yes --> Z([Show those pictures])
+    B -- no --> C{"&lt;Artist&gt;/fanart/ in the library?"}
+    C -- yes --> Z
+    C -- no --> D{"fanart.tv has pictures? (a key, and a MusicBrainz match)"}
+    D -- yes --> Z
+    D -- no --> E([Volumio's artist picture, one])
+```
+
+### Your own pictures, the recommended way
+
+Put a `fanart` folder inside the artist's folder in your library, next to the album folders, and drop pictures in it:
+
+```text
+Music/
+  Queen/
+    fanart/
+      01.jpg
+      02.jpg
+      03.jpg
+    A Night at the Opera/
+      01 - Death on Two Legs.flac
+    News of the World/
+  Pink Floyd/
+    fanart/
+      01.jpg
+    The Dark Side of the Moon/
+```
+
+| | |
+| --- | --- |
+| Where | `<Artist>/fanart/`, at the artist level. Not inside an album. |
+| Formats | JPEG, PNG, WebP. |
+| Order | By file name; name them `01`, `02`, `03` to choose the sequence. |
+| Priority | These pictures are used instead of fanart.tv's. |
+| Scope | Files from the library, a NAS or a USB drive, since the track's folder is needed. Web radio and streaming fall through to fanart.tv and Volumio's picture. |
+| Remotes | Work the same; the player finds the pictures and serves them. |
+
+For an artist without a folder in the library (a streamed artist), the personal folder on the player, `/data/albumart/personal/artist/<Artist>/`, does the same.
+
+### fanart.tv
+
+With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Artwork tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
+
+### The cache
+
+Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<artist>/` for the display. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Artwork tab drops the copies at once (the MusicBrainz lookups are kept).
+
+## The Artwork tab
+
+<p align="center"><img src="images/manager-artwork.png" width="720" alt="The Artwork tab"></p>
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Artist fanart slideshow | off | The master switch. Fanart shows only when this is on and the theme on show has a fanart box. |
+| fanart.tv key | Personal key | Whose key fanart.tv lookups use: yours, or the project's for testing. |
+| Personal fanart.tv key | empty | Your key. |
+| Fanart change interval | 0 | Seconds between pictures. 0 changes only with the track. |
+| Fanart order | Sequential | File name order, or random. The picture stays when a random meter change keeps the artist. |
+| Fanart transition | None | How pictures change in a background box: at once, a fade out and in, or a merge of the two. An overlay box always cuts. |
+| Transition duration | 600 ms | The fade's or merge's length, 50 to 3000 ms. |
+| Unlimited fanart images per artist | off | Lifts the cap of thirty pictures per artist. Large sets take memory and processor time, most of all on a Raspberry Pi; leave it off unless you know the sets. Toggling it clears the cache. |
+| Clear fanart cache | | Drops the cached copies now. |

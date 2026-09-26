@@ -1,0 +1,122 @@
+# Settings
+
+The plugin's settings page, under Settings, Plugins, Installed Plugins, Glass, holds what operates the display. What manages it, themes, the catalog, artwork, backups, remotes and upgrades, is in the [[Manager]], which the page opens.
+
+<p align="center"><img src="images/settings-page.png" width="720" alt="The settings page"></p>
+
+Each section has its own Apply. A change to the display's own settings restarts the display at its next start; a change to the manager's port applies at once.
+
+## Glass Manager
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Manager port | 5582 | The port the manager listens on. A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. |
+| Manager address | the player's name with `.local` | How browsers reach this player. Enter the player's IP address or a host name on a network where `.local` names do not resolve. |
+| Open the manager here | | Opens the manager in this window, inside Volumio's own page, with its way back. This is the button to use on the player's own screen. |
+| Open the manager in a new tab | | Opens the manager in a tab of its own. |
+
+## Display and Activation
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Screensaver timeout | 15 s | Seconds without a touch before the meters appear while music plays. A touch or a click brings Volumio's interface back, and the timeout runs again. Set the Touch Display plugin's own screensaver longer than this, or turn it off, so the two do not fight. |
+| Meter position | centered | Where a theme smaller than the screen sits: centred, or at Position X and Y. |
+| Position X, Position Y | 0, 0 | The window's top left when the position is manual. |
+| Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
+| Displayport | Display :0 | Which X display the window opens on. `0` is the player's own screen. "No screen of its own, remote displays only" opens no window at all: the tap measures as ever and the player serves remote displays, for a player in a rack. |
+| Format / type display | Icon | How a theme's type area shows the format or service: an icon, a text label, or both. A theme may fix its own with `playinfo.type.mode`. |
+
+## Theme
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Active meter folder | the theme on show | The home theme: the one shown when no edition tag rule matches. The Manager's Themes tab sets it too, with previews. |
+| Edition tag themes | empty | Rules that pick a theme from a bracketed tag in the album or folder name, so a vinyl rip opens a turntable theme and a tape rip a cassette. See below. |
+| Do not delete themes | off | On: an uninstall leaves the theme trees alone, and an install or update never overwrites a theme that is there. |
+
+### Edition tag themes
+
+Entries are separated by commas or new lines:
+
+```text
+Vinyl=1920x1080_name_Vinyl, Tape=1920x1080_name_Tape, SACD=1920x1080_name_Sacd
+```
+
+The left side is the text inside the brackets, matched without regard to case; the right side is a theme folder as the Manager lists it, which must be installed. At the start of playback the album name is read first, then the folder that holds the file; the last `[...]` group in the name is the tag, and anything after the bracket is ignored.
+
+| Name | Tag |
+| --- | --- |
+| `The Dark Side Of The Moon [Vinyl]` | Vinyl |
+| `Meddle [Tape] 1971` | Tape |
+| `[1973] The Dark Side Of The Moon [SACD] MCH` | SACD |
+| the album `The Dark Side Of The Moon`, in a folder `[1973] The Dark Side Of The Moon [Vinyl] 2016` | Vinyl, from the folder, since the album's only bracket is not a rule |
+| `Dark Side Vinyl` | none: a word outside brackets does not match |
+
+A match puts that theme on show for the album, as choosing it in the Manager would; the home theme stays what it is, so the next album without a tag comes back to it. A remote display that follows the player follows the change.
+
+## Meter
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| VU-Meter | Random | Which meter of the theme shows: one by name, `Random` for all of them in turn, or `List` for the ones named below. The Manager's Themes tab sets the same with previews. |
+| VU-Meters for list | empty | The meters for `List`, separated by commas; the available names are listed under the field. |
+| Random mode | On title change | Whether the next meter comes with the next title or after the interval. |
+| Random interval | 120 s | Seconds between meters, 15 to 1000. |
+| Smooth needle | 8 | The needles' inertia, 2 (quick) to 15 (lazy): how many measurements are averaged. |
+| Meter sensitivity | 0 dB | Adds to or takes from the needles' deflection without touching the sound: positive for quiet or ReplayGain-normalised material, negative for hot masters. |
+
+## Frame rate
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Frame rate | 30 | Frames a second. Needle meters need no more than 30; records and reels look smoother at 60. Glass paints only what changed, so a still theme costs little at any rate; 20 suits a Raspberry Pi 3 with a large spectrum, 15 a Zero 2 W. |
+
+## Rotation and Reels
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Rotation quality | Medium | How often turning pictures are redrawn: Low at 4 times a second, Medium at 8, High at 15, or Custom. |
+| Rotation FPS | 8 | The custom rate, 4 to 30. |
+| Vinyl rotation speed | 1.0 | A multiplier on the theme's record speed, 0.1 to 5, with Custom quality. |
+| Left spool speed, Right spool speed | 1.0 | Multipliers on the theme's reel speed, with Custom quality. |
+| Adaptive spool speeds | off | Reels turn as real ones do: a full reel slowly, an empty one fast, with the progress of the track or the queue. |
+| Reel rotation direction | Counter-clockwise | The reels' direction, for themes that do not say. |
+
+## Text Scrolling
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Scrolling mode | Use skin value | Where the scrolling speed comes from: the theme's `meters.txt` (40 when it says nothing), the default of 40, or the three values below. |
+| Artist, Title, Album scrolling speed | 40 | Pixels a second, 5 to 200, with Custom mode. |
+
+Scrolling direction and the ticker are the theme's; the [[Meters-Reference]] has them.
+
+## Animation
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Start/Stop Animation | on | Fade the meters in when they appear and out when they leave. |
+| Transition effect | Fade | Fade, or none. |
+| Transition duration | 0.5 s | 0.1 to 5 seconds. |
+| Transition color | Black | The colour faded through, black or white. |
+| Transition opacity | 100 percent | How solid the fade is. |
+
+The same fade plays between meters when the theme rotates them.
+
+## Playback Behavior
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Keep display active after pause/stop | 30 s | How long the meters stay after playback pauses or stops, so a track change (which the player reports as stop then play) does not blink the screen, and a short pause does not restart the display. Disabled, 5 s, 15 s, 30 s, 1, 2 or 5 minutes. |
+| Time display during persist | Freeze | While paused: keep the track's time as it was, or count down to when the display leaves. |
+| Queue progress mode | Single track | Whether reels and the tonearm follow the track or the whole queue. A stream, or an empty queue, follows the track. |
+
+## Where the settings live
+
+| File | Holds |
+| --- | --- |
+| `/data/configuration/user_interface/glass/config.json` | The settings page's values and the manager's own. |
+| `/data/plugins/user_interface/glass/config/meter.txt` | The display's meter configuration: the theme on show, the meter selection, and the values above that the display reads. |
+| `/data/plugins/user_interface/glass/config/spectrum.txt` | The spectrum configuration. |
+
+The three are what a backup holds; the [[Backups]] page has how they move between players.
