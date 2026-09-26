@@ -1,0 +1,62 @@
+# The Glass Manager
+
+The manager is a web application the plugin serves on its own port, 5582 unless `managerPort` in the plugin's configuration says otherwise. It holds everything that manages the display rather than operates it. The settings page opens it in the same window (through Volumio's iframe page) or in a tab of its own, and any browser on the network reaches it at `http://<player>.local:5582/`. Like Volumio's own interface it has no login: it is for the network the player is on.
+
+The page is `plugin/manager/manage.html`, one file with no framework. It reads the plugin's strings in the interface language through the API, so the manager speaks the languages the plugin does.
+
+## What it manages
+
+- **Themes.** Every folder under the meter templates, with the meters it holds and whether a spectrum twin stands beside it. A theme's previews are drawn by the display itself: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/` until the theme's meters file or the plugin's version changes. A theme can be put on show, given its meter rotation (all meters at random, a list, or one, moving on a timer or with the title), or removed; the last theme stays, and removing the one on show moves the display to another first.
+- **Catalog.** The index that peppy_templates publishes (`catalog/index.json`), fetched with its ETag and kept on the player. Entries are browsed by size, kind and state; the size filter starts at the theme on show. An install downloads the zip, checks its size and SHA-256 against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or spectrum tree through a staging directory that replaces the folder in one rename, records the checksum in `catalog/installed.json`, and draws the previews. A changed zip shows as an update; a folder that exists without a record shows as present.
+- **Uploads.** A theme zip sent from the browser installs the same way, in any of the layouts the catalog holds: one folder, files at the zip root, a `templates/` prefix, a bundle of folders, or meter and spectrum twins.
+- **Artwork.** The artist fanart settings, and the clearing of the fanart cache.
+- **Backups.** The settings backups: create, restore, delete.
+- **Status.** The plugin's version and binary, whether the display is up, the theme on show and its rotation, the player's state as the channel saw it last and the displays connected to it, the audio rings in `/dev/shm`, the catalog, the free space in the player's internal storage, and the manager's own address.
+
+Installs, uploads and removals run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
+
+## Files on the player
+
+```
+/data/INTERNAL/glass/
+  catalog/index.json      the index as last fetched, with its ETag
+  catalog/installed.json  what was installed from the catalog, by name and checksum
+  catalog/thumbs/         catalog thumbnails as they were looked at
+  catalog/downloads/      zips while they install (empty otherwise)
+  previews/<theme>/       <meter>.png and <meter>.thumb.png, with a stamp
+```
+
+Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the manager belong to the player's user.
+
+## The API
+
+Every route is under `/api` and answers JSON. An error is `{ "error": "<code>", "message": "..." }` with a 4xx or 5xx status; a code that starts with `GLASS.` is the key of one of the plugin's strings.
+
+| Route | What it does |
+|---|---|
+| `GET /` | The page. |
+| `GET /api/i18n?lang=xx` | The plugin's strings in a language, English behind them. |
+| `GET /api/status` | The status page's data. |
+| `GET /api/themes` | The installed themes: folder, meters, spectra, size, whether on show, preview state (`none`, `stale`, `fresh`, `queued`, `rendering`), the catalog entry it came from. |
+| `POST /api/themes/:folder/activate` | Put the theme on show. |
+| `DELETE /api/themes/:folder` | Remove the theme from both trees. |
+| `GET /api/themes/:folder/previews` | The rendered meters with their picture URLs. |
+| `POST /api/themes/:folder/render` | Draw the previews unless fresh; `{ "force": true }` draws again, `{ "wait": true }` answers when done. |
+| `GET /api/themes/:folder/preview/:meter[?thumb=1]` | A rendered picture. |
+| `GET /api/meter`, `POST /api/meter` | The rotation of the theme on show: `mode` (`random`, `list`, `single`), `names`, `onTitle`, `interval` (15 to 1000 s). |
+| `GET /api/catalog` | The catalog with each entry's state (`absent`, `installed`, `update`, `present`); fetches the index when none is kept. |
+| `POST /api/catalog/refresh` | Fetch the index again. |
+| `GET /api/catalog/thumb/:name` | An entry's thumbnail, cached. |
+| `POST /api/catalog/install` | `{ "name": "..." }` starts an install; answers 202 with the job. |
+| `POST /api/upload?name=file.zip` | The zip as the request body starts an install; answers 202 with the job. |
+| `GET /api/jobs`, `GET /api/jobs/:id` | Jobs: `state` (`queued`, `downloading`, `checking`, `unpacking`, `rendering`, `done`, `failed`), `progress`, `folders`, `error`. |
+| `GET /api/artwork`, `POST /api/artwork` | The fanart settings. |
+| `POST /api/artwork/clear-cache` | Clear the cached fanart pictures. |
+| `GET /api/settings`, `POST /api/settings` | `themeTagRules`, `doNotDeleteThemes`. |
+| `GET /api/backups`, `POST /api/backups`, `POST /api/backups/:name/restore`, `DELETE /api/backups/:name` | The settings backups. |
+
+A folder name is one the display accepts: letters, digits, spaces, dots, underscores, brackets, plus and hyphens, starting with a letter or digit. Anything else is refused with `bad-folder`.
+
+## Theme zips
+
+A zip holds one or more units: a directory with `meters.txt` (installed under `templates/`) or `spectrum.txt` (under `templates_spectrum/`). The unit's folder is the directory's name, or the zip's name when the directory is the zip root or a plain `templates/` or `templates_spectrum/` container. Everything under the unit's directory lands under its folder with paths kept. Entries that leave their directory, symbolic links, directories and `.DS_Store` files are left out; an encrypted or damaged zip is refused. The same rule generates the catalog's index, so the two always agree.

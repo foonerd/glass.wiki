@@ -7,4 +7,5 @@ Technical notes for [foonerd/glass](https://github.com/foonerd/glass). The agree
 - [[Stations]] — what each crate reads and writes
 - [[Contracts]] — FIFO layouts and the player boundary Glass consumes
 - [[Tests]] — scene checks that do not need a display
+- [[Manager]] — the plugin's web application: themes, catalog, uploads, artwork, backups, status, and its API
 - [[Standards]] — commit types and version rules

@@ -36,6 +36,11 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 | `glass --once --headless --record /tmp/step.json` on a player | While the plugin runs, the run prints `glass: channel /tmp/glass_channel` and the recorded input's metadata is what the channel pushed, `infinity` included; without the plugin the player is asked over HTTP and `infinity` stays false. |
 | `scripts/tap_exact.sh [libglasstap.so] [tapdump]` | Plays three megabytes of random frames as S16, S24_3LE, S32 and DSD_U32 through a `type glasstap` PCM into a file and compares: every byte must come out as it went in. Needs `aplay`; CI runs it on the x64 build after the cross builds. |
 | `tapdump 2` on a player while FM or DAB plays | The ring named by the radio's own `aplay` process shows moving peaks: every source that plays through `volumio` meters, in both audio selections. |
+| `glass --headless --snapshot /tmp/snap --thumb 320 --theme ... --settle 0.5` | Every meter of the theme as a PNG and a 320 px thumbnail beside it, in under a second a meter on a Pi 5; what the manager runs for its previews. |
+| `node --test plugin/manager/test/*.test.js` | The zip reader against zips built in the test: the four layouts, twins, escapes and links left out, checksums, replacement of an installed folder. `scripts/check.sh` runs it (through docker when node is absent). |
+| `scripts/check.sh` | Besides the Rust checks, `node --check` on the plugin and the manager tests. |
+
+`glass --record` without `--once` keeps only the last step: the file is written again at every frame.
 
 `--settle` covers the fade in, the level ramp, the album art fetch and the fanart answer; make it longer for themes that fetch art over the network on a slow link. Snapshots are the frame as rendered, alpha included, at the theme's size. Copy them off the device with `scp` (quote names with spaces) or look at them in the browser through the player's own file share.
 

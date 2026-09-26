@@ -4,4 +4,5 @@
 - [[Stations]]
 - [[Contracts]]
 - [[Tests]]
+- [[Manager]]
 - [[Standards]]
