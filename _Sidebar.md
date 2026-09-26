@@ -5,4 +5,5 @@
 - [[Contracts]]
 - [[Tests]]
 - [[Manager]]
+- [[Remotes]]
 - [[Standards]]

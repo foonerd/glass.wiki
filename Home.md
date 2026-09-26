@@ -8,4 +8,5 @@ Technical notes for [foonerd/glass](https://github.com/foonerd/glass). The agree
 - [[Contracts]] — FIFO layouts and the player boundary Glass consumes
 - [[Tests]] — scene checks that do not need a display
 - [[Manager]] — the plugin's web application: themes, catalog, uploads, artwork, backups, status, and its API
+- [[Remotes]] — Glass on another machine: the frames over UDP, the channel over TCP, the beacon, and what a remote brings from the player
 - [[Standards]] — commit types and version rules
