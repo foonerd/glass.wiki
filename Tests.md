@@ -33,6 +33,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 | `glass --threads 1 --theme ... --meter ...` | Paint every frame on one thread (or on `N`). Without the flag a frame takes from one thread up to one a core as it needs; the profile line's `painters` field shows how many it settled on. |
 | `GLASS_PROFILE=1 glass ...` | Besides the timings, the profile line says how much of the frame the last frames painted and in how many boxes: a still player paints nothing, a needle meter a few percent, a turning record its own box. |
 | `GLASS_PROFILE=1 glass ...` | Two memory lines: what the meter's pictures and fonts hold once loaded, and what moves between frames (the canvas, turned pictures, lines of text, album art, layers, fanart, record and reels), in kB by store. Fonts are mapped files: only the pages the glyphs touch are resident. |
+| `glass --once --headless --record /tmp/step.json` on a player | While the plugin runs, the run prints `glass: channel /tmp/glass_channel` and the recorded input's metadata is what the channel pushed, `infinity` included; without the plugin the player is asked over HTTP and `infinity` stays false. |
 
 `--settle` covers the fade in, the level ramp, the album art fetch and the fanart answer; make it longer for themes that fetch art over the network on a slow link. Snapshots are the frame as rendered, alpha included, at the theme's size. Copy them off the device with `scp` (quote names with spaces) or look at them in the browser through the player's own file share.
 
