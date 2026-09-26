@@ -34,14 +34,14 @@ Power is the board's rails with the display and fan on them; the idle board read
 
 ```mermaid
 xychart-beta
-    title "Processor share of one core at 30 frames a second"
+    title "Processor share of one core at 30 frames a second: Glass as bars, the Python engine as the line"
     x-axis ["PLX-500", "VTEBT", "Streamer CD", "Pioneer Gold", "Thorens", "Denon DP400", "Akai 77", "Revox B77"]
     y-axis "percent" 0 --> 100
     bar [41, 30, 28, 38, 45, 38, 42, 44]
-    bar [78, 48, 76, 76, 84, 74, 52, 70]
+    line [78, 48, 76, 76, 84, 74, 52, 70]
 ```
 
-The first bar of each pair is Glass, the second the Python engine. On power the two boards read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
+The bars are Glass, the line is the Python engine on the same meters. On power the two boards read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
 
 These figures are from the release that introduced painting by row bands; the two releases after it, which paint only the boxes that change and trim the memory, took the same meters lower still. Measured on the same board at 30 frames a second:
 
