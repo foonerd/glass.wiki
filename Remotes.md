@@ -16,7 +16,7 @@ A player with no screen of its own, a headless box in a rack, sets its display t
 
 ```text
 glass --remote                         # as the remote's settings say; a first start shows where the settings page is
-glass --remote hanger.local            # add this player and show it
+glass --remote living-room.local       # add this player and show it
 glass --remote discover                # listen ten seconds for players' beacons and add the first
 glass --remote --settings              # the settings page in a browser, of the remote already running or of this one
 glass --remote 192.168.1.20 --manager-port 5590 --name Kitchen --cache /var/lib/glass-remote --config /etc/glass-remote.json
@@ -112,7 +112,7 @@ JSON, every five seconds: `{"glass":"subscribe","protocol":1,"id":"<stable id>",
 JSON, every five seconds and when the configuration changes, to the network broadcast address and to each interface's own:
 
 ```json
-{"glass":"player","protocol":1,"name":"hanger","host":"hanger.local",
+{"glass":"player","protocol":1,"name":"living-room","host":"living-room.local",
  "frames_port":5580,"channel_port":5581,"manager_port":5582,"player_port":3000,
  "release":"0.7.0","config":"9746a5ec","theme":"1280x720_custom_3","meter":"random"}
 ```
