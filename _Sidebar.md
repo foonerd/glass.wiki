@@ -9,6 +9,7 @@
 - [[Catalog]]
 - [[Backups]]
 - [[Remotes]]
+- [[Performance]]
 - [[Troubleshooting]]
 - [[Logging]]
 
