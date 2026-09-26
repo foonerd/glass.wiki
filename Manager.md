@@ -1,6 +1,8 @@
 # The Glass Manager
 
-The manager is a web application the plugin serves on its own port, 5582 unless the settings page says otherwise. It holds everything that manages the display rather than operates it. The settings page opens it in the same window (through Volumio's iframe page) or in a tab of its own, and any browser on the network reaches it at `http://<player>.local:5582/`. Like Volumio's own interface it has no login: it is for the network the player is on.
+The manager is a web application the plugin serves on its own port, 5582 unless the settings page says otherwise. It holds everything that manages the display rather than operates it. The settings page opens it in the same window (inside Volumio's iframe page, with its title bar and way back, which is how it is used on the player's own display) or in a tab of its own, and any browser on the network reaches it at `http://<player>.local:5582/`. Like Volumio's own interface it has no login: it is for the network the player is on.
+
+Volumio's interface opens every `openUrl` button in a new tab; the "open here" button therefore uses the interface's `oauth` button type, the one it navigates in place, with the iframe page as its performer URL (the two query parameters it appends are ignored). Inside Volumio's page the manager's inputs take the kiosk's on-screen keyboard through the `volumio-input-focus` and `volumio-keystroke` messages, as the radio plugin's page does.
 
 The port and the address are set on the settings page (`managerPort`, `managerHost` in the plugin's configuration). A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. The address is the name the buttons and the status page use: empty is the player's name with `.local`, which mDNS resolves on most networks, or an IP address or host name where `.local` names do not resolve.
 
