@@ -1,6 +1,6 @@
 # Performance
 
-Glass was built to be cheap on the player: it paints only the boxes that change, keeps every picture decoded once, maps fonts from disk, and measures the audio on a thread of its own inside the sound path. This page has the numbers, how they were taken, and what to turn when a player is short of processor time.
+Glass was built to be cheap on the player: it paints only the boxes that change, keeps every picture decoded once, maps fonts from disk, and measures the audio on a thread of its own inside the sound path. This page has the numbers, how they were taken, what to turn when a player is short of processor time, and, for developers, how the frame is made and how it scales across cores.
 
 ## The benchmark
 
@@ -43,28 +43,82 @@ xychart-beta
 
 The first bar of each pair is Glass, the second the Python engine. On power the two boards read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
 
-Needle meters without turning pictures are far cheaper than these: about 4 percent of a core at 30 frames a second on the same board. A spectrum of sixty bars adds about a fifth of a core.
+These figures are from the release that introduced painting by row bands; the two releases after it, which paint only the boxes that change and trim the memory, took the same meters lower still. Measured on the same board at 30 frames a second:
 
-## Where the time goes
+| Meter | Before | After | Painted per frame | Boxes | Raster, ms | Upload, ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Thorens turntable | 37 percent | 30 percent | 45 percent of the screen | 3.3 | 8.2 | 1.2 |
+| Streamer CD | 25 percent | 18 percent | 27 percent | 3.0 | 5.1 | 0.9 |
+| A needle meter (black-white) | 10 percent | 3.5 percent | 5 percent | 2.0 | 0.8 | 0.4 |
+| Revox B77 tape recorder | 45 percent | 41 percent | 71 percent | 6.2 | 11.8 | 1.6 |
+| Pioneer PLX-500 | 40 percent | 29 percent | 42 percent | 3.2 | 8.7 | 1.0 |
+| Thorens at 60 frames a second | 52 percent | 49 percent | 45 percent | 1.6 | 7.0 | 1.0 |
+
+A needle meter costs a few percent of one core. The reels' 71 percent is inherent: every pixel of a turning reel changes every frame. A spectrum of sixty bars adds about a fifth of a core.
+
+## How a frame is made
+
+```mermaid
+flowchart LR
+    R[(Ring)] -->|poll| I[Input: levels, spectrum, state]
+    I -->|step, pure| S[Scene: every element as geometry]
+    S -->|plan| O[Ops: read-only draw steps with keys and boxes]
+    O -->|diff against last frame| D[Damage: the boxes whose keys changed]
+    D -->|paint, in strips, across threads| F[Frame over the composed base]
+    F -->|upload the boxes| W[Window texture]
+```
 
 | Stage | What it does | Share of a frame |
 | --- | --- | --- |
 | Poll | Reads the ring and the channel. | under 1 percent |
-| Step | The scene: needle angles, text offsets, what turned. | 1 to 2 percent |
-| Raster | Paints the boxes that changed over the base picture. | 80 to 90 percent |
-| Show | Uploads the changed boxes to the window. | 10 to 15 percent |
+| Step | The scene: needle angles, text offsets, what turned. Pure, replayed in tests without a display. | 1 to 2 percent |
+| Plan | Turns pictures that changed angle into the cache, sets type, lists the ops. | a few percent |
+| Paint | Copies the base into the damaged boxes and runs the ops that meet them. | 80 to 90 percent |
+| Upload | Sends the boxes to the window's streaming texture and presents. | 10 to 15 percent |
 
-The raster is the frame. Three things keep it small:
+Three things keep the paint small:
 
-- **Only what changed.** Every drawn element is a box with a key; a box whose key is the same as last frame's is not painted and not uploaded. A still theme with a slow needle repaints a few thousand pixels a frame of a million on screen.
-- **Composed once.** The background, the screen picture and the still parts of the face are composed once per meter into a base the frame is painted over.
-- **Turning pictures by row spans.** A record, a reel, a knob or a needle is turned by row spans of its opaque pixels with a nearest fixed point step, and the result cached by angle for the small pictures. The Python engine kept a full frame per degree of rotation, which is where its memory went.
+- **Only what changed.** Every op has a key (a hash of its fields, pictures by identity) and a box. The damage is the boxes of the ops whose keys differ from last frame's, merged when a union costs no more than its parts, at most eight boxes. A box whose key is unchanged is neither painted nor uploaded. Painting inside the boxes is exact by construction: the same read-only ops run over the same base, and a test asserts byte equality against whole repaints across thirty frames of needles, turning art, scrolling text, a fade, a text change and a picture swap.
+- **Composed once.** The screen picture, the background and the still parts of the face are composed once per meter into a base the frame is painted over. The base is not kept per frame; it is copied into the damaged boxes only.
+- **Turning pictures by row spans.** A record, a reel, a knob or a needle is turned by the row spans of its opaque pixels with a nearest fixed point step, so a round reel in a square picture is read as a disc and its box is its real reach, not its diagonal. Small turned pictures are cached by angle; the cache holds 16 MB and lets go of angles not shown for ten seconds, so a tonearm's drop trail does not stay.
 
-`GLASS_PROFILE` in the display's environment prints these stages for every sixty frames; the [[Logging]] page has it.
+`GLASS_PROFILE` in the display's environment prints these stages, the painter count, the share of the screen painted and the memory kept and moving, once every sixty frames; the [[Logging]] page has it.
 
-## Threads
+## Threads and cores
 
-A frame is painted in row bands across threads when it needs them. The display starts on one thread and adds one, up to one per core, when frames overrun their period, and hands them back when they stop; `--threads N` fixes the count. On the Pi 5 one thread keeps up with every theme in the pool at 30 frames a second, and four threads paint a frame twice as fast for a third more processor time, so the display stays on one unless it must.
+The canvas is cut into strips of sixteen rows; each strip carries its pieces of the damaged boxes, and the strips are pulled from a shared queue by the painter threads, so a heavy strip does not hold the others. Only painting runs across threads: polling, stepping and planning are one thread's work, and the upload is the window's.
+
+The painter count adapts. The display starts with one painter and judges painting only: a frame whose painting takes more than 0.8 of the period is an overrun; more than 5 percent overruns in a one second window adds a painter, up to one per core and at most eight; a painter is given back after five seconds when the measured cost with one fewer is under half the period. The first three seconds after a start and one after a change are not judged, since a start turns fresh pictures for over a second. `--threads N` fixes the count.
+
+Measured on the Pi 5 with the Thorens turntable and the Streamer CD, processor share of one core and the paint's wall time:
+
+| Meter | Painters | Frames a second | Processor | Paint, ms |
+| --- | --- | --- | --- | --- |
+| Thorens | 1 | 30 | 38.5 percent | 11.0 |
+| Thorens | 4 | 30 | 50.0 percent | 4.0 |
+| Thorens | 1 | 60 | 53.5 percent | 7.6 |
+| Thorens | 4 | 60 | 97.5 percent | 3.9 |
+| Streamer CD | 1 | 30 | 26.5 percent | 6.3 |
+| Streamer CD | 4 | 30 | 37.3 percent | 2.9 |
+| Thorens | as needed | 30 | 37.3 percent | 10.8, one painter |
+| Thorens | as needed | 60 | 52 percent | 7.3, one painter |
+| Revox B77, clock held at 1.5 GHz | as needed | 60 | | 12.3 then 6.6, a second painter after four seconds |
+
+Four painters cut the paint's wall time 1.9 to 2.6 times and cost 30 to 45 percent more processor seconds: the memory bandwidth is shared, each thread copies its strips of the base, and threads are woken per frame. So on a Pi 5 the adaptive count stays at one, where every theme in the pool keeps 30 frames a second, and steps up only when painting stops fitting the period, as it did with the clock held down. A theme with two reels scales best, 1.86 times on two painters, because its damage is two boxes of equal weight. On a Pi 3 or a Zero 2 W the same policy reaches for the other cores from the start with a turntable theme, which is the point of it: the light half of the pool fits one core at 15 frames a second at 1280x720, the heavy turntables and tape decks land at 8 to 13 on one core and need the others, and everything fits at 800x480.
+
+Two notes for anyone measuring. The ondemand governor lowers the clock when a core idles, so a frame's wall time at 30 frames a second is longer than at 60 on the same meter (11.0 against 7.8 ms for the Thorens), and the processor share is inflated at low clocks; pin `scaling_governor` and `scaling_max_freq` before comparing rates. And the figures here are from the 32 bit userland; the 64 bit builds run the same code and have not been measured on the bench.
+
+### The other threads
+
+| Thread | In | What it does |
+| --- | --- | --- |
+| The frame loop | `glass` | Polls, steps, plans, uploads, sleeps the rest of the period. |
+| Painters | `glass` | One to one per core, painting strips. |
+| Picture decoding | `glass` | Album art, folder pictures and fanart are decoded and scaled off the frame loop, and handed over when ready, so a new track does not stall a frame. |
+| The channel | `glass` | Reads the player's state lines; the frame loop takes what arrived. |
+| The settings page | `glass --remote` | Serves the page and its API; a change lands as a counter the frame loop compares once a frame. |
+| Measuring | `glasstap`, inside the source's own process | Takes the peaks, RMS and the 2048 point spectrum of every period of audio and writes the ring; the audio thread only copies. About 2 percent of a core at 44.1 kHz stereo. |
+| The frames daemon | `glass-serve` | One loop: reads the ring, merges hops, sends to subscribers, sleeps a few milliseconds. |
 
 ## Memory
 
@@ -72,15 +126,17 @@ A frame is painted in row bands across threads when it needs them. The display s
 | --- | --- |
 | The composed base of a 1280x720 meter | 3.7 MB |
 | The frame being painted | 3.7 MB |
+| The face's front picture, kept as opaque spans only | 2 to 4 MB |
 | A turntable theme's pictures, decoded | 30 to 60 MB |
-| The plugin's fonts | mapped from disk, resident by the pages touched |
+| The turned picture cache | at most 16 MB, angles not shown for ten seconds let go |
+| The plugin's fonts | mapped from disk, resident by the pages touched, shared between styles and processes |
 | Shared libraries, SDL2 and its GL driver | about 47 MB, shared with the system |
 
-A heavy theme sits at 105 to 140 MB resident on a 32 bit system; a light one nearer 90 MB. The Python engine sat at 700 to 1500 MB for the same themes.
+A heavy theme sits at 85 to 140 MB resident on a 32 bit system, a light one nearer 90 MB. The Thorens turntable went from 125 to 87 MB resident, and its private memory from 72 to 33 MB, when the fonts were mapped instead of read (the plugin's italic face alone is 16.7 MB), the turned cache was given its budget and the front picture kept only its opaque spans. The Python engine sat at 700 to 1500 MB for the same themes, most of it a prepared frame per degree of rotation.
 
 ## The audio tap
 
-The tap sits in the ALSA chain of every source and passes the stream through byte for byte; the measurement, peaks, RMS and a 2048 point spectrum, runs on a thread of its own and costs about 2 percent of a core at 44.1 kHz stereo, a little more for high rates and DSD. The sound is not touched: the pass-through is proven bit exact for every format in the project's own workflow before a release.
+The tap sits in the ALSA chain of every source and passes the stream through byte for byte; the measurement runs on a thread of its own and costs about 2 percent of a core at 44.1 kHz stereo, a little more for high rates and DSD. The sound is not touched: the pass-through is proven bit exact for every format in the project's own workflow before a release. The ring under `/dev/shm` is written by the source's process and read by the display and the daemon without a lock: a header with the sequence and the time of the last hop, and slots the reader checks for a write in progress.
 
 ## Remote displays
 
@@ -96,5 +152,6 @@ A remote costs the player nothing to draw: the daemon reads the ring and sends o
 | Records and reels look stepped | Rotation quality to High in the Rotation section: 15 redraws a second instead of 8. |
 | A theme fine at 30 but the fan runs | Rotation quality to Medium or Low; 25 frames a second. |
 | Fanart with fades on a small player | A longer change interval, or no transition. |
+| Measuring a change | `GLASS_PROFILE=1`, the governor pinned, ten seconds per meter, the same eight meters. |
 
 The frame rate is the biggest lever: the processor share of a theme is close to proportional to it between 15 and 60.
