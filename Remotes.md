@@ -63,14 +63,14 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 | 20 | u32 | rate, Hz |
 | 24 | u8 | channels |
 | 25 | u8 | reserved |
-| 26 | u16 | frames in the hop |
+| 26 | u16 | frames in the hop (the ring's count since the last datagram, not its running total) |
 | 28 | f32 ×2 | peak left, right (1.0 full scale) |
 | 36 | f32 ×2 | RMS left, right |
 | 44 | u8 ×N | the two channels' average spectrum: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
 
 N is 1024 for the tap's 2048-point FFT: 1068 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bins' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as a frame whose two spectra are that average, which is what the display mixes them to.
 
-When the player's ring goes quiet the daemon sends one frame of silence; a remote that hears nothing for half a second shows silence anyway.
+When the player's ring goes quiet the daemon sends one frame of silence, which a remote takes as a stop; a remote that hears nothing for half a second shows silence anyway. A remote times its meter decay by the players' stamps on the packets, the time between two at the stream's rate, so a dropped datagram lengthens the decay of the next rather than losing it; the frames field stands in for the first packet and when the stamps are out of order.
 
 ### Subscribe (UDP, remote to player, to the frames port)
 
