@@ -14,6 +14,7 @@
 Themes
 
 - [[Themes]]
+- [[Skin-Creation-Guide]]
 - [[Meters-Reference]]
 - [[Spectrum]]
 

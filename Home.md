@@ -22,7 +22,8 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 
 | Page | What it is for |
 | --- | --- |
-| [[Themes]] | What a theme is made of, and how to make a meter, a turntable or a cassette. |
+| [[Themes]] | What a theme is made of, where themes live, how they are shared. |
+| [[Skin-Creation-Guide]] | Making a theme from an empty folder to the screen: pictures, coordinates, a meter, a turntable and a cassette step by step. |
 | [[Meters-Reference]] | Every key of `meters.txt`. |
 | [[Spectrum]] | Placing a spectrum in a theme and styling its bars. |
 

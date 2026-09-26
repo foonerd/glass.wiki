@@ -58,9 +58,47 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 
 The settings page holds what operates the display: the screensaver timeout, the window's position, which display to use, the meter selection and its rotation, the meter's response, the frame rate, rotation of records and reels, scrolling, transitions, and what happens on pause. The [[Settings]] page goes through each.
 
-## A second screen
+## A second screen: remote displays
 
-Glass runs as a remote display on any Linux machine with a screen: a Raspberry Pi on the wall, a laptop, a PC. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network. Turn serving on in the Manager's Remotes tab, unpack the release archive for the second machine and run its installer; the [[Remotes]] page has the rest.
+Glass runs as a remote display on any Linux machine with a screen, a Raspberry Pi on the wall, a laptop, a PC. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
+
+### On the player
+
+Open the Manager's Remotes tab and turn "Serve remote displays" on. The three ports are pre-filled and can be changed there.
+
+### On the second machine
+
+1. Download the release archive for its processor from the [releases page](https://github.com/foonerd/glass/releases): `glass-<version>-x64.tar.gz` for a PC, `armv8` for a 64 bit Raspberry Pi OS, `armv7` for a 32 bit one.
+2. Unpack it and run the installer as the user who will run the display:
+
+```sh
+tar xzf glass-<version>-x64.tar.gz
+glass-<version>-x64/remote/linux/install.sh
+```
+
+It puts `glass` in `~/.local/bin` and two entries in the applications menu: "Glass Remote", the display, and "Glass Remote Settings", its settings page. SDL2 is the one library it needs (`sudo apt install libsdl2-2.0-0`). `install.sh --service` also installs a user service that starts the display with the session and keeps it running, for a screen on the wall.
+
+3. Start "Glass Remote", or from a terminal:
+
+```sh
+glass --remote
+```
+
+The first start shows the address of the remote's settings page on the screen, `http://<the machine>:5583/`.
+
+### Configure the remote
+
+Open that page in any browser on the network, or start "Glass Remote Settings".
+
+<p align="center"><img src="images/remote-page.png" width="720" alt="The remote's settings page"></p>
+
+1. **Player.** Press "Find players on the network" and choose the player, or type its name or address and press "Add this player". The remote shows it at once.
+2. **Theme.** Follow the player, its theme and meter selection as the player has them, changing when the player's change; or an own theme from the player's installed themes, with the remote's own choice of meters and rotation.
+3. **Display.** Full screen with the theme fitted to the screen, a window, or a frameless window at a fixed place; a frame rate of the remote's own if wanted.
+4. **Levels.** A gain for this remote's needles and bars, when the theme reads quiet or loud on the second screen.
+5. Press Apply. Every change applies while the display runs.
+
+The player's Remotes tab lists the remote with a link back to its settings page. The [[Remotes]] page has the details, the wire and the API.
 
 ## Where to go next
 
