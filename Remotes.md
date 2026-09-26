@@ -8,7 +8,9 @@ A remote display is Glass on another machine, showing a player's meters with the
 4. **Artwork**: album art by the player's own URL; artist fanart through the player's endpoint.
 5. **A beacon**: how a remote finds a player on the network.
 
-Everything is on by default on the player (`remotesEnabled`); the ports are `remoteFramesPort` 5580, `remoteChannelPort` 5581, `remoteBeaconPort` 5579 in the plugin's configuration, and the manager's own port. A LAN with no remote carries no frames: frames go only to remotes that subscribed.
+Serving remotes is off until the manager's Remotes tab turns it on; the tab also sets the three ports, pre-filled with 5580 (frames, UDP), 5581 (channel, TCP) and 5579 (beacon, UDP), which must differ from each other and from the manager's port. A change applies at once: the daemon, the channel and the beacon start again on the new ports, and a port something else holds is reported on the tab. In the plugin's configuration these are `remotesEnabled`, `remoteFramesPort`, `remoteChannelPort` and `remoteBeaconPort`. A LAN with no remote carries no frames: frames go only to remotes that subscribed.
+
+A player with no screen of its own, a headless box in a rack, sets its display to "no screen of its own, remote displays only" on the settings page: it opens no window, the tap measures as ever, and the remotes are served. That is PeppyMeter's server mode.
 
 ## Running a remote
 
@@ -16,7 +18,10 @@ Everything is on by default on the player (`remotesEnabled`); the ports are `rem
 glass --remote hanger.local            # a player by name or address
 glass --remote discover                # listen ten seconds for players' beacons and take the first
 glass --remote hanger.local --name Kitchen --cache /var/lib/glass-remote
+glass --remote 192.168.1.20 --manager-port 5590   # a player whose manager port was moved
 ```
+
+A player named by hand is asked, through its manager, which ports it uses, so ports moved on the Remotes tab are found; when the manager does not answer the defaults are used and said. A player found by its beacon carries its ports in the beacon.
 
 On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is, and draws. When the player's theme changes, the channel says so and the remote starts itself again with the new theme. A touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`.
 
@@ -88,7 +93,8 @@ Down, when the configuration changes:
 
 | Route | What it gives |
 | --- | --- |
-| `GET /api/remote/status` | The ports, the beacon as it is sent, the frames daemon's subscribers, the remotes on the channel. |
+| `GET /api/remote/status` | The ports, the beacon as it is sent, the frames daemon's subscribers, the remotes on the channel, any problem the daemon or the channel reported, whether the player is headless. |
+| `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
 | `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts` and `assets.icons` (name, sha256, bytes), `webfonts` (the Lato files the configuration names, served by the player's own web server under `/app/themes/volumio3/assets/variants/volumio/fonts/`). |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name` | One of the plugin's fonts or format icons. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
