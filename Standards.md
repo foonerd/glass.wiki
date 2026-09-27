@@ -7,7 +7,9 @@ Glass uses two public specifications.
 
 The current version is the newest section of `CHANGELOG.md` in the code repository, the newest tag on its [releases page](https://github.com/foonerd/glass/releases), and what an installed Glass shows at the top of its [[Manager]]. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository; every crate and every binary share it, and the plugin's `package.json` carries the same one. Nothing is published to a crate registry.
 
-A released version is a git tag, `v0.7.13`, on the commit that carries that number; a section in `CHANGELOG.md`; and a GitHub release with the plugin zip and the remote's archive, built by the repository's automation from that tag.
+A released version is a git tag, `v0.7.13`, on the commit that carries that number; a section in `CHANGELOG.md`; and a GitHub release with the plugin zip and the remote's archives, built by the repository's automation from that tag.
+
+Once a minor line is superseded, its releases are taken down and the tags of its patch cuts are removed; the tag of the line's first cut (`v0.6.0`) and every changelog section remain, so the history is complete in the repository and the releases page shows the current line only. An installed Glass upgrades to the latest release, never to an earlier one, so nothing depends on an old release.
 
 ## Commits
 
