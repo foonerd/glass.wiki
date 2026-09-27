@@ -127,6 +127,15 @@ A job:
 | `POST /api/artwork` | The same fields to set; answers with `ok` and the settings as set. |
 | `POST /api/artwork/clear-cache` | Drops the cached fanart copies. `{ "ok": true }`. |
 
+## Fonts
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/fonts` | `styles`: for each of `light`, `regular`, `bold`, `italic` and `digi`, `{ "kind": "builtin" \| "custom" \| "player" \| "other", "value" }` (the uploaded or player font's file name, or the configured value as it stands); `builtIn`: which styles have their built-in face on this player; `player`: `{ "path", "fonts": [names] }`, the fonts under the meter configuration's `font.path`; `custom`: `[{ "name", "bytes" }]`, the uploaded fonts. |
+| `POST /api/fonts` | `{ "styles": { "<style>": "builtin" \| "<player font name>" \| { "custom": "<uploaded font name>" } } }`; a style not given keeps its value. Writes `font.<style>` in the meter configuration and restarts the display. Answers with `ok` and the settings as set; `bad-font` names a font the player does not have. |
+| `POST /api/fonts/upload?name=<file name>` | The font file as the request body, at most 64 MB. Kept on the player under a plain name with the extension its bytes say (TrueType or OpenType, one face per file; `not-a-font` otherwise); a name already there is replaced. Answers with `ok`, `name` and the settings. |
+| `DELETE /api/fonts/custom/:name` | Removes an uploaded font; `freed` lists the styles that were set in it and went back to the built-in face. |
+
 ## Settings the manager owns
 
 | Route | What it does |
@@ -176,8 +185,8 @@ A job:
 | `GET /api/remote/status` | `{ "ports": { "enabled", "frames", "channel", "beacon", "manager" }, "beacon": { ... as sent ... }, "serve": { "at", "port", "rate", "ring", "sent", "subscribers": [ { "address", "id", "name", "release", "sent", "since" } ] } or null, "serving", "errors": { "serve", "channel" }, "headless", "remotes": [ { "id", "name", "release", "screen", "page", "address", "since" } ] }`. |
 | `GET /api/remote/settings` | `{ "enabled", "framesPort", "channelPort", "beaconPort", "managerPort" }`. |
 | `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` to set; applied at once. 400 `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH`. Answers with `ok`, `changed` and the settings as set. |
-| `GET /api/remote/config` | What a remote syncs: `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons` and `assets.webfonts` (`name`, `sha256`, `bytes`): the plugin's fonts, the format icons (the plugin's own, then Volumio's beside its web application) and the player's web fonts (the font files in the directory the meter configuration's `font.path` names). |
-| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name` | One of the plugin's fonts, one of the format icons (the plugin's own before Volumio's, as the display looks), or one of the player's web fonts. |
+| `GET /api/remote/config` | What a remote syncs: `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons`, `assets.webfonts` and `assets.custom` (`name`, `sha256`, `bytes`): the plugin's fonts, the format icons (the plugin's own, then Volumio's beside its web application), the player's web fonts (the font files in the directory the meter configuration's `font.path` names) and the uploaded fonts. |
+| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name`, `GET /api/remote/asset/custom/:name` | One of the plugin's fonts, one of the format icons (the plugin's own before Volumio's, as the display looks), one of the player's web fonts, or one of the uploaded fonts. |
 | `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder: `uri` as the player reports the track, `name` a plain file name with a picture extension. Only files inside that folder under `/mnt`, up to 32 MB. 404 `not-found` otherwise. |
 
 The [[Remotes]] page has the wire between the player and a remote, and the remote's own page API.

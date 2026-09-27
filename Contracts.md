@@ -51,7 +51,7 @@ In a section, `spectrum.x` and `spectrum.y` place the box on screen, and everyth
 
 ## Theme text
 
-Fonts come from `[current]` in the plugin's `config/meter.txt`: `font.path` joined with `font.light`, `font.regular` and `font.bold`. The clock font is `font.digi` when set, otherwise `DSEG7Classic-Italic.ttf` in the `fonts` directory beside the player's handlers.
+Fonts come from `[current]` in the plugin's `config/meter.txt`, one key per style: `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`. A value of `builtin`, or none, is the plugin's face of that style in the `fonts` directory beside the player's handlers (PeppyFont Light, Regular, Bold and Italic; `DSEG7Classic-Italic.ttf` for the clock); an absolute path to a file that exists is that file (a font uploaded through the Manager); anything else is a file name joined with `font.path`. An older configuration's `use.system.fonts = False` sets every style to the built-in face. A character the face lacks is drawn from the built-in regular face.
 
 Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the em box sits at `y`.
 

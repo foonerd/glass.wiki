@@ -4,7 +4,7 @@ A remote display is Glass on another machine, showing a player's meters with the
 
 1. **Frames**: the tap's measurements, one datagram per hop over UDP.
 2. **The channel**: the player's state and commands, over TCP, as the local socket carries them.
-3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts (the multi-script set among them), the player's web fonts and every format icon the player has, over HTTP from the manager.
+3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts (the multi-script set among them), the player's web fonts, the fonts uploaded to the player and every format icon the player has, over HTTP from the manager.
 4. **Artwork**: album art by the player's own URL; artist fanart through the player's endpoint.
 5. **A beacon**: how a remote finds a player on the network.
 
@@ -40,7 +40,7 @@ The page holds:
 
 A change applies while the display runs: the session starts again in the same process with the new settings, and the window stays up when its mode has not changed. The configuration is `$XDG_CONFIG_HOME/glass-remote/config.json` (`~/.config/glass-remote/config.json`; `%APPDATA%\glass-remote\config.json` on Windows), or the file `--config` names; `--remote HOST` and `--remote discover` add to it and `--name` sets the name in it. When no player is set, or the player cannot be reached, or its theme cannot be brought, the window says so and where the page is, and tries again every five seconds.
 
-On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, with the theme, meter and rotation as the page says, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is and where its page is, and draws. A touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`. Starting a second remote on a machine where one runs opens nothing: it says where the running one's page is, and with `--settings` opens it.
+On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, with the theme, meter and rotation as the page says, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`, `customfonts/`; a style set in an uploaded font is pointed at the copy under `customfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is and where its page is, and draws. A touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`. Starting a second remote on a machine where one runs opens nothing: it says where the running one's page is, and with `--settings` opens it.
 
 Every other switch of `glass` applies: `--headless`, `--output`, `--fps`, `--meter`, `--theme` (a theme the remote has in its home).
 
@@ -169,8 +169,8 @@ and the plugin passes that line down to every remote, and to a remote that conne
 | --- | --- |
 | `GET /api/remote/status` | The ports, the beacon as it is sent, the frames daemon's subscribers, the remotes on the channel, any problem the daemon or the channel reported, whether the player is headless. |
 | `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
-| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons` and `assets.webfonts` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's) and the player's web fonts, the font files in the directory the meter configuration's `font.path` names. |
-| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name` | One of the plugin's fonts, format icons or the player's web fonts. |
+| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons`, `assets.webfonts` and `assets.custom` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's), the player's web fonts, the font files in the directory the meter configuration's `font.path` names, and the fonts uploaded to the player. |
+| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name`, `GET /api/remote/asset/custom/:name` | One of the plugin's fonts, format icons, the player's web fonts or the uploaded fonts. |
 | `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
 | `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=...` | One file of the theme, only from inside it. |

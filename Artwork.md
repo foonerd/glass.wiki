@@ -66,7 +66,13 @@ Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<a
 
 ## Fonts
 
-The Appearance tab also holds the fonts the meters set their text in. The plugin ships a multi-script set, PeppyFont in Light, Regular, Bold and Italic, covering Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean, and by default every text style is set in it. "Set text in the built-in multi-script fonts" off keeps the fonts the meter configuration names under `font.path`, `font.light`, `font.regular` and `font.bold`, Volumio's Lato on a player; the switch writes `use.system.fonts` in the meter configuration and the display starts again with it. Either way a character the chosen face lacks is taken from the built-in regular face, glyph by glyph, so a Latin artist with a Japanese title is set whole. A theme's own font for a field (the [[Skin-Creation-Guide]] has the keys) is used as named, with the same fallback. Remotes bring the set from their player with the other fonts.
+The Appearance tab also holds the fonts the meters set their text in, one choice per text style: light, regular, bold, italic and the clock digits. Each style is set in one of three kinds of face:
+
+- **Built in.** The plugin ships a multi-script set, PeppyFont in Light, Regular, Bold and Italic, covering Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean, and a seven-segment face, DSEG7, for the clock. A new install sets every style in it.
+- **Uploaded.** A font of your own, brought with "Upload a font": a TrueType or OpenType file (`.ttf`, `.otf`), one face per file. Uploaded fonts are kept on the player under `/data/INTERNAL/glass/fonts/`, survive plugin updates, and are listed on the tab with the styles set in them; Delete removes one, and a style set in it goes back to the built-in face.
+- **Player fonts.** The font files in the directory the meter configuration's `font.path` names, Volumio's Lato on a player.
+
+Save writes the choices into the meter configuration as `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi` (`builtin`, a file name under `font.path`, or the path of an uploaded font), and the display starts again with them. Whatever the face, a character it lacks is taken from the built-in regular face, glyph by glyph, so a Latin artist with a Japanese title is set whole. A theme's own font for a field (the [[Skin-Creation-Guide]] has the keys) is used as named, with the same fallback. Remotes bring the built-in set, the player's fonts and the uploaded fonts from their player and set their text the same way.
 
 ## The Appearance tab
 
