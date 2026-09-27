@@ -73,7 +73,7 @@ The settings page holds what operates the display: the screensaver timeout, the 
 
 ## A second screen: remote displays
 
-Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
+Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC, and on an Android phone or tablet. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
 
 ### On the player
 
@@ -104,6 +104,8 @@ powershell -ExecutionPolicy Bypass -File glass-<version>-windows-x64\remote\wind
 ```
 
 It puts the display under the user's programs folder and the same two entries in the Start menu, with `-Startup` for a display that starts with the session; nothing else needs installing.
+
+On Android, download `glass-<version>-android.apk` on the device, open it and allow the install; then open Glass Remote and reach its settings page in the phone's browser at `http://127.0.0.1:5583/`.
 
 The first start shows the address of the remote's settings page on the screen, `http://<the machine>:5583/`.
 

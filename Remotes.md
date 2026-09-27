@@ -89,9 +89,11 @@ Two things Windows itself does on a first start:
 - **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
 - **SmartScreen** may warn about a program it has not seen before; "More info" and "Run anyway" let it run, and the installer removes the mark of the web from what it copies so the entries in the Start menu do not ask again. **Smart App Control**, on when a new Windows 11 was set up with it, blocks any program that is not signed by a trusted certificate and offers no "run anyway": the Glass binary is not signed yet, so on such a machine Smart App Control has to be off (Windows Security, App and browser control), which Windows only allows once and does not undo. Signing the binary is on the project's list.
 
-## Android
+### Installing on Android
 
-The display is portable, its window is SDL2, and an Android build is the next step of the roadmap; until it is published from the project's own workflow, Linux and Windows are the supported remotes.
+The release carries `glass-<version>-android.apk`. Download it on the phone or tablet, open it, and allow the install when Android asks about apps from this source; the app is not in the Play Store. Open **Glass Remote**. The first start shows the settings page's address on the screen; open that page in the phone's own browser at `http://127.0.0.1:5583/`, or from any machine on the network at the address shown, and add the player. The app runs landscape with the theme fitted to the screen, keeps the screen on while it shows, and holds a Wi-Fi multicast lock so the players' announcements reach it; it asks for no permission beyond the network. Its configuration and what it brings from players live in the app's own storage, removed with the app. Its lines go to the system log under the tag `glass`, read with `adb logcat -s glass`. Android 7 or later; 64 bit arm, 32 bit arm and x86_64 devices.
+
+The app is SDL's Android activity around the same display: the display is built as a library, `libmain.so`, that the activity loads and enters, and it runs as a remote with the settings above. `scripts/ship-android.sh` builds it, `scripts/android/Dockerfile` is the image with the Android SDK, NDK and emulator for a machine without them, and the release workflow builds and signs it. Every version carries the project's signing key, so an update installs over the previous one.
 
 ## The wire, protocol 1
 
@@ -187,4 +189,4 @@ Album art comes from the player as it does on the player's own screen, and so do
 
 ## What is not there yet
 
-An Android build.
+The Play Store: the app is installed from the release page.
