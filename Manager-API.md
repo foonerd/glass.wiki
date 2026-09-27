@@ -106,7 +106,7 @@ A folder name is one the display accepts: letters, digits, spaces, dots, undersc
 | Route | What it does |
 | --- | --- |
 | `POST /api/upload?name=file.zip` | The theme zip as the request body (or the name in an `X-File-Name` header). 202 with the job. 413 `too-large` above the limit, 400 `empty` or `bad-name`. |
-| `GET /api/jobs` | `{ "jobs": [ ... ] }`, newest first, the last hundred. |
+| `GET /api/jobs` | `{ "jobs": [ ... ] }`, newest first, the last fifty. |
 | `GET /api/jobs/:id` | One job. |
 
 A job:
