@@ -69,7 +69,7 @@ sequenceDiagram
     D-->>R: one datagram per hop, at most 60 a second
     R->>C: hello (name, screen, settings page)
     C-->>R: state, config, showing
-    Note over R: draws; a config with another version starts the session again; a showing line switches the meter
+    Note over R: draws. A config line with another version starts the session again, a showing line switches the meter
 ```
 
 ### Installing on Windows
