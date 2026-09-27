@@ -90,6 +90,7 @@ The same binary reviews themes without touching the player's configuration:
 | `glass --headless --snapshot out --theme 1280x720_MyDeck --settle 2` | Every meter of the theme as a picture, after two seconds each; `--thumb 320` adds thumbnails. This is how the Manager draws its previews. |
 | `glass --once --headless --record step.json` | The theme, the input and the scene of one frame as JSON, for a bug report about drawing. |
 | `glass --theme ... --meter ... --fps 30` | The meter on screen with those values instead of the configuration's. |
+| `glass --dev --theme ... --meter ...` | The same in a movable window at the theme's exact size, its title bar naming the theme and the meter on show. |
 
 The [[Tests]] page has the workflow the project uses with these.
 

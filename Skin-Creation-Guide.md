@@ -285,8 +285,10 @@ Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the sk
 
 ```text
 glass --headless --snapshot out --theme 1280x720_MyDeck --settle 2
-glass --theme 1280x720_MyDeck --meter "My Turntable" --fps 30
+glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 ```
+
+`--dev` opens a movable window at the theme's exact size with the theme and meter in its title bar, on the player's desktop or on any machine with the theme in a Glass home; without it the display takes the whole screen.
 
 4. The journal names a picture that could not be read: the [[Logging]] page has the command.
 

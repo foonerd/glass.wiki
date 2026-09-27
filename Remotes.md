@@ -19,6 +19,7 @@ glass --remote                         # as the remote's settings say; a first s
 glass --remote living-room.local       # add this player and show it
 glass --remote discover                # listen ten seconds for players' beacons and add the first
 glass --remote --settings              # the settings page in a browser, of the remote already running or of this one
+glass --remote --dev                   # a movable window at the theme's exact size, titled with the meter on show; nothing saved
 glass --remote 192.168.1.20 --manager-port 5590 --name Kitchen --cache /var/lib/glass-remote --config /etc/glass-remote.json
 ```
 

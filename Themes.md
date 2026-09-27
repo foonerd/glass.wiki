@@ -91,8 +91,8 @@ The [[Skin-Creation-Guide]] takes a theme from an empty folder to the screen: th
 glass --list                                     the installed themes and their meters
 glass --headless --snapshot out --theme 1280x720_MyDeck --settle 2
                                                   a PNG of every meter of the theme, after two seconds
-glass --theme 1280x720_MyDeck --meter "My VU Meter" --fps 30
-                                                  the meter on screen, the player's configuration untouched
+glass --dev --theme 1280x720_MyDeck --meter "My VU Meter"
+                                                  the meter in a movable window at its exact size, the player's configuration untouched
 ```
 
 The Manager's previews are made the same way. The [[Tests]] page has the rest of the review workflow.
