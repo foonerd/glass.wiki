@@ -151,6 +151,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 | `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
 | `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts` and `assets.icons` (name, sha256, bytes), `webfonts` (the Lato files the configuration names, served by the player's own web server under `/app/themes/volumio3/assets/variants/volumio/fonts/`). |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name` | One of the plugin's fonts or format icons. |
+| `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
 | `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=...` | One file of the theme, only from inside it. |
 
@@ -162,6 +163,10 @@ and the plugin passes that line down to every remote, and to a remote that conne
 
 The page's routes, on the remote's own port, answer JSON: `GET /api/state` (the configuration, the status: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the page's address), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the player's installed themes with their meters, from its manager).
 
+## Artwork on a remote
+
+Album art comes from the player as it does on the player's own screen, and so does the artist fanart slideshow. Pictures a theme takes from the playing track's folder, folder layers and a record or reel picture from the album, are brought from the player's manager into the remote's cache home, under `track/`, once per track folder and off the frame loop, so they appear a moment after the track starts and a track change costs no frame.
+
 ## What is not there yet
 
-Vinyl and folder pictures from the album folder come next in 0.7.x. Windows and Android builds come after.
+Windows and Android builds.

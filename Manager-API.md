@@ -161,6 +161,7 @@ A job:
 | `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` to set; applied at once. 400 `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH`. Answers with `ok`, `changed` and the settings as set. |
 | `GET /api/remote/config` | What a remote syncs: `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts` and `assets.icons` (`name`, `sha256`, `bytes`), `webfonts` (the web font files the configuration names). |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name` | One of the plugin's fonts or format icons. |
+| `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder: `uri` as the player reports the track, `name` a plain file name with a picture extension. Only files inside that folder under `/mnt`, up to 32 MB. 404 `not-found` otherwise. |
 
 The [[Remotes]] page has the wire between the player and a remote, and the remote's own page API.
 

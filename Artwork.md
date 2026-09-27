@@ -8,7 +8,7 @@ The art the player shows for the track, a file's embedded or folder art, a strea
 
 ## Pictures from the track's folder
 
-A theme can show up to five pictures from the folder of the playing track: a back cover, a booklet page, a band logo. Name them as the theme's `folderlayer.N.files` say (`back.png`, `logo.png` by default) and put them beside the music. Files and folders only; a stream has no folder. A remote display gets the picture from the player.
+A theme can show up to five pictures from the folder of the playing track: a back cover, a booklet page, a band logo. Name them as the theme's `folderlayer.N.files` say (`back.png`, `logo.png` by default) and put them beside the music. Files and folders only; a stream has no folder. A remote display gets the pictures from the player, through its manager, a moment after the track starts.
 
 ## The artist fanart slideshow
 
