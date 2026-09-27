@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. Its Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
+Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. The System tab's Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
@@ -92,7 +92,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## Upgrades
 
-The Status tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:
+The System tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:
 
 ```sh
 sudo systemctl restart volumio

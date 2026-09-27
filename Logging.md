@@ -1,6 +1,6 @@
 # Logging
 
-Everything Glass does is said in plain lines in the player's journal: the plugin's own, and the display's and the frames daemon's, which the plugin relays as they are written. How much is said is set on the [[Manager]]'s Status tab, in its Logging panel, and the same panel shows the last lines and downloads them for a report.
+Everything Glass does is said in plain lines in the player's journal: the plugin's own, and the display's and the frames daemon's, which the plugin relays as they are written. How much is said is set on the [[Manager]]'s System tab, in its Logging panel, and the same panel shows the last lines and downloads them for a report.
 
 <p align="center"><img src="images/manager-logging.png" width="720" alt="The Logging panel"></p>
 
@@ -95,7 +95,7 @@ The [[Tests]] page has the workflow the project uses with these.
 
 ## The Status tab and its API
 
-The Status tab is the same information a script can read from the manager: `GET /api/status` answers with the version, the display's state, the theme on show, the player's state and whether it is measured, the rings, the channel's displays, the remotes, the catalog, the logging settings and the performance profile; `GET /api/logs?lines=300` has the last lines, and with `download=1` as a file. The [[Manager-API]] page lists every route.
+The Status tab is a picture of the player, the System tab what acts on it; a script can read the same from the manager: `GET /api/status` answers with the version, the display's state, the theme on show, the player's state and whether it is measured, the rings, the channel's displays, the remotes, the catalog, the logging settings and the performance profile; `GET /api/logs?lines=300` has the last lines, and with `download=1` as a file. The [[Manager-API]] page lists every route.
 
 ## A remote display
 

@@ -71,7 +71,7 @@ A match puts that theme on show for the album, as choosing it in the Manager wou
 | --- | --- | --- |
 | Frame rate | 30 | Frames a second. Needle meters need no more than 30; records and reels look smoother at 60. Glass paints only what changed, so a still theme costs little at any rate; 20 suits a Raspberry Pi 3 with a large spectrum, 15 a Zero 2 W. |
 
-The Manager's Performance panel sets the frame rate, the rotation quality and the transitions together as a profile; a value changed here by hand makes the profile Custom. The [[Performance]] page has the profiles.
+The Manager's System tab sets the frame rate, the rotation quality and the transitions together as a profile; a value changed here by hand makes the profile Custom. The [[Performance]] page has the profiles.
 
 ## Rotation and Reels
 

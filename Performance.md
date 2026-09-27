@@ -144,7 +144,7 @@ A remote costs the player nothing to draw: the daemon reads the ring and sends o
 
 ## Profiles
 
-The Manager's Status tab has a Performance panel: a profile sets the frame rate, the rotation quality and the transitions together, with one press.
+The Manager's System tab has a Performance panel: a profile sets the frame rate, the rotation quality and the transitions together, with one press.
 
 <p align="center"><img src="images/manager-performance.png" width="720" alt="The Performance panel"></p>
 

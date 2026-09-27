@@ -29,7 +29,7 @@ ssh volumio@volumio.local
 curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | sh
 ```
 
-It downloads the latest release (a version after `sh -s --` picks another), hands it to the player's own plugin manager, enables Glass and restarts the player's backend so the audio tap joins the sound path. It stops with a word if Glass is installed already (upgrade from the manager's Status tab instead) or if PeppyMeter Screensaver is still enabled (disable it first; Glass takes its themes and settings over). Then go to "First look" below.
+It downloads the latest release (a version after `sh -s --` picks another), hands it to the player's own plugin manager, enables Glass and restarts the player's backend so the audio tap joins the sound path. It stops with a word if Glass is installed already (upgrade from the manager's System tab instead) or if PeppyMeter Screensaver is still enabled (disable it first; Glass takes its themes and settings over). Then go to "First look" below.
 
 ### By hand
 
@@ -63,8 +63,9 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 - **Catalog** installs themes from the community collection with one press, filtered by your screen's size.
 - **Artwork** turns the artist fanart slideshow on for themes that have a place for it.
 - **Backups** keeps named snapshots of your settings, and moves them between players.
+- **System** upgrades Glass to the latest release with one press, sets a performance profile for the player, and sets what Glass writes to the journal.
 - **Remotes** serves the meters to other screens on the network.
-- **Status** shows what plays, what is measured, the display's state, and upgrades Glass to the latest release with one press.
+- **Status** shows what plays, what is measured, and the display's state.
 
 ## Set it up
 

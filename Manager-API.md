@@ -159,7 +159,7 @@ A job:
 | Route | What it does |
 | --- | --- |
 | `GET /api/logging` | `{ "level": "warn", "targets": [], "levels": [...], "targetsAvailable": [...] }`. |
-| `POST /api/logging` | `level` and `targets` to set; applied at once for the plugin, at the next start of the display and the daemon. Answers with the settings as set. |
+| `POST /api/logging` | `level` and `targets` to set; applied at once for the plugin, at the next start of the display and the daemon. Answers with the settings as set. The System tab's Logging panel uses these. |
 | `GET /api/logs?lines=300` | `{ "lines": [...], "total": n }`: the last Glass lines from the player's journal, newest last, 20 to 3000. With `download=1`, the lines as a text file named after the player and the time. 500 `journal` when the journal could not be read. |
 
 ## Performance
