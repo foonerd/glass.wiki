@@ -53,7 +53,7 @@ In a section, `spectrum.x` and `spectrum.y` place the box on screen, and everyth
 
 Fonts come from `[current]` in the plugin's `config/meter.txt`, one key per style: `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`. A value of `builtin`, or none, is the plugin's face of that style in the `fonts` directory beside the player's handlers (PeppyFont Light, Regular, Bold and Italic; `DSEG7Classic-Italic.ttf` for the clock); an absolute path to a file that exists is that file (a font uploaded through the Manager); anything else is a file name joined with `font.path`. An older configuration's `use.system.fonts = False` sets every style to the built-in face. A character the face lacks is drawn from the built-in regular face.
 
-Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the em box sits at `y`.
+Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the line sits at `y`. A font size is the em in pixels, as FreeType sizes a face for pygame; the baseline sits the face's ascent below the top, rounded up to a whole pixel, and the line is ascent to descent high, rounded up, so a line lands on the same rows as PeppyMeter's. A character the face lacks is taken from the built-in regular face at the same em, on the same baseline.
 
 | Key | Text | Default style |
 | --- | --- | --- |
