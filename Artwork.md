@@ -64,7 +64,11 @@ With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart
 
 Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<artist>/` for the display. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Artwork tab drops the copies at once (the MusicBrainz lookups are kept).
 
-## The Artwork tab
+## Fonts
+
+The Appearance tab also holds the fonts the meters set their text in. The plugin ships a multi-script set, PeppyFont in Light, Regular, Bold and Italic, covering Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean, and by default every text style is set in it. "Set text in the built-in multi-script fonts" off keeps the fonts the meter configuration names under `font.path`, `font.light`, `font.regular` and `font.bold`, Volumio's Lato on a player; the switch writes `use.system.fonts` in the meter configuration and the display starts again with it. Either way a character the chosen face lacks is taken from the built-in regular face, glyph by glyph, so a Latin artist with a Japanese title is set whole. A theme's own font for a field (the [[Skin-Creation-Guide]] has the keys) is used as named, with the same fallback. Remotes bring the set from their player with the other fonts.
+
+## The Appearance tab
 
 <p align="center"><img src="images/manager-artwork.png" width="720" alt="The Artwork tab"></p>
 

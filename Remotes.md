@@ -4,7 +4,7 @@ A remote display is Glass on another machine, showing a player's meters with the
 
 1. **Frames**: the tap's measurements, one datagram per hop over UDP.
 2. **The channel**: the player's state and commands, over TCP, as the local socket carries them.
-3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts, the player's web fonts and every format icon the player has, over HTTP from the manager.
+3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts (the multi-script set among them), the player's web fonts and every format icon the player has, over HTTP from the manager.
 4. **Artwork**: album art by the player's own URL; artist fanart through the player's endpoint.
 5. **A beacon**: how a remote finds a player on the network.
 
