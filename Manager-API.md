@@ -35,6 +35,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "meter": { "theme": "...", "mode": "random", "names": [], "available": ["..."], "onTitle": false, "interval": 60 },
   "channel": { "clients": 1, "status": "play", "service": "mpd", "title": "...", "artist": "..." },
   "showing": { "theme": "1280x720_g5_710_Turntables", "meter": "142G5_01_Pioneer Gold" },
+  "logging": { "level": "warn", "targets": [], "levels": ["error", "warn", "info", "verbose", "trace"], "targetsAvailable": ["audio", "channel", "display", "remotes", "themes", "artwork", "manager", "settings"] },
+  "performance": { "profile": "auto", "auto": "standard", "values": { "frameRate": 30, "rotationQuality": "medium", "rotationFps": 8, "transitions": true }, "valuesProfile": "standard", "board": { "model": "Raspberry Pi 5 Model B Rev 1.1", "cores": 4, "arch": "aarch64", "class": "pi5" } },
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
@@ -151,6 +153,21 @@ A job:
 | `POST /api/update/check` | Reads the latest release now. 502 when GitHub could not be read. |
 | `POST /api/update/install` | Upgrades to the latest release; 202 with the job. 400 `up-to-date`, 409 `busy` while an upgrade runs. The backend restarts a few seconds after the job reaches `restarting`; the job is gone with it, and `GET /api/status` answers with the new version once it is up. |
 | `POST /api/update/rollback` | Puts the kept previous version back the same way. 400 `no-previous`. |
+
+## Logging
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/logging` | `{ "level": "warn", "targets": [], "levels": [...], "targetsAvailable": [...] }`. |
+| `POST /api/logging` | `level` and `targets` to set; applied at once for the plugin, at the next start of the display and the daemon. Answers with the settings as set. |
+| `GET /api/logs?lines=300` | `{ "lines": [...], "total": n }`: the last Glass lines from the player's journal, newest last, 20 to 3000. With `download=1`, the lines as a text file named after the player and the time. 500 `journal` when the journal could not be read. |
+
+## Performance
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/performance` | `{ "profile": "auto", "auto": "standard", "values": { "frameRate", "rotationQuality", "rotationFps", "transitions" }, "valuesProfile": "standard", "board": { "model", "cores", "arch", "class" }, "profiles": { ... } }`. |
+| `POST /api/performance` | `{ "profile": "auto" \| "full" \| "standard" \| "light" \| "minimal" \| "custom" }`: applies the profile's values to the meter configuration and the settings page, and the display starts again with them; `custom` only records the choice. Answers with `changed` and the same as the GET. 400 `bad-profile`. |
 
 ## Remote displays
 

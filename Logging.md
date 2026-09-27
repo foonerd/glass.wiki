@@ -1,30 +1,59 @@
 # Logging
 
-Glass has no debug levels to switch on. Everything it does is said once, in plain lines, in the player's journal; the [[Manager]]'s Status tab shows the state of the moment; and the display itself can be run by hand to look at a theme or a frame.
+Everything Glass does is said in plain lines in the player's journal: the plugin's own, and the display's and the frames daemon's, which the plugin relays as they are written. How much is said is set on the [[Manager]]'s Status tab, in its Logging panel, and the same panel shows the last lines and downloads them for a report.
 
-## The journal
+<p align="center"><img src="images/manager-logging.png" width="720" alt="The Logging panel"></p>
 
-The plugin and the display write to the player's journal under the `volumio` unit. Follow it live:
+## Levels
+
+| Level | What is written |
+| --- | --- |
+| Errors only | Errors: the display could not start, the daemon could not bind its port, an upgrade failed. |
+| Warnings | Errors and warnings: the display died and will be started again, the ALSA chain does not carry Glass yet, a theme folder a rule names is missing. The default. |
+| Info | Plus what happens: the display starting and leaving, each meter it moves to, a remote connecting, a theme change, an upgrade's steps, the ring the daemon reads. |
+| Verbose | Plus the detail: every state the player pushes, each command from a display, the files a remote syncs, remotes subscribing and leaving, the fonts loaded. |
+| Trace | Plus once a second on a remote: the frames received, refused, and the channel's state. |
+
+Errors are always written. The display and the daemon follow the level from their next start; the plugin follows it at once.
+
+## Targets
+
+At Verbose and Trace the panel shows the targets; ticking some narrows the fine lines to those, and none ticked means all.
+
+| Target | Lines about |
+| --- | --- |
+| audio path | The ALSA chain, the tap, Soloist and Spotify Connect. |
+| channel | The channel between the player and its displays: connections, state pushes, commands. |
+| display | The display: starts, meters, leaving, fonts, the renderer. |
+| remotes | Serving remotes: the daemon, the beacon, subscribers; and on a remote, its own lines. |
+| themes | Theme changes, edition tag rules, removals. |
+| artwork | Album art and fanart. |
+| manager and upgrades | The manager's work and upgrades. |
+| settings | Backups, the configuration's version, settings taken over. |
+
+## The last lines, and a report
+
+"Show the last 300 lines" lists the Glass lines from the journal, newest last, on the tab; "Download the last 1000 lines" saves them as a text file named after the player and the time, the thing to attach to a report. Both read the journal as it is, whatever the level was when the lines were written, so for a problem to show, set the level first, reproduce, then download.
+
+## From the command line
 
 ```sh
 journalctl -u volumio -f | grep -i glass
-```
-
-Or the last hour:
-
-```sh
 journalctl -u volumio --since "1 hour ago" | grep -i glass
 ```
 
 | Prefix | Who writes it |
 | --- | --- |
-| `glass:` | The plugin: starting and stopping the display, the audio path, the channel, the remotes, the manager, upgrades. |
+| `glass:` | The plugin, and the display's lines relayed as they come. |
 | `glass-launcher:` | The launcher script, when the display cannot be started at all. |
-| `glass: frame.rate=...`, `glass: meter=...`, `glass: leaving (...)` | The display: what it draws, each meter it moves to, and why it left. |
-| `glass: channel: ...` | The channel between the player and the displays: connections, hellos from remotes. |
-| `glass: glass-serve: ...` | The frames daemon: its ring, its port, its subscribers. |
-| `glass: remotes: ...` | Serving remotes: the daemon and the channel starting, stopping or failing. |
-| `glass: upgrade: ...` | An upgrade or rollback, step by step. |
+| `glass: glass-serve:` | The frames daemon. |
+| `glass: upgrade:`, `glass: performance:`, `glass: logging:` | An upgrade's steps, a profile applied, the level changed. |
+
+The display and the daemon read the level from `GLASS_LOG` and the targets from `GLASS_LOG_TARGETS` in their environment, which the plugin sets from the panel. Run by hand, they say what `info` says unless told otherwise:
+
+```sh
+GLASS_LOG=verbose GLASS_LOG_TARGETS=remotes glass --remote
+```
 
 ## What the display says
 
@@ -47,7 +76,7 @@ With `GLASS_PROFILE` set in the display's environment, the display prints one li
 sudo -u volumio DISPLAY=:0 GLASS_PROFILE=1 /data/plugins/user_interface/glass/bin/arm/glass
 ```
 
-Use the folder for your player's processor: `arm` or `armv7` for a 32 bit system, `armv8` for a 64 bit one, `x64` for a PC.
+Use the folder for your player's processor: `arm` or `armv7` for a 32 bit system, `armv8` for a 64 bit one, `x64` for a PC. The [[Performance]] page has what the numbers mean.
 
 ## Looking at a theme without the player
 
@@ -66,11 +95,11 @@ The [[Tests]] page has the workflow the project uses with these.
 
 ## The Status tab and its API
 
-The Status tab is the same information a script can read from the manager: `GET http://<player>:5582/api/status` answers with the version, the display's state, the theme on show, the player's state and whether it is measured, the rings, the channel's displays, the remotes and the catalog. `GET /api/remote/status` has the remotes in detail. The [[Manager]] page lists every route.
+The Status tab is the same information a script can read from the manager: `GET /api/status` answers with the version, the display's state, the theme on show, the player's state and whether it is measured, the rings, the channel's displays, the remotes, the catalog, the logging settings and the performance profile; `GET /api/logs?lines=300` has the last lines, and with `download=1` as a file. The [[Manager-API]] page lists every route.
 
 ## A remote display
 
-A remote prints the same lines to its own standard output: what it synced from the player, the frames port and the channel, and why it started its session again. Its settings page's Status panel shows the frames a second it receives and whether the channel is up. A remote installed as a user service writes to the user's journal:
+A remote prints the same lines to its own standard output, at the level its environment names: what it synced from the player, the frames port and the channel, why it started its session again, and at Trace the frames it receives each second. Its settings page's Status panel shows the frames a second it receives and whether the channel is up. A remote installed as a user service writes to the user's journal:
 
 ```sh
 journalctl --user -u glass-remote -f

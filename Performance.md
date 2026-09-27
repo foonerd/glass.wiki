@@ -142,6 +142,21 @@ The tap sits in the ALSA chain of every source and passes the stream through byt
 
 A remote costs the player nothing to draw: the daemon reads the ring and sends one datagram per hop, at most sixty a second, of about a kilobyte, half a megabit a second per remote. The remote draws with the same code and the same cost as the player would.
 
+## Profiles
+
+The Manager's Status tab has a Performance panel: a profile sets the frame rate, the rotation quality and the transitions together, with one press.
+
+<p align="center"><img src="images/manager-performance.png" width="720" alt="The Performance panel"></p>
+
+| Profile | Frame rate | Rotation | Transitions | Auto picks it for |
+| --- | --- | --- | --- | --- |
+| Full | 60 | High, 15 redraws a second | on | nothing by itself; a choice for a Raspberry Pi 5, a Compute Module 5 or a PC |
+| Standard | 30 | Medium, 8 | on | Raspberry Pi 5 and 4, Compute Modules 4 and 5, a PC, any other board with four cores |
+| Light | 20 | Low, 4 | on | Raspberry Pi 3 and Compute Module 3 |
+| Minimal | 15 | Low, 4 | off | Raspberry Pi Zero 2 W and older boards; a Raspberry Pi 3 with a theme taller than 720 pixels |
+
+Auto reads the board from the device tree and the processor count, applies the row, and says which board it saw and which row it chose. Custom is what the settings page says: a frame rate, rotation or transition changed there by hand makes the profile Custom, and the panel shows which profile the values are, if any. The rows for the Raspberry Pi 3 and the Zero 2 W are estimates from the Pi 5 figures until one is on the bench.
+
 ## What to turn
 
 | When | Turn |

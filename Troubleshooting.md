@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. Most questions end there. The [[Logging]] page has where the rest is written.
+Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. Its Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
