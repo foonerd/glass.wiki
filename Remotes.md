@@ -84,6 +84,11 @@ It puts `glass.exe` and `SDL2.dll` under the user's programs folder (`%LOCALAPPD
 
 The Windows binary is the same display, cross-compiled with MinGW-w64 against the SDL project's MinGW package (`scripts/ship-windows.sh`; `scripts/windows/Dockerfile` for a machine without MinGW). It is a remote only: the tap, the ring and the player's side are not in it.
 
+Two things Windows itself does on a first start:
+
+- **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
+- **SmartScreen** may warn about a program it has not seen before; "More info" and "Run anyway" let it run, and the installer removes the mark of the web from what it copies so the entries in the Start menu do not ask again. **Smart App Control**, on when a new Windows 11 was set up with it, blocks any program that is not signed by a trusted certificate and offers no "run anyway": the Glass binary is not signed yet, so on such a machine Smart App Control has to be off (Windows Security, App and browser control), which Windows only allows once and does not undo. Signing the binary is on the project's list.
+
 ## Android
 
 The display is portable, its window is SDL2, and an Android build is the next step of the roadmap; until it is published from the project's own workflow, Linux and Windows are the supported remotes.
