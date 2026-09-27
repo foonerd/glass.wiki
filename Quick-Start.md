@@ -22,6 +22,17 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 
 ## Install
 
+One line on the player, as the `volumio` user:
+
+```sh
+ssh volumio@volumio.local
+curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | sh
+```
+
+It downloads the latest release (a version after `sh -s --` picks another), hands it to the player's own plugin manager, enables Glass and restarts the player's backend so the audio tap joins the sound path. It stops with a word if Glass is installed already (upgrade from the manager's Status tab instead) or if PeppyMeter Screensaver is still enabled (disable it first; Glass takes its themes and settings over). Then go to "First look" below.
+
+### By hand
+
 1. Download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases), and copy it to the player's home directory, with `scp` or a USB stick.
 2. Install it from the command line, as the `volumio` user. The zip stays outside the folder it is unpacked into:
 
