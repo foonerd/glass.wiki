@@ -94,7 +94,7 @@ Open that page in any browser on the network, or start "Glass Remote Settings".
 <p align="center"><img src="images/remote-page.png" width="720" alt="The remote's settings page"></p>
 
 1. **Player.** Press "Find players on the network" and choose the player, or type its name or address and press "Add this player". The remote shows it at once.
-2. **Theme.** Follow the player, its theme and meter selection as the player has them, changing when the player's change; or an own theme from the player's installed themes, with the remote's own choice of meters and rotation.
+2. **Theme.** Follow the player, its theme and meter selection as the player has them, changing when the player's change, and by default the very meter the player shows at each moment; or an own theme from the player's installed themes, with the remote's own choice of meters and rotation.
 3. **Display.** Full screen with the theme fitted to the screen, a window, or a frameless window at a fixed place; a frame rate of the remote's own if wanted.
 4. **Levels.** A gain for this remote's needles and bars, when the theme reads quiet or loud on the second screen.
 5. Press Apply. Every change applies while the display runs.

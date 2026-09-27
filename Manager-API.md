@@ -34,6 +34,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "activeTheme": "1280x720_g5_710_Turntables",
   "meter": { "theme": "...", "mode": "random", "names": [], "available": ["..."], "onTitle": false, "interval": 60 },
   "channel": { "clients": 1, "status": "play", "service": "mpd", "title": "...", "artist": "..." },
+  "showing": { "theme": "1280x720_g5_710_Turntables", "meter": "142G5_01_Pioneer Gold" },
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
@@ -51,6 +52,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | --- | --- |
 | `binary` | Whether the display binary for this player's processor is in place. |
 | `running` | Whether the display is up (its run flag stands). |
+| `showing` | The meter the player's own display shows at the moment, as it last reported it, or `null`. |
 | `display`, `headless` | The X display chosen, and whether the player has no screen of its own. |
 | `measured` | While the player reports play: whether a live ring exists, so what plays passes the tap. |
 | `rings` | Every ring under `/dev/shm`, with its stream and how long ago it was written; `live` within three seconds. |

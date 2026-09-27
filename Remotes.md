@@ -29,7 +29,7 @@ A remote is set up on a page of its own, served by the same `glass` process on p
 The page holds:
 
 - **Players.** The players this remote knows, by name and address, with one on show; a player is found on the network (its beacon, six seconds of listening) or typed as a host name or address with its manager port. A player named by hand is asked, through its manager, which ports it uses, so ports moved on the Remotes tab are found.
-- **Theme.** Follow the player: its theme, its meter selection and the rest of its meter configuration, as the player has them; when any of it changes the remote starts its session again with it, and the player sends its configuration to every display that connects to the channel, so a change made while the remote was away is taken up when it returns. Each display still picks its own meter when the selection is random. Or an own theme: one of the player's installed themes, kept whatever the player shows, with this remote's own meter rotation (all at random, a list, or one meter, on a timer of 15 to 1000 seconds or with the title). The theme's files come from the player either way.
+- **Theme.** Follow the player: its theme, its meter selection and the rest of its meter configuration, as the player has them; when any of it changes the remote starts its session again with it, and the player sends its configuration to every display that connects to the channel, so a change made while the remote was away is taken up when it returns. With "Show the same meter as the player" on, as it is by default, the remote shows the meter the player's own display shows and moves when it moves; off, the remote rolls its own meter of the theme under a random or list selection. Or an own theme: one of the player's installed themes, kept whatever the player shows, with this remote's own meter rotation (all at random, a list, or one meter, on a timer of 15 to 1000 seconds or with the title). The theme's files come from the player either way.
 - **Display.** Full screen (the theme fitted to the screen, keeping its shape, or pixel for pixel, centred), a window, or a frameless window at a fixed position; a frame rate of the remote's own, else the player's. Escape or Q closes the window.
 
 <p align="center"><img src="images/remote-fitted.png" width="640" alt="A 1024x600 theme fitted to a 1280x720 screen"></p>
@@ -67,8 +67,8 @@ sequenceDiagram
     R->>D: subscribe, every 5 s
     D-->>R: one datagram per hop, at most 60 a second
     R->>C: hello (name, screen, settings page)
-    C-->>R: state, config
-    Note over R: draws; a config with another version starts the session again
+    C-->>R: state, config, showing
+    Note over R: draws; a config with another version starts the session again; a showing line switches the meter
 ```
 
 ## Windows and Android
@@ -134,6 +134,14 @@ Down, when the configuration changes:
 ```json
 {"kind":"config","version":"9746a5ec","theme":"1280x720_custom_3","meter":"random"}
 ```
+
+The player's own display tells the plugin which meter it moves to, on its own channel:
+
+```json
+{"kind":"showing","theme":"1280x720_custom_3","meter":"gold"}
+```
+
+and the plugin passes that line down to every remote, and to a remote that connects, so a following remote shows the same meter.
 
 ### HTTP, from the manager
 
