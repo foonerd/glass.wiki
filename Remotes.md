@@ -72,9 +72,21 @@ sequenceDiagram
     Note over R: draws; a config with another version starts the session again; a showing line switches the meter
 ```
 
-## Windows and Android
+### Installing on Windows
 
-The display is portable, its window is SDL2, and builds for Windows and Android are the next steps of the roadmap; until they are published from the project's own workflow, Linux is the supported remote.
+The release carries `glass-<version>-windows-x64.zip` with `glass.exe`, the `SDL2.dll` it loads and `remote\windows\install.ps1`. Unpack it and run the installer in a PowerShell window as the user who will run the display:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File glass-<version>-windows-x64\remote\windows\install.ps1
+```
+
+It puts `glass.exe` and `SDL2.dll` under the user's programs folder (`%LOCALAPPDATA%\Programs\Glass Remote`) and two entries in the Start menu, **Glass Remote** and **Glass Remote Settings**; `-Startup` also starts the display with the session. Nothing needs administrator rights and nothing else needs installing; Windows 10 or later, 64 bit, is what the binary runs on. `uninstall.ps1` takes it out again, `-Purge` also the configuration (`%APPDATA%\glass-remote`) and the cache (`%LOCALAPPDATA%\glass-remote`). The binary also runs straight from the unpacked folder, `glass.exe --remote`, with every switch of the Linux one.
+
+The Windows binary is the same display, cross-compiled with MinGW-w64 against the SDL project's MinGW package (`scripts/ship-windows.sh`; `scripts/windows/Dockerfile` for a machine without MinGW). It is a remote only: the tap, the ring and the player's side are not in it.
+
+## Android
+
+The display is portable, its window is SDL2, and an Android build is the next step of the roadmap; until it is published from the project's own workflow, Linux and Windows are the supported remotes.
 
 ## The wire, protocol 1
 
@@ -170,4 +182,4 @@ Album art comes from the player as it does on the player's own screen, and so do
 
 ## What is not there yet
 
-Windows and Android builds.
+An Android build.
