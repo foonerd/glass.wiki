@@ -4,7 +4,7 @@ A remote display is Glass on another machine, showing a player's meters with the
 
 1. **Frames**: the tap's measurements, one datagram per hop over UDP.
 2. **The channel**: the player's state and commands, over TCP, as the local socket carries them.
-3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts and the format icons, over HTTP from the manager.
+3. **Configuration and assets**: the meter and spectrum configurations, the theme on show, the fonts, the player's web fonts and every format icon the player has, over HTTP from the manager.
 4. **Artwork**: album art by the player's own URL; artist fanart through the player's endpoint.
 5. **A beacon**: how a remote finds a player on the network.
 
@@ -150,8 +150,8 @@ and the plugin passes that line down to every remote, and to a remote that conne
 | --- | --- |
 | `GET /api/remote/status` | The ports, the beacon as it is sent, the frames daemon's subscribers, the remotes on the channel, any problem the daemon or the channel reported, whether the player is headless. |
 | `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
-| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts` and `assets.icons` (name, sha256, bytes), `webfonts` (the Lato files the configuration names, served by the player's own web server under `/app/themes/volumio3/assets/variants/volumio/fonts/`). |
-| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name` | One of the plugin's fonts or format icons. |
+| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons` and `assets.webfonts` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's) and the player's web fonts, the font files in the directory the meter configuration's `font.path` names. |
+| `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name` | One of the plugin's fonts, format icons or the player's web fonts. |
 | `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
 | `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=...` | One file of the theme, only from inside it. |
