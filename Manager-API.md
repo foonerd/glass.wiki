@@ -2,7 +2,7 @@
 
 The [[Manager]] is a web application the plugin serves on the player, on port 5582 unless the settings page moved it. Its page uses the routes below; so can anything else on the network: a script, a home automation system, a second page. There is no login, as with Volumio's own interface: the API is for the network the player is on.
 
-Every route is under `/api` and answers JSON, except the page itself and the pictures and files it serves. Bodies are JSON with `Content-Type: application/json`, except the two uploads, which take a zip as the raw body. An error is `{ "error": "<code>", "message": "..." }` with a 4xx or 5xx status; a code that starts with `GLASS.` is the key of one of the plugin's strings, which `/api/i18n` translates.
+Every route is under `/api` and answers JSON, except the page itself and the pictures and files it serves. Bodies are JSON with `Content-Type: application/json`, except the uploads, which take the file (a zip, a backup zip, a font) as the raw body. An error is `{ "error": "<code>", "message": "..." }` with a 4xx or 5xx status; a code that starts with `GLASS.` is the key of one of the plugin's strings, which `/api/i18n` translates.
 
 ```sh
 curl http://volumio.local:5582/api/status
@@ -36,7 +36,11 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "channel": { "clients": 1, "status": "play", "service": "mpd", "title": "...", "artist": "..." },
   "showing": { "theme": "1280x720_g5_710_Turntables", "meter": "142G5_01_Pioneer Gold", "rate": 30 },
   "logging": { "level": "warn", "targets": [], "levels": ["error", "warn", "info", "verbose", "trace"], "targetsAvailable": ["audio", "channel", "display", "remotes", "themes", "artwork", "manager", "settings"] },
-  "performance": { "profile": "auto", "auto": "standard", "values": { "frameRate": 30, "rotationQuality": "medium", "rotationFps": 8, "transitions": true }, "valuesProfile": "standard", "board": { "model": "Raspberry Pi 5 Model B Rev 1.1", "cores": 4, "arch": "aarch64", "class": "pi5" } },
+  "performance": { "profile": "auto", "auto": "standard", "values": { "frameRate": 30, "rotationQuality": "medium", "rotationFps": 8, "transitions": true }, "valuesProfile": "standard", "board": { "model": "Raspberry Pi 5 Model B Rev 1.1", "cores": 4, "arch": "aarch64", "class": "pi5" }, "governor": true },
+  "fonts": { "styles": { "light": { "kind": "builtin", "value": "builtin" }, "regular": { "kind": "builtin", "value": "builtin" }, "bold": { "kind": "custom", "value": "My Sans.ttf" }, "italic": { "kind": "builtin", "value": "builtin" }, "digi": { "kind": "builtin", "value": "builtin" } }, "uploaded": 1 },
+  "themes": { "meterBase": "/data/INTERNAL/glass/templates", "meters": 40, "spectrumBase": "/data/INTERNAL/glass/templates_spectrum", "spectrum": 18 },
+  "sharing": { "shared": true, "roots": ["/data/INTERNAL/glass/templates", "/data/INTERNAL/glass/templates_spectrum"] },
+  "artwork": { "enabled": true, "keyMode": "project", "interval": 10, "order": "random", "cachedArtists": 12 },
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
@@ -59,6 +63,10 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `measured` | While the player reports play: whether a live ring exists, so what plays passes the tap. |
 | `rings` | Every ring under `/dev/shm`, with its stream and how long ago it was written; `live` within three seconds. |
 | `remotes` | Whether remotes are served, the ports, how many receive frames, how many are connected, any problem the daemon or the channel reported. |
+| `fonts` | Each text style's face as `/api/fonts` reports it, without the lists, and how many fonts were uploaded. |
+| `themes` | The two theme folders and how many themes (folders with a `meters.txt`) and spectrum twins (with a `spectrum.txt`) each holds. |
+| `sharing` | Whether the theme folders are editable over the network share, and the folders. |
+| `artwork` | The artist fanart switch and settings, and how many artists have pictures cached. |
 | `legacy` | Whether PeppyMeter Screensaver is enabled. |
 | `jobs` | Jobs still running. |
 
@@ -135,6 +143,13 @@ A job:
 | `POST /api/fonts` | `{ "styles": { "<style>": "builtin" \| "<player font name>" \| { "custom": "<uploaded font name>" } } }`; a style not given keeps its value. Writes `font.<style>` in the meter configuration and restarts the display. Answers with `ok` and the settings as set; `bad-font` names a font the player does not have. |
 | `POST /api/fonts/upload?name=<file name>` | The font file as the request body, at most 64 MB. Kept on the player under a plain name with the extension its bytes say (TrueType or OpenType, one face per file; `not-a-font` otherwise); a name already there is replaced. Answers with `ok`, `name` and the settings. |
 | `DELETE /api/fonts/custom/:name` | Removes an uploaded font; `freed` lists the styles that were set in it and went back to the built-in face. |
+
+## The network share
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/sharing` | `{ "shared": false, "roots": ["/data/INTERNAL/glass/templates", "/data/INTERNAL/glass/templates_spectrum"] }`: whether the theme folders are writable from computers on Volumio's Internal Storage share, and the folders. |
+| `POST /api/sharing` | `{ "shared": true }` makes every theme folder writable over the share, now and for themes installed later; `false` makes them readable only. Answers with `ok`, `changed` and the state. |
 
 ## Settings the manager owns
 
