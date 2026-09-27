@@ -265,6 +265,10 @@ Infinity belongs on `repeat` as its fourth file; shuffle keeps two. Volume and p
 
 <p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators"></p>
 
+## Editing a theme in place from a computer
+
+Volumio shares its Internal Storage folder on the network, and the theme folders live in it: `\\<player>\Internal Storage\glass\templates` (or `peppy_screensaver\templates` on a player that took its themes over from the old plugin), with `templates_spectrum` beside it. Turn on "Let computers on the network edit the themes" on the Manager's System tab, and every theme folder is writable from any computer on the share, so a skin can be edited where it runs; put the theme on show, change `meters.txt` or a picture, and choose the meter again on the Themes tab to see the change. Off, the folders can be read over the share but not changed. A finished theme travels as a zip, which the Manager installs from a browser on any machine.
+
 ## Texts, times and fonts
 
 A text position's third value is its style, `light`, `regular`, `bold` or `italic`, and the style sets the font and the size (`font.size.<style>`). `maxwidth` gives a field its box; longer text scrolls inside it. `playinfo.align` sets `left`, `center` or `right` when the text fits. The ticker is one endless line with artist, title and album (`playinfo.ticker = True` and `playinfo.ticker.pos`). Times are `time.remaining.pos`, `time.elapsed.pos` and `time.total.pos`, each with its own colour, and its own font and size when the skin brings a font under `fonts/`. Which font each style is set in comes from the player, not the skin: by default the built-in multi-script set, PeppyFont, which covers Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean; with "Set text in the built-in multi-script fonts" off on the Manager's Appearance tab, the fonts the meter configuration names under `font.path`. A font a skin names for a field is used as named. In every case a character the face lacks is taken from the built-in regular face, glyph by glyph, so a skin's font need not cover every script a library holds.
