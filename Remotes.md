@@ -87,7 +87,7 @@ The Windows binary is the same display, cross-compiled with MinGW-w64 against th
 Two things Windows itself does on a first start:
 
 - **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
-- **SmartScreen** may warn about a program it has not seen before; "More info" and "Run anyway" let it run, and the installer removes the mark of the web from what it copies so the entries in the Start menu do not ask again. **Smart App Control**, on when a new Windows 11 was set up with it, blocks any program that is not signed by a trusted certificate and offers no "run anyway": the Glass binary is not signed yet, so on such a machine Smart App Control has to be off (Windows Security, App and browser control), which Windows only allows once and does not undo. Signing the binary is on the project's list.
+- **The signature.** From 0.7.22 the binary and the installer scripts are signed by Data Technics IT Limited through Azure Artifact Signing, under Microsoft's public root and timestamped, so SmartScreen does not ask and Smart App Control lets the program run; the file's Properties show it on the Digital Signatures tab. A build made by hand from the source is not signed: SmartScreen then warns about a program it has not seen, "More info" and "Run anyway" let it run, and Smart App Control, where it is on, refuses it.
 
 ### Installing on Android
 
