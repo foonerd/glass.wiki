@@ -9,7 +9,7 @@ Start at the [[Manager]]'s Status tab: it says whether the display is up, which 
 | Symptom | What to do |
 | --- | --- |
 | `volumio plugin install` ends with `mv: target '/tmp/plugins/glass.zip': No such file or directory` | The downloaded zip sits inside the folder being installed. The command compresses the folder into a zip and moves every zip it finds; remove the downloaded one from the folder, or unpack it from the parent directory as the [[Quick-Start]] shows. |
-| The installer says PeppyMeter Screensaver is enabled | Disable that plugin first, then install Glass; Glass takes its themes and settings over. |
+| The installer says PeppyMeter Screensaver is enabled | Disable that plugin first, then install Glass; Glass takes its themes and settings over, the themes copied into its own folder, that plugin's folder left as it was. |
 | Glass is installed but stays disabled | The same: PeppyMeter Screensaver is still enabled. The settings page offers to disable it. |
 
 ## The meters never appear

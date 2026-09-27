@@ -47,7 +47,7 @@ Answer yes to Volumio's warning about plugins installed by hand. `volumio plugin
 
 3. In Volumio, open Settings, Plugins, Installed Plugins, and turn Glass on. If the player asks to restart, restart it: the audio tap joins the sound path at start.
 
-If PeppyMeter Screensaver was installed, Glass takes its themes and settings over and offers to turn it off. Uninstall it once Glass runs.
+If PeppyMeter Screensaver was installed, Glass takes its themes and settings over, the themes copied into Glass's own folder under Internal Storage with that plugin's folder left as it was, and offers to turn it off. Uninstall it once Glass runs.
 
 ## First look
 

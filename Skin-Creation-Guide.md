@@ -267,7 +267,7 @@ Infinity belongs on `repeat` as its fourth file; shuffle keeps two. Volume and p
 
 ## Editing a theme in place from a computer
 
-Volumio shares its Internal Storage folder on the network, and the theme folders live in it: `\\<player>\Internal Storage\glass\templates` (or `peppy_screensaver\templates` on a player that took its themes over from the old plugin), with `templates_spectrum` beside it. Turn on "Let computers on the network edit the themes" on the Manager's System tab, and every theme folder is writable from any computer on the share, so a skin can be edited where it runs; put the theme on show, change `meters.txt` or a picture, and choose the meter again on the Themes tab to see the change. Off, the folders can be read over the share but not changed. A finished theme travels as a zip, which the Manager installs from a browser on any machine.
+Volumio shares its Internal Storage folder on the network, and the theme folders live in it: `\\<player>\Internal Storage\glass\templates`, with `templates_spectrum` beside it. Turn on "Let computers on the network edit the themes" on the Manager's System tab, and every theme folder is writable from any computer on the share, so a skin can be edited where it runs; put the theme on show, change `meters.txt` or a picture, and choose the meter again on the Themes tab to see the change. Off, the folders can be read over the share but not changed. A finished theme travels as a zip, which the Manager installs from a browser on any machine.
 
 ## Texts, times and fonts
 
