@@ -157,6 +157,18 @@ The Manager's System tab has a Performance panel: a profile sets the frame rate,
 
 Auto reads the board from the device tree and the processor count, applies the row, and says which board it saw and which row it chose. Custom is what the settings page says: a frame rate, rotation or transition changed there by hand makes the profile Custom, and the panel shows which profile the values are, if any. The rows for the Raspberry Pi 3 and the Zero 2 W are estimates from the Pi 5 figures until one is on the bench.
 
+## The governor
+
+A profile sets what the display aims for; the governor makes sure a theme the player cannot keep up with still runs smoothly. The display judges its frames in two second windows: when more than a quarter of them run a quarter or more past their period while every painter is at work, the rate steps down the ladder 60, 45, 30, 20, 15, and the display says so in the journal ("governor: 20 fps, the theme is heavy for this player") and tells the plugin, so the Status tab and the Performance panel show "lowered to" beside the set rate and a remote's page shows the rate it draws at. After two minutes at the lower rate one step up is tried; if the theme proves too heavy again the next try waits twice as long, up to half an hour. Every meter starts over at the set rate. The first three seconds after a start, and after each step, are not judged: a start turns fresh pictures, and a step changes the period the frames are measured against.
+
+The switch on the Performance panel, "Lower the frame rate when the display cannot keep up", is on by default; off, the set rate is exact, and so is a rate asked for on the command line with `--fps`. `GLASS_BENCH_DELAY_MS` in the display's environment adds that many milliseconds to every frame's painting, so the painters grow to their most and the governor steps down, which is how both are watched at work on a machine that would never overrun. The display must have a window, since a headless run paints nothing and so has nothing to judge:
+
+```sh
+GLASS_BENCH_DELAY_MS=30 GLASS_LOG=info glass --remote --dev
+```
+
+With 30 milliseconds added, a remote set to 60 frames a second says "governor: 45 fps" after five seconds and "governor: 30 fps" after ten, and holds there; `GLASS_PROFILE` beside it shows the paint stage carrying the added time and the frames a second settling at the lowered rate.
+
 ## What to turn
 
 | When | Turn |

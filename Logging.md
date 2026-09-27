@@ -60,13 +60,13 @@ GLASS_LOG=verbose GLASS_LOG_TARGETS=remotes glass --remote
 At start:
 
 ```text
-glass: frame.rate=30 size=1280x720 theme=/data/INTERNAL/glass/templates/1280x720_MyDeck meter=Studer A810 threads=4 as needed
+glass: frame.rate=30 size=1280x720 theme=/data/INTERNAL/glass/templates/1280x720_MyDeck meter=Studer A810 threads=4 as needed governor=on
 glass: fonts loaded 5 of 5
 glass: renderer opengl on x11
 glass: channel /tmp/glass_channel
 ```
 
-While it runs, each meter it moves to (`glass: meter=...`) and, when it leaves, why: `window closed`, `touched`, `run flag removed` (the plugin told it to stop), `snapshots done`, or on a remote `the player's configuration changed` and `settings changed`.
+While it runs, each meter it moves to (`glass: meter=...`), the governor's steps (`glass: governor: 45 fps, the theme is heavy for this player`, `glass: governor: back to 60 fps`; the [[Performance]] page has the governor) and, when it leaves, why: `window closed`, `touched`, `run flag removed` (the plugin told it to stop), `snapshots done`, or on a remote `the player's configuration changed` and `settings changed`.
 
 ## Where each frame's time goes
 

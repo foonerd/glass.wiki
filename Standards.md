@@ -5,9 +5,9 @@ Glass uses two public specifications.
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-The current version is **0.4.4**. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository. Every crate and both binaries share that one number. Nothing is published to a crate registry.
+The current version is the newest section of `CHANGELOG.md` in the code repository, the newest tag on its [releases page](https://github.com/foonerd/glass/releases), and what an installed Glass shows at the top of its [[Manager]]. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository; every crate and every binary share it, and the plugin's `package.json` carries the same one. Nothing is published to a crate registry.
 
-A released version is also a git tag `v0.0.1` on the commit that carries that number, and a section in `CHANGELOG.md`.
+A released version is a git tag, `v0.7.13`, on the commit that carries that number; a section in `CHANGELOG.md`; and a GitHub release with the plugin zip and the remote's archive, built by the repository's automation from that tag.
 
 ## Commits
 
@@ -19,7 +19,7 @@ A released version is also a git tag `v0.0.1` on the commit that carries that nu
 <footer>
 ```
 
-The scope is optional. When present it is a station or a binary: `lead`, `intake`, `plot`, `expose`, `pane`, `glass`, `glass-remote`.
+The scope is optional. When present it names what the commit is about: a crate (`lead`, `intake`, `plot`, `expose`, `pane`, `tap`, `logline`), a binary (`glass`, `glass-serve`, `glasstap`), or a part of the plugin (`plugin`, `manager`, `remote`, `remotes`, `catalog`, `artwork`, `logging`, `performance`, `screensaver`, `alsa`, `transition`, `release`).
 
 The description is imperative, lowercase, and has no trailing period.
 
@@ -49,15 +49,20 @@ While the version is `0.x`, a breaking change still uses that footer so the chan
 
 ## Versions
 
+The minor number is the line's history. Each row is what that number brought; the patch cuts within it are in `CHANGELOG.md`.
+
 | Version | Meaning |
 | --- | --- |
-| `0.0.1` | Initial. The line exists. It does not read a FIFO or draw. |
-| `0.0.z` | Further cuts while the line is still initial. Any change may break. Bump the patch for each cut that is tagged. |
-| `0.4.0` | Theme background and the meter indicator. |
-| `0.4.z` | Every further cut, including the ones delivered for testing on a Volumio display. |
-| `0.5.0` | Reserved for a major functional change, for example the plugin running Glass as its engine, or the first touch controls. |
-| `1.0.0` | The FIFO records, the `Scene`, and the player binary behavior are frozen for the plugin. |
+| `0.0.z` | Initial. The line exists, reads nothing and draws nothing. |
+| `0.1.0` | The first frame: the pipeline reads a measurement and writes a picture. |
+| `0.2.0` | A window. The frame is shown on a display at the configured frame rate. |
+| `0.3.0` | The frame size follows the theme, and the theme's background is drawn at its own resolution. |
+| `0.4.0` | The meter indicator moves with the channel level. The first cuts delivered to a Volumio display. |
+| `0.5.0` | Glass is a Volumio plugin, replacing PeppyMeter Screensaver, with the audio path, the settings page, the artwork and the backups. |
+| `0.6.0` | The Glass Manager: themes, previews, the catalog, artwork, backups and status on the plugin's own port. |
+| `0.7.0` | Remote displays: the frames daemon, the channel over TCP, the beacon, and `glass --remote` on another machine. The remote's own settings page, logging, performance profiles and the frame rate governor followed as patch cuts of this line. |
+| `1.0.0` | Reserved: the tap's ring, the channel, the wire to remotes and the `Scene` are frozen for the plugin and for remotes. |
 
 The patch number moves with every cut. The minor number moves only for a major functional change.
 
-`CHANGELOG.md` has one section per version. The section heading is the date of the tag, `## [0.0.1] - 2026-09-24`.
+`CHANGELOG.md` has one section per version. The section heading is the date of the tag, `## [0.7.13] - 2026-09-27`.

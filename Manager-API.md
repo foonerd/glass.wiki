@@ -34,7 +34,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "activeTheme": "1280x720_g5_710_Turntables",
   "meter": { "theme": "...", "mode": "random", "names": [], "available": ["..."], "onTitle": false, "interval": 60 },
   "channel": { "clients": 1, "status": "play", "service": "mpd", "title": "...", "artist": "..." },
-  "showing": { "theme": "1280x720_g5_710_Turntables", "meter": "142G5_01_Pioneer Gold" },
+  "showing": { "theme": "1280x720_g5_710_Turntables", "meter": "142G5_01_Pioneer Gold", "rate": 30 },
   "logging": { "level": "warn", "targets": [], "levels": ["error", "warn", "info", "verbose", "trace"], "targetsAvailable": ["audio", "channel", "display", "remotes", "themes", "artwork", "manager", "settings"] },
   "performance": { "profile": "auto", "auto": "standard", "values": { "frameRate": 30, "rotationQuality": "medium", "rotationFps": 8, "transitions": true }, "valuesProfile": "standard", "board": { "model": "Raspberry Pi 5 Model B Rev 1.1", "cores": 4, "arch": "aarch64", "class": "pi5" } },
   "measured": true,
@@ -166,8 +166,8 @@ A job:
 
 | Route | What it does |
 | --- | --- |
-| `GET /api/performance` | `{ "profile": "auto", "auto": "standard", "values": { "frameRate", "rotationQuality", "rotationFps", "transitions" }, "valuesProfile": "standard", "board": { "model", "cores", "arch", "class" }, "profiles": { ... } }`. |
-| `POST /api/performance` | `{ "profile": "auto" \| "full" \| "standard" \| "light" \| "minimal" \| "custom" }`: applies the profile's values to the meter configuration and the settings page, and the display starts again with them; `custom` only records the choice. Answers with `changed` and the same as the GET. 400 `bad-profile`. |
+| `GET /api/performance` | `{ "profile": "auto", "auto": "standard", "values": { "frameRate", "rotationQuality", "rotationFps", "transitions" }, "valuesProfile": "standard", "board": { "model", "cores", "arch", "class" }, "profiles": { ... }, "governor": true, "showing": { "theme", "meter", "rate" } }`. `showing.rate` is the rate the display runs at, which the governor may have lowered. |
+| `POST /api/performance` | `{ "profile": "auto" \| "full" \| "standard" \| "light" \| "minimal" \| "custom", "governor": true }`, either or both: applies the profile's values to the meter configuration and the settings page, and the display starts again with them; `custom` only records the choice; `governor` turns the frame rate governor on or off. Answers with `changed` and the same as the GET. 400 `bad-profile`. |
 
 ## Remote displays
 
