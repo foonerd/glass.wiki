@@ -35,8 +35,8 @@ The page holds:
 
 <p align="center"><img src="images/remote-fitted.png" width="640" alt="A 1024x600 theme fitted to a 1280x720 screen"></p>
 
-- **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched.
-- **This remote.** Its name, as the player's manager lists it, and the page's port.
+- **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched. A spectrum decay of this remote's own, 0.5 to 0.99, lets a bar fall by at most that share of its height per frame (0.85 fast, 0.98 slowly); empty or 0 shows the bars as the player sends them.
+- **This remote.** Its name, as the player's manager lists it, and the page's port. The log level of this remote (error, warn, info, verbose, trace) applies at once, over the environment's `GLASS_LOG`. "Download the configuration" saves it as a file and "Upload a configuration" applies one from this or another remote at once; folder paths in it are kept as they are.
 
 A change applies while the display runs: the session starts again in the same process with the new settings, and the window stays up when its mode has not changed. The configuration is `$XDG_CONFIG_HOME/glass-remote/config.json` (`~/.config/glass-remote/config.json`; `%APPDATA%\glass-remote\config.json` on Windows), or the file `--config` names; `--remote HOST` and `--remote discover` add to it and `--name` sets the name in it. When no player is set, or the player cannot be reached, or its theme cannot be brought, the window says so and where the page is, and tries again every five seconds.
 
@@ -181,7 +181,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 
 ## The remote's page API
 
-The page's routes, on the remote's own port, answer JSON: `GET /api/state` (the configuration, the status: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the page's address), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the player's installed themes with their meters, from its manager), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
+The page's routes, on the remote's own port, answer JSON: `GET /api/state` (the configuration, the status: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the page's address), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/config/export` (the configuration as a file), `POST /api/config/import` (a configuration, checked and applied at once), `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the player's installed themes with their meters, from its manager), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
 
 ## Artwork on a remote
 
