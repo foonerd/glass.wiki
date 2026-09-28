@@ -101,6 +101,10 @@ The Manager's previews are made the same way. The [[Tests]] page has the rest of
 
 Zip the folder (and its spectrum twin under `templates_spectrum/` when it has one) and open a pull request on [peppy_templates](https://github.com/foonerd/peppy_templates); the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
 
+## Car Dash
+
+Two themes by the clock, on the Manager's Themes tab: a day theme from one time and a night theme from another, in the player's time zone as Volumio's settings have it. The player puts the right theme on show at those times and after every start, from its own clock, so nothing outside the plugin runs; the theme it chooses is the one the tab shows as on show, with the meter rotation set for that theme, and a remote that follows the player follows the switch. Either time may lie past midnight for the other, so a day that starts at 22:00 and a night that starts at 04:00 is a day that wraps midnight. The tab says which period it is and when the next switch comes. Off, the theme on show stays as chosen. It serves a screen in a car, and a dark theme for the evening in a room just as well; a player without a clock of its own, a Raspberry Pi in a car, has the time once it has been online, or with a real time clock module fitted.
+
 ## Previews
 
 The Manager draws a preview of every meter with the display itself, so a theme needs no preview picture for the Themes tab. A `preview.png` in the folder is still worth adding: the [[Catalog]] index uses it as the thumbnail of a contributed theme.

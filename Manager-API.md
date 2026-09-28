@@ -85,6 +85,13 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 
 A folder name is one the display accepts: letters, digits, spaces, dots, underscores, brackets, plus and hyphens, starting with a letter or digit. Anything else is refused with `bad-folder`.
 
+## Car Dash
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/cardash` | `{ "enabled", "dayTheme", "nightTheme", "dayAt": "07:00", "nightAt": "20:00", "period": "day" \| "night" \| null, "next": { "at": "<ISO time>", "period" } \| null, "active" }`: the settings, which period it is now, when the next switch comes and what it brings, and the theme on show. |
+| `POST /api/cardash` | The same five settings to set; the times are `HH:MM`. Applied at once: the period's theme goes on show when it is not, and the timer is set for the next switch. 400 `bad-time`, `same-time` or `bad-theme` (a theme must be installed; both when on). Answers with `ok` and the state as set. |
+
 ## The meter selection
 
 | Route | What it does |
