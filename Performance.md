@@ -184,3 +184,7 @@ With 30 milliseconds added, a remote set to 60 frames a second says "governor: 4
 | Measuring a change | `GLASS_PROFILE=1`, the governor pinned, ten seconds per meter, the same eight meters. |
 
 The frame rate is the biggest lever: the processor share of a theme is close to proportional to it between 15 and 60.
+
+## The face in a browser
+
+The Face tab and Anymote draw with the display's pipeline compiled for the browser, so the browser pays the theme's cost and the player pays almost nothing: the frames daemon writes each datagram to one more socket, and the manager passes it on. Measured on a desktop, a 1280x720 reel theme costs 1.6 to 1.7 ms a frame in Firefox and in node, canvas blit included, against a budget of 33 ms at 30 frames a second; the page paces itself by the player's frame rate setting, so a lower rate there costs a phone less too. A phone is unmeasured; at three to five times slower than a desktop core it stays inside the budget. The first visit fetches the theme, the icons and the fonts, about 60 MB with the built-in set, and keeps them in the browser by checksum.

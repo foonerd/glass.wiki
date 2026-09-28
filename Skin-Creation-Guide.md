@@ -271,7 +271,7 @@ Volumio shares its Internal Storage folder on the network, and the theme folders
 
 ## Controls under the fingers
 
-A skin can be a dashboard. With `config.extend = True` and `interactive = True` in a meter's section, its playback indicators act when tapped, and `button.<name>.pos`, `image` or `size`, and `action` add buttons of the skin's own: play or pause, next and previous track, next and previous meter, mute, random, repeat. The [[Meters-Reference]] has the keys and the actions. Whether the controls act at all is the listener's setting, "Interactive controls", which takes the skin's word by default.
+A skin can be a dashboard. With `config.extend = True` and `interactive = True` in a meter's section, its playback indicators act when tapped, and `button.<name>.pos`, `image` or `size`, and `action` add buttons of the skin's own: play or pause, next and previous track, next and previous meter, mute, random, repeat. Two pictures in `image`, `rest.png, active.png`, give a button an active look: the second shows while the button is active, play while playing, mute while muted, and the momentary ones while a finger is on them. A control answers a finger within 48 pixels of what is drawn, so keep controls apart. The [[Meters-Reference]] has the keys and the actions. Whether the controls act at all is the listener's setting, "Interactive controls", which takes the skin's word by default; the same skin acts the same on the player's screen, on remote displays and in the browser ([[Anymote]]).
 
 ## Texts, times and fonts
 

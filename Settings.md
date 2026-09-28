@@ -23,7 +23,7 @@ Each section has its own Apply. A change to the display's own settings restarts 
 | Meter position | centered | Where a theme smaller than the screen sits: centred, or at Position X and Y. |
 | Position X, Position Y | 0, 0 | The window's top left when the position is manual. |
 | Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
-| Interactive controls | as the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. The [[Meters-Reference]] has the theme keys. |
+| Interactive controls | as the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. Remote displays and the browser face ([[Anymote]]) follow this setting. The [[Meters-Reference]] has the theme keys. |
 | Displayport | Display :0 | Which X display the window opens on. `0` is the player's own screen. "No screen of its own, remote displays only" opens no window at all: the tap measures as ever and the player serves remote displays, for a player in a rack. |
 | Format / type display | Icon | How a theme's type area shows the format or service: an icon, a text label, or both. A theme may fix its own with `playinfo.type.mode`. |
 

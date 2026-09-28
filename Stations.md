@@ -18,6 +18,10 @@ Where a frame's inputs come from. `TapSource` reads the tap's ring under `/dev/s
 
 Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames.
 
+## controls
+
+A meter's controls under a finger, shared by the display, the remotes and the browser module: where the theme's buttons and indicators are drawn (`controls_of`, from the scene's indicators and the pictures' sizes), which control a point lands on with the touch margin (`control_at`), what a tap asks for (`Tapped`: a command, a meter step, a dismiss), and `Touch`, the state between frames: a finger down on a bar starts a drag whose value stands over the scene's (`override_scene`) and goes out as the volume every 150 ms, a finger on a button shows its active picture, a lift ends the drag or is a tap. Pure: the display and the module hand it their pointer events and send what comes back down the channel.
+
 ## pane
 
 The window: SDL2, full screen, windowed or frameless, on a chosen screen, a streaming texture the frame's changed boxes are uploaded into. `Surface::show` returns what the window saw: kept, closed, touched, or a key asking to leave or take full screen; pointer events come out in the frame's own pixels through `take_pointer`. `write_ppm` and `write_png` write a frame as a file for headless runs.

@@ -8,6 +8,8 @@ The page is served by the player's manager:
 http://<player>.local:5582/anymote
 ```
 
+<p align="center"><img src="images/anymote.png" width="720" alt="Anymote in a browser window"></p>
+
 `5582` is the manager's port, the settings page sets another. On a network where `.local` names do not resolve, the player's address serves instead; the Manager's Status tab shows both forms once "Reveal addresses" is pressed. The Manager's Face tab is the same face inside the manager, with an "Open Anymote" button.
 
 ## What it shows
