@@ -140,16 +140,16 @@ The tap sits in the ALSA chain of every source and passes the stream through byt
 
 ## The analyser
 
-The analyser repaints its whole box every frame, so its cost is the box's area times the frame rate, and the shape of the bars decides how much work each pixel is. Measured on the Pi 5 at 1280x720 and 60 frames a second, each meter of the reference theme `1280x720_glass_analyser` on show alone with a lively track, the display's share of one core over ten seconds:
+The analyser repaints its whole box every frame, so its cost is the box's area times the frame rate, and what covers the area decides how much work each pixel is. Measured on the Pi 5 at 1280x720 and 60 frames a second, each meter of the reference theme `1280x720_glass_analyser` on show alone with a lively track, the display's share of one core over ten seconds:
 
 | Meter | Bank | Look | Processor |
 | --- | --- | --- | --- |
+| studio | 128 bands, two channels | rounded bars, the channels top and bottom, a split palette | 32 percent |
+| wire | 96 bands, two channels | outlined bars, both channels over each other, faint fill | 45 percent |
 | lamps | 64 bands, two channels | LED columns, mirrored, with a reflection | 48 percent |
-| studio | 128 bands, two channels | rounded bars, the channels top and bottom, a split palette | 64 percent |
 | glow | 256 bands, two channels | luminance bars side by side, the box see-through | 71 percent |
-| wire | 96 bands, two channels | outlined bars, both channels over each other, faint fill | 100 percent |
 
-Plain, LED and luminance bars are rectangles and cost by area; rounded and outlined bars are drawn row by row and cost the most, the outline the most of all. A see-through box (`bgr.alpha` below 1) blends every pixel against the theme; a solid one writes them. Each figure includes the strip below the box, the same in all four.
+Every bar is drawn as rectangles, a rounded or outlined one too but for the few rows its corners and end lines touch, so the looks cost by how much of the box they cover: luminance bars cover all of it, and a see-through box (`bgr.alpha` below 1) blends every pixel against the theme where a solid one writes them. Each figure includes the strip below the box, the same in all four. (At 0.7.50 the studio and wire meters took 64 and 100 percent, drawn row by row.)
 
 The analyser is recommended from a Raspberry Pi 4 class board up; it is not blocked on smaller boards, where the [governor](#the-governor) lowers the frame rate to what the board keeps, but a Pi 3 or a Zero 2 W is not recommended for it. At 30 frames a second every figure above halves.
 

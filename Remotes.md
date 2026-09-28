@@ -107,7 +107,7 @@ One per tick of the daemon's rate (`--rate`, 60 by default, 1 to 200), carrying 
 | --- | --- | --- |
 | 0 | u32 | magic `GLSF` |
 | 4 | u8 | protocol, 2 |
-| 5 | u8 | flags, reserved: bit 0 for one-bit audio (the bands as density levels), bits 4 to 7 for the onsets of the sub-bass, bass, mid and high groups. The daemon of 0.7.50 sends 0. |
+| 5 | u8 | flags: bit 0, one-bit audio (the peaks are density levels and the bands empty); bits 4 to 7, the onsets of the sub-bass, bass, mid and high groups |
 | 6 | u16 | N, the bands per channel |
 | 8 | u32 | seq: the daemon's own count of datagrams, wrapping; not the ring's, which starts again with every stream |
 | 12 | u64 | the player's monotonic time, ns |
@@ -174,7 +174,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 | `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
 | `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons`, `assets.webfonts` and `assets.custom` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's), the player's web fonts, the font files in the directory the meter configuration's `font.path` names, and the fonts uploaded to the player. |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name`, `GET /api/remote/asset/custom/:name` | One of the plugin's fonts, format icons, the player's web fonts or the uploaded fonts. |
-| `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise. |
+| `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise, and for any folder but the playing track's. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
 | `GET /api/themes/:folder/file?tree=templates\|templates_spectrum&path=...` | One file of the theme, only from inside it. |
 
