@@ -637,6 +637,46 @@ progress.head.offset = 0,0
 | `numeric` | none | font size, colour |
 | any | marker pictures, a head picture | markers, head |
 
+## Interactive controls
+
+A meter meant for fingers says so, and its indicators and buttons act when tapped: on the player's screen and on a remote alike, through the player. The display's setting, "Interactive controls" on the settings page and on the Manager's System tab, takes the theme's word by default, or turns the controls on for every theme that draws them, or off for every theme. A tap outside a control does what the touch settings say, as before.
+
+```ini
+[dash]
+config.extend = True
+interactive = True
+button.play.pos = 20,400
+button.play.image = play.png
+button.play.action = toggle
+button.next.pos = 100,400
+button.next.size = 64,64
+button.next.action = next
+button.nextmeter.pos = 700,400
+button.nextmeter.image = arrow.png
+button.nextmeter.action = meter.next
+```
+
+| Key | Meaning |
+| --- | --- |
+| `interactive` | `True`: this meter's controls act, with the setting on "as the theme says". A meter with buttons is interactive by itself. |
+| `button.<name>.pos` | The button's top left, `x,y`. `<name>` is any word of letters and digits. |
+| `button.<name>.image` | A picture drawn at the position, from the theme's folder; its size is the button's. |
+| `button.<name>.size` | The region's size, `w,h`, for a button without a picture, or over one; a bare region on a background that already shows the control. |
+| `button.<name>.action` | What a tap does, from the table below. A button without an action is not a button. |
+
+| Action | What it does |
+| --- | --- |
+| `toggle` (also `playpause`) | Play or pause. |
+| `play`, `pause`, `stop` | As named. |
+| `next`, `previous` (also `prev`) | The next or the previous track. |
+| `meter.next`, `meter.previous` | The next or the previous meter of the theme's rotation; in a random rotation another meter. |
+| `mute` | Mute or unmute. |
+| `random` (also `shuffle`) | Random on or off. |
+| `repeat` | Off, all, single, round again. |
+| `dismiss` (also `exit`) | What a touch does with `exit.on.touch`: the display leaves. |
+
+The playback indicators act without any key of their own once the meter is interactive: a tap on the play state indicator plays or pauses, on mute mutes or unmutes, on shuffle turns random on or off, on repeat moves it round; a tap on the volume bar sets the volume to where it lands, left to right along a wide bar or bottom to top along a tall one, and a tap on the progress bar seeks the same way. A LED's region is its size; a picture's is the picture's. Buttons are drawn after the indicators, and are tested first for a tap.
+
 ## Drawing order
 
 From the back to the front: the screen picture, the meter background, background artwork (folder layers and fanart with `zorder = background`), the needles or bars and the spectrum, reels, the record, album art, the tonearm, indicators, texts and times, overlay artwork, the foreground picture.
