@@ -16,7 +16,7 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 | [[Catalog]] | Installing themes from the community collection, and contributing. |
 | [[Backups]] | Keeping settings, and moving them between players. |
 | [[Remotes]] | Remote displays: running one, its settings page, the wire. |
-| [[Anymote]] | The meters in any browser, a phone or a tablet too, with the controls; full screen three ways. |
+| [[Anymote]] | Any remote, a remote from anywhere: the meters in any browser, a phone or a tablet too, with the controls; full screen three ways. |
 | [[Performance]] | What Glass costs on each player, measured, and what to turn. |
 | [[Troubleshooting]] | When something does not look right. |
 | [[Logging]] | Where Glass writes what it does, and how to look at a theme by hand. |

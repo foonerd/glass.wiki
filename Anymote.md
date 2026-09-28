@@ -1,6 +1,6 @@
 # Anymote
 
-Anymote is the player's meters in any browser: a phone, a tablet, a laptop, a spare screen with a browser on it. Nothing is installed on the device. The page draws the meters itself with the display's own engine, compiled for the browser, from the theme the player shows and the same frames the player's screen and the remote displays receive, so what it shows is what the player shows, and a tap on the theme's controls acts on the player.
+Anymote, any remote, a remote from anywhere: the player's meters in any browser, a phone, a tablet, a laptop, a spare screen with a browser on it. Nothing is installed on the device. The page draws the meters itself with the display's own engine, compiled for the browser, from the theme the player shows and the same frames the player's screen and the remote displays receive, so what it shows is what the player shows, and a tap on the theme's controls acts on the player.
 
 The page is served by the player's manager:
 

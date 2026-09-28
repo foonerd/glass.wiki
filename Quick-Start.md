@@ -60,7 +60,7 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 <p align="center"><img src="images/manager-themes.png" width="720" alt="The Manager's Themes tab"></p>
 
 - **Themes** lists what is installed, with a preview of every meter, drawn by the display itself. Put a theme on show, choose which of its meters show and how they rotate, or remove it. Car Dash on the same tab switches between a day theme and a night theme, by the clock or by the sun.
-- **Face** shows the player's meters live in the browser, following the theme and the meter the player shows; a button puts them full screen, and a tap on the theme's controls acts on the player. "Open Anymote" is the same face on a page of its own, `http://<player>.local:5582/anymote`, for any browser: a phone or a tablet keeps it on its home screen as a full-screen app.
+- **Face** shows the player's meters live in the browser, following the theme and the meter the player shows; a button puts them full screen, and a tap on the theme's controls acts on the player. "Open Anymote" is Anymote, any remote, a remote from anywhere: the same face on a page of its own, `http://<player>.local:5582/anymote`, for any browser: a phone or a tablet keeps it on its home screen as a full-screen app.
 - **Catalog** installs themes from the community collection with one press, filtered by your screen's size.
 - **Appearance** turns the artist fanart slideshow on for themes that have a place for it, and sets the fonts the text is drawn in, fonts of your own uploaded there among them.
 - **Backups** keeps named snapshots of your settings, and moves them between players.
@@ -76,7 +76,7 @@ The settings page holds what operates the display: the screensaver timeout, the 
 
 Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC, and on an Android phone or tablet. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
 
-Nothing to install on a phone, a tablet or a laptop at hand: [[Anymote]] is the same face in the browser, `http://<player>.local:5582/anymote`, with the controls.
+Nothing to install on a phone, a tablet or a laptop at hand: [[Anymote]], any remote, a remote from anywhere, is the same face in the browser, `http://<player>.local:5582/anymote`, with the controls.
 
 ### On the player
 
