@@ -106,6 +106,16 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | The Face tab says the release has no browser module | The plugin was installed from a checkout without `scripts/ship.sh`, which builds `face/glass-face.wasm` into the plugin; a release zip has it. |
 | The Face tab is slow on a phone | It draws at the theme's frame rate on one thread; a lower frame rate on the settings page, or a smaller theme, costs the phone less. The theme is fetched once and kept in the browser; a first visit brings the fonts, about 60 MB with the built-in set. |
 
+## The face and Anymote
+
+| Symptom | Look at |
+| --- | --- |
+| The face shows the theme but no title, time, volume or play state until something is tapped or the track changes | The state the player holds reaches a page only on a push from the player in releases before 0.7.43; from 0.7.43 a new page gets the state the plugin holds at once. Upgrade. |
+| Anymote does not open full screen by itself | No browser lets a page take the screen without a touch or a click. Keep it as an app on a phone or a tablet, launch a computer's browser in kiosk mode, or press the button; the [[Anymote]] page has the three. |
+| Anymote goes dark on a phone after a while | The phone's screen timeout: a page over plain HTTP may not keep the screen awake. Set the timeout longer in the phone's display settings while Anymote is the display. |
+| A tap on a control does nothing on the face | The player's Interactive controls setting, as for its own screen: "as the theme says" needs the meter's `interactive = True` or buttons; "on" acts for every theme that draws indicators. The tab's line at the bottom says which meter is on show. |
+| The face is slow or drops frames on a phone | It paints at the theme's frame rate on one thread; a lower frame rate on the settings page or a smaller theme costs the phone less. |
+
 ## Upgrades
 
 The System tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:
@@ -119,6 +129,8 @@ sudo systemctl restart volumio
 Restore a backup from the Backups tab, or remove the plugin and install it again. Themes stay when "Do not delete themes" is on; the theme trees and backups are under `/data/INTERNAL/glass/`.
 
 ## Reporting a problem
+
+Post the Manager's Status tab: "Copy as text" puts the whole sheet on the clipboard, or a screenshot of the tab. It carries the versions, the screen, the audio path, the theme, the settings that matter and the last warnings from the journal. The addresses stay hidden unless "Reveal addresses" is pressed; reveal them only for a question about reaching the player.
 
 Open an issue at [foonerd/glass](https://github.com/foonerd/glass/issues) with:
 

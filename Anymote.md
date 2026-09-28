@@ -1,0 +1,46 @@
+# Anymote
+
+Anymote is the player's meters in any browser: a phone, a tablet, a laptop, a spare screen with a browser on it. Nothing is installed on the device. The page draws the meters itself with the display's own engine, compiled for the browser, from the theme the player shows and the same frames the player's screen and the remote displays receive, so what it shows is what the player shows, and a tap on the theme's controls acts on the player.
+
+The page is served by the player's manager:
+
+```text
+http://<player>.local:5582/anymote
+```
+
+`5582` is the manager's port, the settings page sets another. On a network where `.local` names do not resolve, the player's address serves instead; the Manager's Status tab shows both forms once "Reveal addresses" is pressed. The Manager's Face tab is the same face inside the manager, with an "Open Anymote" button.
+
+## What it shows
+
+The theme on show and the meter the player's own display shows, following both as they change; the levels as they play; the title, artist and album, the time, the volume and the play state, as the theme draws them. The theme's pictures and the fonts come from the player the first time and are kept in the browser by checksum, so a second visit fetches only what changed; the built-in fonts are the bulk of it, about 60 MB, brought once.
+
+A tap or a drag on a theme's controls acts on the player as on its own screen: play, pause, stop, next, previous, mute, shuffle, repeat, the volume bar, the progress bar, and the buttons a theme draws of its own. Whether the controls act follows the player's own setting, "Interactive controls" on the settings page and the Manager's System tab; the [[Meters-Reference]] has the theme's keys. A tap elsewhere does nothing.
+
+## Full screen
+
+A browser only takes the whole screen on a touch or a click: no page can open full screen by itself. Three ways, by how well they fit:
+
+- **On a phone or a tablet, keep it as an app.** "Add to Home screen" in the browser's menu (Android Chrome offers "Install"). The icon then opens Anymote full screen, without the browser's bars, every time.
+- **On a computer, a kiosk launch.** Chrome, Chromium and Edge start full screen with `--kiosk`, Firefox with `-kiosk`; a shortcut with the line is a one-click display:
+
+  ```text
+  chromium --kiosk http://<player>.local:5582/anymote
+  msedge --kiosk http://<player>.local:5582/anymote --edge-kiosk-type=fullscreen
+  firefox -kiosk http://<player>.local:5582/anymote
+  ```
+
+- **On the page, the button.** "Full screen" at the top right takes the screen; Escape gives it back.
+
+The page fills the window whatever its size, the theme's shape kept, black around it.
+
+## On a phone
+
+The page speaks to the player over plain HTTP, and browsers allow a page to keep the screen awake only over HTTPS; the phone's own screen timeout therefore still applies. Set it longer in the phone's display settings while Anymote is the display. Anymote costs the phone what the theme costs: the frame rate on the settings page and the theme's size decide; a large turntable theme at 60 frames a second is the most a phone will be asked, a bar meter at 30 the least.
+
+## Anymote or a remote display
+
+A remote display ([[Remotes]]) is Glass itself running on the machine: full screen from its own start, its own settings page, a theme of its own if wanted, a service that starts with the machine, and the Windows and Android builds. Anymote is the face in a browser: nothing to install, any device, the player's theme only, and a tap on the page or a kiosk launch for the full screen. A machine that will live as a display wants the remote; anything that happens to be at hand wants Anymote.
+
+## Under the hood
+
+The [[Contracts]] page has the module's contract under "The browser face": what the page fetches, what the module reads, the event stream that carries the frames and the player's state, and what a pointer event asks for. The [[Manager-API]] page has the routes: the stream, the module, the command, the page and its manifest.

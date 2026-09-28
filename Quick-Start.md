@@ -76,6 +76,8 @@ The settings page holds what operates the display: the screensaver timeout, the 
 
 Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC, and on an Android phone or tablet. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
 
+Nothing to install on a phone, a tablet or a laptop at hand: [[Anymote]] is the same face in the browser, `http://<player>.local:5582/anymote`, with the controls.
+
 ### On the player
 
 Open the Manager's Remotes tab and turn "Serve remote displays" on. The three ports are pre-filled and can be changed there.
