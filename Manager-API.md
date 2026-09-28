@@ -72,6 +72,9 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `artwork` | The artist fanart switch and settings, and how many artists have pictures cached. |
 | `cardash` | Car Dash as `/api/cardash` reports it: the settings, the period now and the next switch. |
 | `face` | The Face tab's feed: `pages` connected, `frames` whether the daemon's socket is connected, `hops` passed on since the start. |
+| `sheet` | The status sheet's own rows: `player` (`volumio`, `hardware`, `board`, `backendUptimeS`, `build` as `{ commit, built }` from the zip or null), `addresses` (each interface's `name` and IPv4 `address`, loopback left out), `screen` (`size` from the X server or empty, `mouse`, `since` the display started), `audio` (`tapInChain`, `output`, `service`, `trackType`, `samplerate`, `bitdepth`), `housekeeping` (`newestBackup` as `{ name, at }` or null, `problems` the last three warning or error lines). |
+| `upgrade` | `last` as the System tab reports it (`from`, `to`, `at`, `phase`) or null, and `previous`. |
+| `themeSize` | The theme on show's size from its folder name, `WxH`, or empty. |
 | `interactive` | The interactive controls setting: `theme`, `on` or `off`. |
 | `legacy` | Whether PeppyMeter Screensaver is enabled. |
 | `jobs` | Jobs still running. |

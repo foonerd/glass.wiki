@@ -4,6 +4,8 @@ Start at the [[Manager]]'s Status tab: it says whether the display is up, which 
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
+When asking for help, post the Status tab: "Copy as text" puts the whole sheet on the clipboard, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
+
 ## Installing
 
 | Symptom | What to do |
