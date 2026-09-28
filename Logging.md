@@ -49,6 +49,7 @@ journalctl -u volumio --since "1 hour ago" | grep -i glass
 | `glass: glass-serve:` | The frames daemon. |
 | `glass: upgrade:`, `glass: performance:`, `glass: logging:` | An upgrade's steps, a profile applied, the level changed. |
 | `glass: fonts:`, `glass: themes:`, `glass: car dash:`, `glass: interactive controls:` | The fonts settings, the theme folders taken over from the old plugin, Car Dash's switches, the controls setting. |
+| `glass: face:` | The Face tab's feed: the frames daemon's socket connected or lost. The daemon's own start line says `no port` when only the pages are served and names the socket after `pages`. |
 
 The display and the daemon read the level from `GLASS_LOG` and the targets from `GLASS_LOG_TARGETS` in their environment, which the plugin sets from the panel. Run by hand, they say what `info` says unless told otherwise:
 

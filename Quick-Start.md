@@ -60,6 +60,7 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 <p align="center"><img src="images/manager-themes.png" width="720" alt="The Manager's Themes tab"></p>
 
 - **Themes** lists what is installed, with a preview of every meter, drawn by the display itself. Put a theme on show, choose which of its meters show and how they rotate, or remove it. Car Dash on the same tab switches between a day theme and a night theme, by the clock or by the sun.
+- **Face** shows the player's meters live in the browser, following the theme and the meter the player shows; a button puts them full screen. A phone or a tablet on the network can watch too.
 - **Catalog** installs themes from the community collection with one press, filtered by your screen's size.
 - **Appearance** turns the artist fanart slideshow on for themes that have a place for it, and sets the fonts the text is drawn in, fonts of your own uploaded there among them.
 - **Backups** keeps named snapshots of your settings, and moves them between players.

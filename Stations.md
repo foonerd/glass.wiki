@@ -4,7 +4,7 @@ The code lives under `crates/` and `bins/` in the glass repository. Dependencies
 
 ## lead
 
-The types and the readers, no drawing and no windows. `Input` is one snapshot: `Levels`, `Bins` and `Metadata` (the track, the player's status, position and length, volume, mute, random, repeat, infinity). `SkinDesc` is a theme as geometry: sizes, angles, boxes, keys, font files, the indicators, the buttons, the run settings. `lead` parses the display's `meter.txt` and a theme's `meters.txt` into those, resolves the fonts per style (`fonts_from_config`), reads the format key aliases, and holds the small pure helpers the others share (`current_value`, `frame_period`, the dismiss rule).
+The types and the readers, no drawing and no windows. `Input` is one snapshot: `Levels`, `Bins` and `Metadata` (the track, the player's status, position and length, volume, mute, random, repeat, infinity). `SkinDesc` is a theme as geometry: sizes, angles, boxes, keys, font files, the indicators, the buttons, the run settings. `lead` parses the display's `meter.txt` and a theme's `meters.txt` into those, resolves the fonts per style (`fonts_from_config`), reads the format key aliases, and holds the small pure helpers the others share (`current_value`, `frame_period`, the dismiss rule). Files and the clock go through it: `read_file`, `is_file` and `dir_entries` read the file system first and the table a host filled (`vfs`) after, and `clock_us` is the process's own clock, or the host's where the target has none, so the same code runs on a player, a remote and in a browser.
 
 ## intake
 
@@ -35,7 +35,8 @@ The lines every program writes: a level from `GLASS_LOG` or set while running, t
 | Binary | What it does |
 | --- | --- |
 | `glass` | The display: polls, steps, rasters and shows at the frame rate; the review switches (`--list`, `--theme`, `--meter`, `--snapshot`, `--record`, `--dev`); as `glass --remote`, the same display fed over the network, with its settings page (`bins/glass/src/remote`). |
-| `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per hop to subscribed remotes. |
+| `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per hop to subscribed remotes, and serves the same datagrams to browser pages as an event stream on a local socket. |
+| `glass-face` | The pipeline as a WebAssembly module for the manager's Face tab: `lead`, `intake`, `plot` and `expose` behind raw exports the page calls; the files and the clock come from the page. |
 | `glasstap` | The ALSA PCM plugin and scope, built around `tap`. |
 | `tapdump` | Prints the live ring. |
 | `glass-android` | The display as the library SDL's Android activity enters. |

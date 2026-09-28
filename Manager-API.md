@@ -43,6 +43,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "artwork": { "enabled": true, "keyMode": "project", "interval": 10, "order": "random", "cachedArtists": 12 },
   "cardash": { "enabled": true, "mode": "clock", "dayTheme": "...", "nightTheme": "...", "period": "day", "next": { "at": "<ISO time>", "period": "night" } },
   "interactive": "theme",
+  "face": { "pages": 1, "frames": true, "hops": 1234 },
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
@@ -70,6 +71,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `sharing` | Whether the theme folders are editable over the network share, and the folders. |
 | `artwork` | The artist fanart switch and settings, and how many artists have pictures cached. |
 | `cardash` | Car Dash as `/api/cardash` reports it: the settings, the period now and the next switch. |
+| `face` | The Face tab's feed: `pages` connected, `frames` whether the daemon's socket is connected, `hops` passed on since the start. |
 | `interactive` | The interactive controls setting: `theme`, `on` or `off`. |
 | `legacy` | Whether PeppyMeter Screensaver is enabled. |
 | `jobs` | Jobs still running. |
@@ -161,6 +163,14 @@ A job:
 | --- | --- |
 | `GET /api/sharing` | `{ "shared": false, "roots": ["/data/INTERNAL/glass/templates", "/data/INTERNAL/glass/templates_spectrum"] }`: whether the theme folders are writable from computers on Volumio's Internal Storage share, and the folders. |
 | `POST /api/sharing` | `{ "shared": true }` makes every theme folder writable over the share, now and for themes installed later; `false` makes them readable only. Answers with `ok`, `changed` and the state. |
+
+## The face
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/face/events` | An event stream (`text/event-stream`) for the Face tab: `hop` events carry the frames daemon's datagrams in base64, `plugin` events the lines the displays hear (`state`, `infinity`, `config`, `showing`, each a JSON object with its `kind`), the last of each first on connection, and `feed` events `{ "frames": true \| false }` say whether the daemon's socket is connected. The daemon's stream is one upstream connection the manager shares between every page and opens only while a page is connected. 503 `no-face` before the plugin has started the feed. |
+| `GET /face/glass-face.wasm` | The browser module: the display's pipeline compiled to WebAssembly. 404 `no-module` when the release has none. |
+| `GET /face/face-page.js` | The Face tab's script, the page's side of the module's contract. |
 
 ## Interactive controls
 

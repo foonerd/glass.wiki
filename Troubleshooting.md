@@ -100,6 +100,9 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | A tap on a control closes the display | The tap missed the control and the touch settings closed the meters. Controls answer within 48 pixels of what is drawn; move the theme's controls apart, or lower `touch.margin` in the meter if two sit close. |
 | The bar moves but the volume or the position does not | The command reached the player over the channel; the Player line on the Status tab must show the channel connected. At Verbose the log says what each tap asked for. |
 | Car Dash did not switch | The Themes tab's Car Dash panel says which period it is and when the next switch comes; the player's clock and time zone (Volumio's System settings) decide. By the sun, a place must be known: the zone's, or a latitude and longitude typed there. |
+| The Face tab draws the theme but nothing moves, and its line says "no frames" | The frames daemon is not running or its socket is not reachable: the Status tab's Remote displays row says whether it runs, and the journal has its start line (`glass-serve:`) and `glass: face:` lines. It runs whenever the plugin does; a backend restart brings it back. Nothing moves either while the player is paused or the source plays below the tap: the Player row says "measured" when it is. |
+| The Face tab says the release has no browser module | The plugin was installed from a checkout without `scripts/ship.sh`, which builds `face/glass-face.wasm` into the plugin; a release zip has it. |
+| The Face tab is slow on a phone | It draws at the theme's frame rate on one thread; a lower frame rate on the settings page, or a smaller theme, costs the phone less. The theme is fetched once and kept in the browser; a first visit brings the fonts, about 60 MB with the built-in set. |
 
 ## Upgrades
 
