@@ -14,7 +14,7 @@ http://<player>.local:5582/anymote
 
 ## What it shows
 
-The theme on show and the meter the player's own display shows, following both as they change; the levels as they play; the title, artist and album, the time, the volume and the play state, as the theme draws them. The theme's pictures and the fonts come from the player the first time and are kept in the browser by checksum, so a second visit fetches only what changed; the built-in fonts are the bulk of it, about 60 MB, brought once.
+The theme on show and the meter the player's own display shows, following both as they change; the levels as they play; the title, artist and album, the time, the format's icon, the volume and the play state, as the theme draws them. The theme's pictures and the fonts come from the player the first time and are kept in the browser by checksum, so a second visit fetches only what changed; the built-in fonts are the bulk of it, about 60 MB, brought once.
 
 A tap or a drag on a theme's controls acts on the player as on its own screen: play, pause, stop, next, previous, mute, shuffle, repeat, the volume bar, the progress bar, and the buttons a theme draws of its own. Whether the controls act follows the player's own setting, "Interactive controls" on the settings page and the Manager's System tab; the [[Meters-Reference]] has the theme's keys. A tap elsewhere does nothing.
 
