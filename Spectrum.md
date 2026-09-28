@@ -108,7 +108,7 @@ reflex.alpha = 0.2
 | `reflex`, `reflex.alpha`, `reflex.bright`, `reflex.fit` | `0`, `0.15`, `1`, `True` | The bottom `reflex` share of the box shows the bars upside down at `reflex.alpha`, their colours multiplied by `reflex.bright`, squeezed to fit the share (`reflex.fit`) or cut. |
 | `bgr.alpha` | `0.7` | How solid the box's black background is under the bars, letting the theme show through below 1. |
 
-The [[Catalog]] offers a development reference theme, `1280x720_glass_analyser`, with four meters that show the analyser's looks (a rounded stereo pair with a split palette and a reflection, LED lamps mirrored, luminance bars side by side, outlines with an A-weighting) beside the cover, a fanart slot, the track's texts and time, the progress and volume sliders and the buttons; an author starts from it.
+The [[Catalog]] offers a development reference theme, `1280x720_glass_analyser`, with four meters that show the analyser's looks (a rounded stereo pair with a split palette and a reflection, LED lamps mirrored, luminance bars side by side, outlines with an A-weighting) over a strip with the cover, the progress as an arc with the times, the title and the tickers, the type icon with the sample rate, the volume as an arc with the mute button inside and the number under it, the fanart covering its square, and the six transport buttons; an author starts from it.
 
 The bank behind the analyser is the section's demand (`bins`, `channels`, `scale`, `window` above); a section with a `style` and no `bins` is measured at 256 bands. The peaks are the analyser's own, on the display; the tap's peak hold is what the previous engine's toppings use.
 
