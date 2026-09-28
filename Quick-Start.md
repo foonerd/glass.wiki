@@ -14,10 +14,10 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 
 | Device | How it runs |
 | --- | --- |
-| Raspberry Pi 5 | Every theme at 30 frames a second, spectrum included. |
-| Raspberry Pi 4 | Every theme at 30 frames a second; a large spectrum at 20. |
-| Raspberry Pi 3 | 800x480 themes at 20 to 30 frames a second. |
-| Raspberry Pi Zero 2 W | Light themes at 15 to 20 frames a second. |
+| Raspberry Pi 5 | Every theme at 30 frames a second, spectrum included; the analyser at 60. |
+| Raspberry Pi 4 | Every theme at 30 frames a second; a large spectrum at 20; the analyser at 30. |
+| Raspberry Pi 3 | 800x480 themes at 20 to 30 frames a second. The analyser is not recommended. |
+| Raspberry Pi Zero 2 W | Light themes at 15 to 20 frames a second. The analyser is not recommended. |
 | PC (x64) | Everything, with processor time to spare. |
 
 ## Install
@@ -135,7 +135,7 @@ The player's Remotes tab lists the remote with a link back to its settings page.
 | [[Manager]] | The manager's tabs and its API. |
 | [[Themes]] | What a theme is made of, and how to make one. |
 | [[Meters-Reference]] | Every key of `meters.txt`. |
-| [[Spectrum]] | Placing a spectrum and styling its bars. |
+| [[Spectrum]] | Placing a spectrum, the analyser's looks and palettes, the stereo bank behind them. |
 | [[Catalog]] | Installing and contributing themes. |
 | [[Backups]] | Keeping and moving settings. |
 | [[Remotes]] | Remote displays: running one, the settings page, the wire. |

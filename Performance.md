@@ -54,7 +54,7 @@ These figures are from the release that introduced painting by row bands; the tw
 | Pioneer PLX-500 | 40 percent | 29 percent | 42 percent | 3.2 | 8.7 | 1.0 |
 | Thorens at 60 frames a second | 52 percent | 49 percent | 45 percent | 1.6 | 7.0 | 1.0 |
 
-A needle meter costs a few percent of one core. The reels' 71 percent is inherent: every pixel of a turning reel changes every frame. A spectrum of sixty bars adds about a fifth of a core.
+A needle meter costs a few percent of one core. The reels' 71 percent is inherent: every pixel of a turning reel changes every frame. A spectrum of sixty bars of the previous engine's kind adds about a fifth of a core; the analyser's looks are measured under [The analyser](#the-analyser) below.
 
 ## How a frame is made
 
@@ -117,7 +117,7 @@ Two notes for anyone measuring. The ondemand governor lowers the clock when a co
 | Picture decoding | `glass` | Album art, folder pictures and fanart are decoded and scaled off the frame loop, and handed over when ready, so a new track does not stall a frame. |
 | The channel | `glass` | Reads the player's state lines; the frame loop takes what arrived. |
 | The settings page | `glass --remote` | Serves the page and its API; a change lands as a counter the frame loop compares once a frame. |
-| Measuring | `glasstap`, inside the source's own process | Takes the peaks, RMS and the 2048 point spectrum of every period of audio and writes the ring; the audio thread only copies. About 2 percent of a core at 44.1 kHz stereo. |
+| Measuring | `glasstap`, inside the source's own process | Takes the peaks and RMS of every period of audio, runs the spectrum bank's FFT every 1024 samples over a window of 4096 to 16384 samples as the theme on show demands, and writes the ring; the audio thread only copies. The audio process as a whole, decoder and tap, reads 1.7 percent of a core with a legacy theme's window and 4.5 percent with a 256 band analyser's, on the Pi 5 at 44.1 kHz stereo. |
 | The frames daemon | `glass-serve` | One loop: reads the ring, merges hops, sends to subscribers, sleeps a few milliseconds. |
 
 ## Memory
@@ -136,7 +136,22 @@ A heavy theme sits at 85 to 140 MB resident on a 32 bit system, a light one near
 
 ## The audio tap
 
-The tap sits in the ALSA chain of every source and passes the stream through byte for byte; the measurement runs on a thread of its own and costs about 2 percent of a core at 44.1 kHz stereo, a little more for high rates and DSD. The sound is not touched: the pass-through is proven bit exact for every format in the project's own workflow before a release. The ring under `/dev/shm` is written by the source's process and read by the display and the daemon without a lock: a header with the sequence and the time of the last hop, and slots the reader checks for a write in progress.
+The tap sits in the ALSA chain of every source and passes the stream through byte for byte; the measurement runs on a thread of its own and costs about 2 percent of a core at 44.1 kHz stereo with the 4096 sample window a legacy theme asks for, near 5 percent with the 16384 window of a fine analyser, a little more for high rates and DSD. The window follows the theme on show: a coarse spectrum keeps the small window, so a player pays for the fine bank only while a theme draws it. The sound is not touched: the pass-through is proven bit exact for every format in the project's own workflow before a release. The ring under `/dev/shm` is written by the source's process and read by the display and the daemon without a lock: a header with the sequence and the time of the last hop, and slots the reader checks for a write in progress.
+
+## The analyser
+
+The analyser repaints its whole box every frame, so its cost is the box's area times the frame rate, and the shape of the bars decides how much work each pixel is. Measured on the Pi 5 at 1280x720 and 60 frames a second, each meter of the reference theme `1280x720_glass_analyser` on show alone with a lively track, the display's share of one core over ten seconds:
+
+| Meter | Bank | Look | Processor |
+| --- | --- | --- | --- |
+| lamps | 64 bands, two channels | LED columns, mirrored, with a reflection | 48 percent |
+| studio | 128 bands, two channels | rounded bars, the channels top and bottom, a split palette | 64 percent |
+| glow | 256 bands, two channels | luminance bars side by side, the box see-through | 71 percent |
+| wire | 96 bands, two channels | outlined bars, both channels over each other, faint fill | 100 percent |
+
+Plain, LED and luminance bars are rectangles and cost by area; rounded and outlined bars are drawn row by row and cost the most, the outline the most of all. A see-through box (`bgr.alpha` below 1) blends every pixel against the theme; a solid one writes them. Each figure includes the strip below the box, the same in all four.
+
+The analyser is recommended from a Raspberry Pi 4 class board up; it is not blocked on smaller boards, where the [governor](#the-governor) lowers the frame rate to what the board keeps, but a Pi 3 or a Zero 2 W is not recommended for it. At 30 frames a second every figure above halves.
 
 ## Remote displays
 
@@ -177,6 +192,7 @@ With 30 milliseconds added, a remote set to 60 frames a second says "governor: 4
 | --- | --- |
 | A Raspberry Pi 3 or 4 with a turntable or tape theme | The frame rate to 20 or 25 on the [[Settings]] page. |
 | A large spectrum on any Pi below the 5 | The frame rate to 20, or the spectrum's size in the theme. |
+| The analyser on a Pi 4 or below | The frame rate to 30; fewer `bins`; plain bars rather than rounded or outlined ones; `bgr.alpha = 1`. |
 | A Raspberry Pi Zero 2 W | Light themes at 15 frames a second; an 800x480 theme rather than a 1280x720 one. |
 | Records and reels look stepped | Rotation quality to High in the Rotation section: 15 redraws a second instead of 8. |
 | A theme fine at 30 but the fan runs | Rotation quality to Medium or Low; 25 frames a second. |

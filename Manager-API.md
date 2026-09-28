@@ -124,9 +124,9 @@ A folder name is one the display accepts: letters, digits, spaces, dots, undersc
 
 | Route | What it does |
 | --- | --- |
-| `POST /api/upload?name=file.zip` | The theme zip as the request body (or the name in an `X-File-Name` header). 202 with the job. 413 `too-large` above the limit, 400 `empty` or `bad-name`. |
+| `POST /api/upload?name=file.zip` | The theme zip as the request body (or the name in an `X-File-Name` header). 202 with the job. 413 `too-large` above 512 MB, 400 `empty` or `bad-name`. |
 | `GET /api/jobs` | `{ "jobs": [ ... ] }`, newest first, the last fifty. |
-| `GET /api/jobs/:id` | One job. |
+| `GET /api/jobs/:id` | `{ "job": { ... } }`. |
 
 A job:
 
@@ -161,7 +161,7 @@ A job:
 | `GET /api/fonts` | `styles`: for each of `light`, `regular`, `bold`, `italic` and `digi`, `{ "kind": "builtin" \| "custom" \| "player" \| "other", "value" }` (the uploaded or player font's file name, or the configured value as it stands); `builtIn`: which styles have their built-in face on this player; `player`: `{ "path", "fonts": [names] }`, the fonts under the meter configuration's `font.path`; `custom`: `[{ "name", "bytes" }]`, the uploaded fonts. |
 | `POST /api/fonts` | `{ "styles": { "<style>": "builtin" \| "<player font name>" \| { "custom": "<uploaded font name>" } } }`; a style not given keeps its value. Writes `font.<style>` in the meter configuration and restarts the display. Answers with `ok` and the settings as set; `bad-font` names a font the player does not have. |
 | `POST /api/fonts/upload?name=<file name>` | The font file as the request body, at most 64 MB. Kept on the player under a plain name with the extension its bytes say (TrueType or OpenType, one face per file; `not-a-font` otherwise); a name already there is replaced. Answers with `ok`, `name` and the settings. |
-| `DELETE /api/fonts/custom/:name` | Removes an uploaded font; `freed` lists the styles that were set in it and went back to the built-in face. |
+| `DELETE /api/fonts/custom/:name` | Removes an uploaded font; `removed` names it and `freed` lists the styles that were set in it and went back to the built-in face. 404 `not-found`. |
 
 ## The network share
 
@@ -177,9 +177,9 @@ A job:
 | `GET /api/face/events` | An event stream (`text/event-stream`) for the Face tab: `hop` events carry the frames daemon's datagrams in base64, `plugin` events the lines the displays hear (`state`, `infinity`, `config`, `showing`, each a JSON object with its `kind`), the last of each first on connection, and `feed` events `{ "frames": true \| false }` say whether the daemon's socket is connected. The daemon's stream is one upstream connection the manager shares between every page and opens only while a page is connected. 503 `no-face` before the plugin has started the feed. |
 | `GET /face/glass-face.wasm` | The browser module: the display's pipeline compiled to WebAssembly. 404 `no-module` when the release has none. |
 | `GET /face/face-page.js` | The Face tab's script, the page's side of the module's contract. |
-| `POST /api/face/command` | `{ "name", "value" }`: a command as a display sends it down the channel (`toggle`, `play`, `pause`, `stop`, `next`, `previous`, `seek`, `volume`, `random`, `repeat`), run the same way; the Face tab sends what a tap or a drag on a control asked for. 400 `bad-command` for a name that is not a word. |
-| `GET /api/face/picture?at=<location>` | A picture for the face, fetched from the player itself: `at` is the player's own `/albumart` route with its query (the album art the player reports, or `/albumart?sectionimage=<reference>` for a fanart picture), or the very address the player reports as the playing track's album art. Anything else, a non-image answer or a picture over 32 MB is 404 `not-found`; a player that does not answer is 502 `unreachable`. |
-| `GET /api/face/fanart?artist=<name>&uri=<track>` | The artist's fanart set as the display asks the plugin for it: `success`, `images` (references for `/albumart?sectionimage=`), `interval_ms`, `transition`, `transition_ms`, `order`. |
+| `POST /api/face/command` | `{ "name", "value" }`: a command as a display sends it down the channel (`toggle`, `play`, `pause`, `stop`, `next`, `previous`, `seek`, `volume`, `random`, `repeat`), run the same way; the Face tab sends what a tap or a drag on a control asked for. Answers `{ "ok": true, "name" }`; 400 `bad-command` for a name that is not a word of lower-case letters. |
+| `GET /api/face/picture?at=<location>` | A picture for the face, fetched from the player itself: `at` is a path under the player's own `/albumart` route with its query (the album art the player reports, or `/albumart?sectionimage=<reference>` for a fanart picture), proxied to the player as given, or an absolute address, accepted only when it is the very one the player reports as the playing track's album art. Anything else, a non-image answer, an answer that is not 200 or one declared over 32 MB is 404 `not-found`; a player that does not answer within eight seconds is 502 `unreachable`. |
+| `GET /api/face/fanart?artist=<name>&uri=<track>` | The artist's fanart set as the display asks the plugin for it: `success`, `images` (references for `/albumart?sectionimage=`), `interval_ms`, `transition`, `transition_ms`, `order`, `source`; `success: false` with an `error` when there is none, or no artist. |
 | `GET /anymote` | Anymote: the face on a page of its own, filling the window, with a full-screen button. |
 | `GET /anymote/manifest.json`, `GET /anymote/icon.svg` | The web manifest (`display: fullscreen`, landscape) and icon, so a phone keeps Anymote on its home screen as a full-screen app. |
 

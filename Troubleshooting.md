@@ -77,6 +77,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | Frame rate | The Frame rate section: 30 for needles, 20 on a Raspberry Pi 3 with a spectrum, 15 on a Zero 2 W. |
 | Rotation quality | The Rotation section: Medium redraws turning pictures 8 times a second. |
 | The spectrum's size | The theme's `spectrum.size`; fewer or narrower bars in the spectrum theme. |
+| The analyser's look | Fewer `bins`, plain bars rather than rounded or outlined ones, `bgr.alpha = 1`, and 30 frames a second; the [[Performance]] page has what each look costs. |
 | The theme's size | An 800x480 theme on a small screen instead of a 1280x720 one scaled. |
 
 `GLASS_PROFILE` in the display's environment prints where each frame's time goes; the [[Logging]] page has it.

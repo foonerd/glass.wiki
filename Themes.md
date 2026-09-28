@@ -71,7 +71,7 @@ Glass repaints only the boxes whose content changed, so a large still background
 | Kind | What it has | What moves |
 | --- | --- | --- |
 | Meter | Needles or bars, texts, art | The needles or bars, the texts as they scroll. |
-| Spectrum | A spectrum box, with or without meters | The bars and their reflection. |
+| Spectrum | A spectrum box, with or without meters | The bars and their reflection; with `style = bars` in the spectrum theme, the analyser: bars per channel from a palette, peaks, mirrors, reflections, LEDs, outlines. The [[Spectrum]] page has it. |
 | Turntable | `vinyl.center`, `tonearm.*`, or `albumart.rotation = True` | The record and its label, the arm as the track plays. |
 | Cassette | `reel.left.center` or `reel.right.center` | The two reels, faster and slower as the tape moves when spools are adaptive. |
 | Dashboard | `interactive = True`, or `button.<name>.*` keys, in any of the kinds above | Its indicators and buttons act when tapped; the [[Meters-Reference]] has the controls. |
@@ -126,7 +126,7 @@ Besides album art, a theme can show pictures from the playing track's folder (a 
 
 ## What costs
 
-Glass repaints only the boxes that change, so a large still background is free after the first frame. What is paid for each frame is what moves: needles, a spectrum's bars, a turning record or reel, scrolling text, a fanart fade. A theme for a Raspberry Pi 3 or a Zero 2 W keeps the spectrum small, turns its pictures at the Rotation section's Low or Medium rate, and uses a screen sized picture set rather than a larger one scaled down. Pictures are kept in memory at their drawn size; a 1920x1080 background costs eight megabytes.
+Glass repaints only the boxes that change, so a large still background is free after the first frame. What is paid for each frame is what moves: needles, a spectrum's bars, a turning record or reel, scrolling text, a fanart fade. A theme for a Raspberry Pi 3 or a Zero 2 W keeps the spectrum small and leaves the analyser to a Pi 4 class board or better, turns its pictures at the Rotation section's Low or Medium rate, and uses a screen sized picture set rather than a larger one scaled down. Pictures are kept in memory at their drawn size; a 1920x1080 background costs eight megabytes.
 
 ## Common mistakes
 
@@ -136,5 +136,5 @@ Glass repaints only the boxes that change, so a large still background is free a
 | A record or reel turning about the wrong point | `vinyl.center` and `reel.<side>.center` are screen coordinates, not points inside the picture. |
 | The needle pointing the wrong way | `start.angle` and `stop.angle`, and how the needle is drawn in its picture. |
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. |
-| Text never scrolling | `playinfo.<field>.maxwidth` unset, or the Scrolling section of the settings page at a speed of 0. |
+| Text never scrolling | The text fits its box: `playinfo.<field>.maxwidth`, else `playinfo.maxwidth`, else 60 percent of the screen when centred or the width to the screen's edge. Or the Scrolling section of the settings page at a speed of 0. |
 | A theme meant to be still turning into a turntable | `albumart.rotation = True`. |

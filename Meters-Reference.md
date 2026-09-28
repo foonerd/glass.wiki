@@ -207,7 +207,6 @@ The tonearm rests, drops onto the record when playback starts, follows the track
 
 ```ini
 tonearm.filename = tonearm.png
-tonearm.pos = 727,129
 tonearm.pivot.screen = 727,129
 tonearm.pivot.image = 75,102
 tonearm.angle.rest = -5
@@ -220,8 +219,7 @@ tonearm.lift.duration = 1.2
 | Key | Meaning |
 | --- | --- |
 | `tonearm.filename` | The arm's picture, drawn as it lies at 0 degrees. |
-| `tonearm.pos` | Where the picture is drawn; usually the same as the screen pivot. |
-| `tonearm.pivot.screen` | The pivot on screen. |
+| `tonearm.pivot.screen` | The pivot on screen. The picture is placed so that its own pivot sits here; there is no separate position key. |
 | `tonearm.pivot.image` | The pivot inside the picture. |
 | `tonearm.angle.rest` | Parked. |
 | `tonearm.angle.start` | On the first groove, at the start of the track. |
@@ -274,10 +272,10 @@ playinfo.align = left
 
 | Key | Meaning |
 | --- | --- |
-| `playinfo.<field>.pos` | `x,y` or `x,y,style`. The style is `light`, `regular`, `bold` or `italic`; it picks the font and its size from `font.size.<style>`. |
+| `playinfo.<field>.pos` | `x,y` or `x,y,style`. The style is `light`, `regular`, `bold`, `italic` or `digi` (the digital font); it picks the font and its size from `font.size.<style>`. |
 | `playinfo.<field>.color` | Absent, `font.color`. |
-| `playinfo.<field>.maxwidth` | The box width in pixels. Longer text scrolls inside it. |
-| `playinfo.align` | `left` (default), `center` or `right`, when the text fits its box. `playinfo.center = True` is the older way of saying `center`. |
+| `playinfo.<field>.maxwidth` | The box width in pixels. Longer text scrolls inside it. Absent, `playinfo.maxwidth`; absent too, 60 percent of the screen's width when the texts are centred, else the width from the position to 20 pixels short of the screen's right edge. |
+| `playinfo.align` | `left` (default), `center` or `right`, when the text fits its box. `playinfo.center = True` and `playinfo.text.center = True` are the older ways of saying `center`. The position is always the box's left edge: a centred field is centred inside its box, so a title meant to sit in the middle of a column takes the column's left edge as its position and the column's width as its `maxwidth`. |
 | `playinfo.maxwidth` | Older themes' one width for every field; read when a field has none of its own. |
 
 `italic` uses the italic face, `font.italic` in the display's configuration: true italics for Latin, Cyrillic and Greek, upright for scripts that have none, and the regular face when no italic face is installed. `font.size.italic` sets its size and defaults to `font.size.regular`.
@@ -314,15 +312,15 @@ playinfo.ticker.end_spaces = 8
 
 | Key | Meaning |
 | --- | --- |
-| `playinfo.ticker` | `True` turns the ticker on. |
+| `playinfo.ticker` | `True` (also `1`, `yes`, `on`) turns the ticker on. |
 | `playinfo.ticker.replace` | `True` hides the separate artist, title, album and next fields; `False` shows both. |
 | `playinfo.ticker.direction` | `rtl` (default) or `ltr`. The line loops without a pause. |
 | `playinfo.ticker.append_next` | `True` adds "Next: artist - title" when there is a next track. |
-| `playinfo.ticker.pos` | `x,y,style`, as for the fields. |
-| `playinfo.ticker.color` | Absent, the title's colour. |
+| `playinfo.ticker.pos` | `x,y,style`, as for the fields; `regular` unless said. The ticker starts at its position whatever `playinfo.align` says. |
+| `playinfo.ticker.color` | Absent, the title's colour, else `font.color`. |
 | `playinfo.ticker.maxwidth` | The box width. Always kept inside the screen; absent, the width to the screen's edge. |
-| `playinfo.ticker.speed` | Pixels a second. Absent, `playinfo.scrolling.speed`. |
-| `playinfo.ticker.separator` | What sits between the parts. Absent, a middle dot with spaces. |
+| `playinfo.ticker.speed` | Pixels a second. Absent, `playinfo.scrolling.speed.ticker`, then `playinfo.scrolling.speed`, then 40. The Scrolling section of the settings page does not change the ticker. |
+| `playinfo.ticker.separator` | What sits between the parts. Values are trimmed, so the spaces around it come from `space_between`, not from the value. Absent, a middle dot with a space each side. |
 | `playinfo.ticker.space_between` | Spaces on each side of the separator. Default 0. |
 | `playinfo.ticker.end_spaces` | The gap, in spaces, before the line repeats. Default 8. |
 
@@ -335,9 +333,10 @@ playinfo.scrolling.speed = 40
 playinfo.scrolling.speed.artist = 15
 playinfo.scrolling.speed.title = 25
 playinfo.scrolling.speed.album = 20
+playinfo.scrolling.speed.ticker = 30
 ```
 
-Pixels a second, for all fields or per field. The Scrolling section of the [[Settings]] page can take the theme's values, the default of 40, or its own.
+Pixels a second, for all fields, per field, or for the ticker. The Scrolling section of the [[Settings]] page can take the theme's values, the default of 40, or its own, for the fields; the ticker keeps the theme's.
 
 ## Format and sample rate
 
@@ -360,12 +359,12 @@ playinfo.samplerate.color = 180,180,180
 | `playinfo.type.pos` | The area's top left. Required for any type display. |
 | `playinfo.type.dimension` | The area's box. See the table below. `1,1` counts as no box. |
 | `playinfo.type.color` | The text's colour, and the tint of SVG icons. |
-| `playinfo.type.mode` | `icon` (default), `text`, or `both`. The theme's value wins over the settings page's. |
-| `playinfo.type.label` | What the label says: `format` (default), the format's name, or `samplerate`, the sample rate line (rate and depth, else the bitrate), so an icon and the rate sit on one line, centred as one when the box is aligned centre. |
+| `playinfo.type.mode` | `icon` (default), `text`, or `both`. The theme's value wins over the settings page's, which is `playinfo.type.mode` in the display's configuration. |
+| `playinfo.type.label` | What the label says: `format` (default), the format's name, or `samplerate` (also `sample`, `rate`), the sample rate line (rate and depth, else the bitrate), so an icon and the rate sit on one line, centred as one when the box is aligned centre. When the sample rate line is empty the label falls back to the format's name. The label is set in the style the sample rate line's position names, `light` unless said. |
 | `playinfo.type.fontsize` | The label's size. Absent: the sample rate line's size, or, with a real box, at most 45 percent of the box's height and at least 10. |
 | `playinfo.type.align` | `left`, `center` (default) or `right` inside a real box, for the icon and the text; in `both`, the icon and the label move together as one. Ignored without a box. |
-| `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line. |
-| `playinfo.samplerate.color` | Absent, `playinfo.type.color`. |
+| `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line: `x,y[,style]`, `light` unless said, always drawn from its position leftwards to right whatever `playinfo.align` says; `maxwidth` clips it, and 0 (the default) does not. Two fields side by side, the icon then the rate, is how a theme puts the format and the rate on one line. |
+| `playinfo.samplerate.color` | Absent, `playinfo.type.color`, else `font.color`. |
 
 | Mode | `pos` | `dimension` |
 | --- | --- | --- |
@@ -380,7 +379,7 @@ Icons are looked for in this order: `format-icons/<key>.png` in the theme folder
 Remaining time (a countdown), elapsed time and the track's length can each have their own position, colour, font and size.
 
 ```ini
-time.remaining.pos = 585,605,bold
+time.remaining.pos = 585,605
 time.remaining.color = 255,255,255
 time.remaining.font = fonts/MyDigi.ttf
 time.remaining.fontsize = 32
@@ -394,11 +393,11 @@ time.total.fontsize = 30
 
 | Key | Meaning |
 | --- | --- |
-| `time.remaining.pos` | The countdown. `x,y` draws it in the digital font; `x,y,style` with `light`, `regular` or `bold` draws it in that text font, and `digi` says the digital font. |
+| `time.remaining.pos` | The countdown. `x,y` draws it in the digital font; `x,y,style` with `light` or `bold` draws it in that text font, `digi` says the digital font, and any other word, `regular` included, the regular text font. |
 | `time.elapsed.pos`, `time.total.pos` | Elapsed time and the track's length, as `MM:SS`, with the same forms. Absent, not shown. |
-| `time.<field>.color` | Elapsed and total fall back to the remaining time's colour. |
-| `time.<field>.font` | A font file: an absolute path, a file in the theme folder, or a file under the display's `font.path`. Absent, the digital font. |
-| `time.<field>.fontsize` | Absent, `font.size.digi`. |
+| `time.<field>.color` | Elapsed and total fall back to the remaining time's colour, then `font.color`. |
+| `time.<field>.font` | A font file for the digital style: an absolute path, a file in the theme folder, or a file under the display's `font.path`. Absent, the digital font. A text style (`light`, `regular`, `bold`) draws in that style's font and ignores this key. |
+| `time.<field>.fontsize` | The size in the digital style; absent, `font.size.digi`. A text style takes `font.size.<style>` and ignores this key. |
 
 A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`, as before.
 
@@ -424,13 +423,13 @@ The font files, `font.light`, `font.regular`, `font.bold`, `font.italic` and `fo
 ## Spectrum
 
 ```ini
+config.extend = True
 spectrum.visible = True
 spectrum.name = black-white
 spectrum.size = 400,200
-spectrum.pos = 100,300
 ```
 
-The [[Spectrum]] page has these four keys and the spectrum theme's own file.
+The box's place on screen is the spectrum section's own `spectrum.x` and `spectrum.y`. The [[Spectrum]] page has these keys, the spectrum theme's own file and the analyser.
 
 ## Playback indicators
 
@@ -517,7 +516,9 @@ volume.font.size = 32
 | `knob` | `volume.knob.image`, `volume.knob.angle.start`, `volume.knob.angle.end`. |
 | `arc` | `volume.arc.width`, `volume.arc.angle.start`, `volume.arc.angle.end`, `volume.color`, `volume.bg.color`. |
 
-Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a number beside the gauge, in `light`, `regular`, `bold` or `digi`, with `volume.value.fontsize`, `volume.value.color`, `volume.value.maxwidth` (centred inside it when the meter centres its texts) and `volume.value.font`.
+Without `volume.style` the volume is `numeric`; `volume.dim` is 100,20, `volume.color` white and `volume.font.size` 24 unless set. A knob's picture is `volume_knob.png` unless `volume.knob.image` names another; a knob and an arc both sweep from 225 to -45 unless their angles say otherwise; an arc's stroke is 6 pixels unless `volume.arc.width` says, and the track behind it is drawn only when `volume.bg.color` is set.
+
+Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a number beside the gauge, in `light` (unless said), `regular`, `bold` or `digi`, with `volume.value.fontsize` (absent, the style's size), `volume.value.color` (absent, `font.color`) and `volume.value.maxwidth`, a box the number is aligned in as the meter aligns its texts (`playinfo.align`); without a box the number starts at its position.
 
 A drawn slider needs no pictures:
 
@@ -612,7 +613,7 @@ progress.border.color = 100,100,100
 progress.fill.radius = 3
 ```
 
-Progress takes the same styles and keys as volume with `progress.` in front: `progress.style` is `slider` (default), `arc`, `knob` or `numeric`, with `progress.slider.orientation`, `progress.slider.track`, `progress.slider.tip`, `progress.slider.travel`, `progress.slider.tip.offset`, `progress.fill.color`, `progress.fill.width`, `progress.fill.offset`, `progress.fill.radius`, `progress.arc.width`, `progress.arc.angle.start`, `progress.arc.angle.end`, `progress.knob.image`, `progress.knob.angle.start`, `progress.knob.angle.end`, `progress.font.size` and `progress.color`. Two keys are progress's own:
+Progress takes the same styles and keys as volume with `progress.` in front: `progress.style` is `slider` (default), `arc`, `knob` or `numeric`, with `progress.slider.orientation`, `progress.slider.track`, `progress.slider.tip`, `progress.slider.travel`, `progress.slider.tip.offset`, `progress.fill.color`, `progress.fill.width`, `progress.fill.offset`, `progress.fill.radius`, `progress.arc.width`, `progress.arc.angle.start`, `progress.arc.angle.end`, `progress.knob.image`, `progress.knob.angle.start`, `progress.knob.angle.end`, `progress.font.size` and `progress.color`. Progress needs `progress.dim`; its colour is 0,200,255 and its track 40,40,40 unless set. Three keys more, of which the marks and the head are read for volume as well, as `volume.marker.N.*` and `volume.head.*`:
 
 | Key | Meaning |
 | --- | --- |
@@ -664,7 +665,7 @@ button.nextmeter.action = meter.next
 | Key | Meaning |
 | --- | --- |
 | `interactive` | `True`: this meter's controls act, with the setting on "as the theme says". A meter with buttons is interactive by itself. |
-| `button.<name>.pos` | The button's top left, `x,y`. `<name>` is any word of letters and digits. |
+| `button.<name>.pos` | The button's top left, `x,y`. `<name>` is any word without a dot. |
 | `button.<name>.image` | A picture drawn at the position, from the theme's folder; its size is the button's. Two pictures, `rest.png, active.png`, give the button an active look: the second shows while the button is active, which its action decides: `play`, `pause` and `stop` while the player plays, pauses or is stopped, `toggle` while it plays, `mute`, `random` and `repeat` while that is on, and `next`, `previous`, `meter.next`, `meter.previous` and `dismiss` while a finger is on them. One picture shows throughout. |
 | `button.<name>.size` | The region's size, `w,h`, for a button without a picture, or over one; a bare region on a background that already shows the control. |
 | `button.<name>.action` | What a tap does, from the table below. A button without an action is not a button. |
@@ -672,16 +673,16 @@ button.nextmeter.action = meter.next
 
 | Action | What it does |
 | --- | --- |
-| `toggle` (also `playpause`) | Play or pause. |
+| `toggle` (also `playpause`, `play.pause`) | Play or pause. |
 | `play`, `pause`, `stop` | As named. |
 | `next`, `previous` (also `prev`) | The next or the previous track. |
-| `meter.next`, `meter.previous` | The next or the previous meter of the theme's rotation; in a random rotation another meter. |
+| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. |
 | `mute` | Mute or unmute. |
 | `random` (also `shuffle`) | Random on or off. |
 | `repeat` | Off, all, single, round again. |
 | `dismiss` (also `exit`) | What a touch does with `exit.on.touch`: the display leaves. |
 
-The playback indicators act without any key of their own once the meter is interactive: a tap on the play state indicator plays or pauses, on mute mutes or unmutes, on shuffle turns random on or off, on repeat moves it round; a tap on the volume bar sets the volume to where it lands, left to right along a wide bar or bottom to top along a tall one, and a tap on the progress bar seeks the same way. A finger down on either bar drags it: the knob follows the finger, the volume goes to the player as the finger moves and the seek when it lifts. A LED's region is its size; a picture's is the picture's; both grow to the touch margin. Buttons are drawn after the indicators. A tap is tested against the drawn boxes first, buttons before indicators, then against the grown regions, where the nearest control wins.
+Actions are read in any case. The playback indicators act without any key of their own once the meter is interactive: a tap on the play state indicator plays or pauses, on mute mutes or unmutes, on shuffle turns random on or off, on repeat moves it round; a tap on the volume bar sets the volume to where it lands, left to right along a wide bar or bottom to top along a tall one, and a tap on the progress bar seeks the same way. A finger down on either bar drags it: the knob follows the finger, the volume goes to the player as the finger moves and the seek when it lifts. A LED's region is its size; a picture's is the picture's; both grow to the touch margin. Buttons are drawn after the indicators. A tap is tested against the drawn boxes first, buttons before indicators, then against the grown regions, where the nearest control wins.
 
 ## Drawing order
 
@@ -689,13 +690,13 @@ From the back to the front: the screen picture, the meter background, background
 
 ## Keys read from the display's configuration
 
-These are not theme keys. They live in the display's own `meter.txt`, are set from the [[Settings]] page and the [[Manager]], and apply to every theme: `meter.folder` and `meter` (the theme and the meter selection), `random.meter.interval` and `random.change.title`, `frame.rate`, `smooth.buffer.size`, `scrolling.mode` and the three scrolling speeds, `rotation.quality`, `rotation.fps`, `rotation.speed`, `spool.left.speed`, `spool.right.speed`, `spool.adaptive`, `reel.direction`, `start.animation`, `transition.type`, `transition.duration`, `transition.color`, `transition.opacity`, `queue.mode`, `position.type`, `position.x`, `position.y`, `exit.on.touch` and `stop.display.on.touch`, `touch.interactive`, `volume.gain.db`, the font files, and the `[data.source]` section that shapes the levels.
+These are not theme keys. They live in the display's own `meter.txt`, are set from the [[Settings]] page and the [[Manager]], and apply to every theme: `meter.folder` and `meter` (the theme and the meter selection), `random.meter.interval` and `random.change.title`, `frame.rate`, `smooth.buffer.size`, `scrolling.mode` and the three scrolling speeds, `rotation.quality`, `rotation.fps`, `rotation.speed`, `spool.left.speed`, `spool.right.speed`, `spool.adaptive`, `reel.direction`, `start.animation`, `transition.type`, `transition.duration`, `transition.color`, `transition.opacity`, `queue.mode`, `position.type`, `position.x`, `position.y`, `exit.on.touch` and `stop.display.on.touch`, `touch.interactive`, `volume.gain.db`, `playinfo.type.mode` (the type area's mode for a theme that does not say), the font files, and the `[data.source]` section that shapes the levels.
 
 ## Older keys
 
 | Key | Read as |
 | --- | --- |
-| `playinfo.center = True` | `playinfo.align = center` |
+| `playinfo.center = True`, `playinfo.text.center = True` | `playinfo.align = center` |
 | `playinfo.maxwidth` | the width of any field without one of its own |
 | `folderlayer.enabled` with the unnumbered layer keys | one more folder layer |
 | a third file on `shuffle.icon` | infinity on shuffle when repeat has no fourth state |

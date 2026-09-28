@@ -28,7 +28,7 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 | [[Themes]] | What a theme is made of, where themes live, how they are shared. |
 | [[Skin-Creation-Guide]] | Making a theme from an empty folder to the screen: pictures, coordinates, a meter, a turntable and a cassette step by step. |
 | [[Meters-Reference]] | Every key of `meters.txt`. |
-| [[Spectrum]] | Placing a spectrum in a theme and styling its bars. |
+| [[Spectrum]] | Placing a spectrum in a theme, the analyser's looks and palettes, and the stereo bank behind them. |
 
 ## How it fits together
 
@@ -37,7 +37,7 @@ flowchart LR
     subgraph Player
         S[Sources: files, radio, streaming, AirPlay, Spotify] --> T[glasstap, the audio tap in the ALSA chain]
         T --> H[Sound card]
-        T --> R[(Ring under /dev/shm: peaks, RMS, spectrum)]
+        T --> R[(Ring under /dev/shm: peaks, RMS, the spectrum bank per channel)]
         R --> G[glass, the display]
         R --> D[glass-serve, the frames daemon]
         P[Plugin: state, commands, channel] --> G

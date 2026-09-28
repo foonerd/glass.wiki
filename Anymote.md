@@ -45,4 +45,4 @@ A remote display ([[Remotes]]) is Glass itself running on the machine: full scre
 
 ## Under the hood
 
-The [[Contracts]] page has the module's contract under "The browser face": what the page fetches, what the module reads, the event stream that carries the frames and the player's state, and what a pointer event asks for. The [[Manager-API]] page has the routes: the stream, the module, the command, the page and its manifest.
+The [[Contracts]] page has the module's contract under "The browser face": what the page fetches, what the module reads, the event stream that carries the frames and the player's state, and what a pointer event asks for. The [[Manager-API]] page has the routes: the stream, the module and the page's script, the command, the picture and the fanart set, the page and its manifest. A picture the page cannot fetch is asked for again after ten seconds; a fanart set it cannot fetch shows nothing in the slot.

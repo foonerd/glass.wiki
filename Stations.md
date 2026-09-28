@@ -8,15 +8,15 @@ The types and the readers, no drawing and no windows. `Input` is one snapshot: `
 
 ## intake
 
-Where a frame's inputs come from. `TapSource` reads the tap's ring under `/dev/shm` (`tap::ring`) and the plugin's channel (`intake::channel`, a local socket of JSON lines; the player is asked over HTTP once a second without it), and sends the display's commands up the same channel. `Selector` rolls the meter rotation. Album art, the pictures from the track's folder and the artist fanart are fetched off the frame loop. `intake::remote` is the remote's side: `Beacon` (finding players), `NetHops` (the frames over UDP, the gain and the decay), and `Sync` (the player's configuration, theme and assets into a cache home, by checksum, with the configuration rewritten to point there, or at a folder on the remote's own machine).
+Where a frame's inputs come from. `TapSource` reads the tap's ring under `/dev/shm` (`tap::ring`, a ring of the previous version projected onto the bank on the way) and the plugin's channel (`intake::channel`, a local socket of JSON lines; the player is asked over HTTP once a second without it), and sends the display's commands up the same channel. `Selector` rolls the meter rotation. Album art, the pictures from the track's folder and the artist fanart are fetched off the frame loop; in a browser, where nothing can be fetched, `intake::wants` lists what the meter is waiting for so the page brings it. `intake::hops` merges the frames a remote or a page receives. `intake::remote` is the remote's side: `Beacon` (finding players), `NetHops` (the frames over UDP, the gain and the decay), and `Sync` (the player's configuration, theme and assets into a cache home, by checksum, with the configuration rewritten to point there, or at a folder on the remote's own machine).
 
 ## plot
 
-`step(skin, input) -> Scene`. Pure. The scene is every drawn thing as geometry: needle angles, bar heights, text lines and their motion, art boxes, the record's and reels' angles, the indicators' states, the spectrum's bars. Recorded steps under `testdata/frames/` replay it without a display.
+`step(skin, input) -> Scene`. Pure. The scene is every drawn thing as geometry: needle angles, bar heights, text lines and their motion, art boxes, the record's and reels' angles, the indicators' states, the spectrum's bars, and for a spectrum section with a `style` the `Analyser`: its look, its box and the bands per channel on the bar scale. Recorded steps under `testdata/frames/` replay it without a display.
 
 ## expose
 
-Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames, and `Pictures` keeps every picture a scene names (the album art, the type icon, the folder layers, the fanart, the record and the reels), decoded once per file and box, off the frame loop on a machine and in the frame in a browser.
+Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames, `AnalyserMotion` the analyser's smoothed bars and peaks with the two frames it draws them into, `TypeIcon` the format's icon decoded once, and `Pictures` keeps every picture a scene names (the album art, the type icon, the folder layers, the fanart, the record and the reels), decoded once per file and box, off the frame loop on a machine and in the frame in a browser.
 
 ## controls
 
@@ -28,11 +28,11 @@ The window: SDL2, full screen, windowed or frameless, on a chosen screen, a stre
 
 ## tap
 
-The audio tap: `relay` carries periods off the audio thread, `measure` takes the peaks, RMS and the bank a hop at a time, `demand` follows the file the plugin writes to say what bank the theme on show wants, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `legacy` the FIFO records and the old decay for what still reads them, and the regrouping that gives a theme of the previous engine its bars from the bank.
+The audio tap: `relay` carries periods off the audio thread, `sample`, `dsd` and `dop` read the stream's words and tell one-bit audio apart, `analysis` takes the peaks, RMS and the bank a hop at a time, `measure` runs the stream through it by its shape and follows `demand`, the file the plugin writes to say what bank the theme on show wants, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `legacy` the FIFO records and the old decay for what still reads them, the regrouping that gives a theme of the previous engine its bars from the bank, and the projection of a raw spectrum from a ring of the previous version. `tapdump` lives here as a binary.
 
 ## bank
 
-The spectrum analyser behind every spectrum Glass draws, a port of the evo framework's terminus analyser under its Apache-2.0 licence. `Analyser::new(rate, demand)` for a `Demand` of bands (up to 256), channels (1 or 2), `Scale` (log, mel, linear) and window (2048 to 16384); `process` takes the last window of each channel and gives a `Bank`: the bands per channel with a full-scale sine reading one, the peak hold per band falling by half every quarter second, an onset per band group, the left-right correlation per band. The log scale is the ANSI/IEC S1.11 equal-ratio partition of 20 Hz to 20 kHz; bands that would read the same FFT bins are told apart at construction. Pure compute, no I/O, no allocation per hop.
+The spectrum analyser behind every spectrum Glass draws, a port of the evo framework's terminus analyser under its Apache-2.0 licence. `Analyser::new(rate, demand)` for a `Demand` of bands (up to 256), channels (1 or 2), `Scale` (log, mel, linear) and window (2048 to 16384); `process` takes the last window of each channel and gives a `Bank`: the bands per channel with a full-scale sine reading one, the peak hold per band falling by half every quarter second, an onset per band group (`Onsets`: sub-bass, bass, mid, high, as bits), the left-right correlation per band; `process_into` fills a bank the caller keeps. `Projector` puts a raw spectrum from an older tap onto the same bands. `edges` and `centres` give a demand's band frequencies. The log scale is the ANSI/IEC S1.11 equal-ratio partition of 20 Hz to 20 kHz; bands that would read the same FFT bins are told apart at construction. Pure compute, no I/O, and no allocation per hop through `process_into`.
 
 ## logline
 
@@ -43,7 +43,7 @@ The lines every program writes: a level from `GLASS_LOG` or set while running, t
 | Binary | What it does |
 | --- | --- |
 | `glass` | The display: polls, steps, rasters and shows at the frame rate; the review switches (`--list`, `--theme`, `--meter`, `--snapshot`, `--record`, `--dev`); as `glass --remote`, the same display fed over the network, with its settings page (`bins/glass/src/remote`). |
-| `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per hop to subscribed remotes, and serves the same datagrams to browser pages as an event stream on a local socket. |
+| `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per tick of its rate to subscribed remotes with the hops since the last merged, and serves the same datagrams to browser pages as an event stream on a local socket. |
 | `glass-face` | The pipeline as a WebAssembly module for the manager's Face tab: `lead`, `intake`, `plot` and `expose` behind raw exports the page calls; the files and the clock come from the page. |
 | `glasstap` | The ALSA PCM plugin and scope, built around `tap`. |
 | `tapdump` | Prints the live ring. |

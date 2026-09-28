@@ -167,7 +167,6 @@ albumart.rotation.speed = 1.5
 albumart.mask = label_mask.png
 
 tonearm.filename = tonearm.png
-tonearm.pos = 550,100
 tonearm.pivot.screen = 550,100
 tonearm.pivot.image = 40,30
 tonearm.angle.rest = -70
@@ -219,16 +218,16 @@ With adaptive spools the full reel turns slowly and the empty one fast, and they
 
 ## Adding a spectrum
 
-Give the section a box and a spectrum name, and add a spectrum theme of the same folder name under `templates_spectrum/`:
+Give the section a box and a spectrum name, and add a spectrum theme of the same folder name under `templates_spectrum/`, whose section places the box on screen with `spectrum.x` and `spectrum.y`:
 
 ```ini
+config.extend = True
 spectrum.visible = True
 spectrum.name = black-white
 spectrum.size = 400,200
-spectrum.pos = 100,300
 ```
 
-The [[Spectrum]] page has the spectrum theme's own file: bars, colours, gradients, reflection.
+The [[Spectrum]] page has the spectrum theme's own file: the bars of the previous engine's kind, with their colours, gradients and reflection, and the analyser (`style = bars`), with its layouts, palettes, peaks and LEDs. The catalog's `1280x720_glass_analyser` shows four analyser looks over a strip of controls, a starting point for a skin of that kind.
 
 ## Adding playback indicators
 
@@ -271,11 +270,11 @@ Volumio shares its Internal Storage folder on the network, and the theme folders
 
 ## Controls under the fingers
 
-A skin can be a dashboard. With `config.extend = True` and `interactive = True` in a meter's section, its playback indicators act when tapped, and `button.<name>.pos`, `image` or `size`, and `action` add buttons of the skin's own: play or pause, next and previous track, next and previous meter, mute, random, repeat. Two pictures in `image`, `rest.png, active.png`, give a button an active look: the second shows while the button is active, play while playing, mute while muted, and the momentary ones while a finger is on them. A control answers a finger within 48 pixels of what is drawn, so keep controls apart. The [[Meters-Reference]] has the keys and the actions. Whether the controls act at all is the listener's setting, "Interactive controls", which takes the skin's word by default; the same skin acts the same on the player's screen, on remote displays and in the browser ([[Anymote]]).
+A skin can be a dashboard. With `config.extend = True` and `interactive = True` in a meter's section, its playback indicators act when tapped, and `button.<name>.pos`, `image` or `size`, and `action` add buttons of the skin's own: play or pause, next and previous track, next and previous meter, mute, random, repeat. Two pictures in `image`, `rest.png, active.png`, give a button an active look: the second shows while the button is active, play while playing, mute while muted, and the momentary ones while a finger is on them. A control's touch region is at least 48 pixels each way, centred on it (`touch.margin`, 24 unless set, is half of that), so keep controls apart. The [[Meters-Reference]] has the keys and the actions. Whether the controls act at all is the listener's setting, "Interactive controls", which takes the skin's word by default; the same skin acts the same on the player's screen, on remote displays and in the browser ([[Anymote]]).
 
 ## Texts, times and fonts
 
-A text position's third value is its style, `light`, `regular`, `bold` or `italic`, and the style sets the font and the size (`font.size.<style>`). `maxwidth` gives a field its box; longer text scrolls inside it. `playinfo.align` sets `left`, `center` or `right` when the text fits. The ticker is one endless line with artist, title and album (`playinfo.ticker = True` and `playinfo.ticker.pos`). Times are `time.remaining.pos`, `time.elapsed.pos` and `time.total.pos`, each with its own colour, and its own font and size when the skin brings a font under `fonts/`. Which font each style is set in comes from the player, not the skin, chosen per style on the Manager's Appearance tab: by default the built-in multi-script set, PeppyFont, which covers Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean; or a font the listener uploaded there; or one of the fonts under the meter configuration's `font.path`. A font a skin names for a field is used as named. In every case a character the face lacks is taken from the built-in regular face, glyph by glyph, so a skin's font need not cover every script a library holds.
+A text position's third value is its style, `light`, `regular`, `bold` or `italic`, and the style sets the font and the size (`font.size.<style>`). `maxwidth` gives a field its box; longer text scrolls inside it. `playinfo.align` sets `left`, `center` or `right` when the text fits. The ticker is one endless line with artist, title and album (`playinfo.ticker = True` and `playinfo.ticker.pos`). Times are `time.remaining.pos`, `time.elapsed.pos` and `time.total.pos`, each with its own colour; in the digital style (no style word) each may name its own font file and size, a file in the skin's folder or under the player's `font.path`, and in a text style it takes that style's font. Which font each style is set in comes from the player, not the skin, chosen per style on the Manager's Appearance tab: by default the built-in multi-script set, PeppyFont, which covers Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, the Indic scripts and Chinese, Japanese and Korean; or a font the listener uploaded there; or one of the fonts under the meter configuration's `font.path`. A font a skin names for a field is used as named. In every case a character the face lacks is taken from the built-in regular face, glyph by glyph, so a skin's font need not cover every script a library holds.
 
 ## Artwork from the library
 
@@ -311,7 +310,7 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 | Album art turning when it should not | `albumart.rotation = True` makes a turntable. |
 | Text cut and not scrolling | `playinfo.<field>.maxwidth`, and the Scrolling section of the settings page. |
 | Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. |
-| The skin heavy on a small player | A large spectrum, high rotation quality, pictures larger than their boxes. |
+| The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, high rotation quality, pictures larger than their boxes. |
 
 ## Sharing the skin
 

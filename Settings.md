@@ -70,7 +70,7 @@ A match puts that theme on show for the album, as choosing it in the Manager wou
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Frame rate | 30 | Frames a second. Needle meters need no more than 30; records and reels look smoother at 60. Glass paints only what changed, so a still theme costs little at any rate; 20 suits a Raspberry Pi 3 with a large spectrum, 15 a Zero 2 W. |
+| Frame rate | 30 | Frames a second. Needle meters need no more than 30; records, reels and the analyser look smoother at 60. Glass paints only what changed, so a still theme costs little at any rate; the analyser repaints its box every frame, so 30 suits it on a Raspberry Pi 4; 20 suits a Pi 3 with a large spectrum, 15 a Zero 2 W. |
 
 The Manager's System tab sets the frame rate, the rotation quality and the transitions together as a profile; a value changed here by hand makes the profile Custom. The [[Performance]] page has the profiles.
 
@@ -120,6 +120,6 @@ The same fade plays between meters when the theme rotates them.
 | --- | --- |
 | `/data/configuration/user_interface/glass/config.json` | The settings page's values and the manager's own. |
 | `/data/plugins/user_interface/glass/config/meter.txt` | The display's meter configuration: the theme on show, the meter selection, and the values above that the display reads. |
-| `/data/plugins/user_interface/glass/config/spectrum.txt` | The spectrum configuration. |
+| `/data/plugins/user_interface/glass/config/spectrum.txt` | The spectrum configuration: where the spectrum themes live, and under `[current]` the `size`, the number of bars a theme of the previous engine's kind draws (20 unless set). |
 
 The three are what a backup holds; the [[Backups]] page has how they move between players.

@@ -101,13 +101,13 @@ All integers little-endian. Protocol 2 carries the bank per channel with its pea
 
 ### Frame packet (UDP, player to remote)
 
-One per hop, at most 60 a second; when hops come faster they are merged by maximum, as the display merges the hops between two of its frames.
+One per tick of the daemon's rate (`--rate`, 60 by default, 1 to 200), carrying the hops since the last merged by maximum, as the display merges the hops between two of its frames.
 
 | Offset | Type | Field |
 | --- | --- | --- |
 | 0 | u32 | magic `GLSF` |
 | 4 | u8 | protocol, 2 |
-| 5 | u8 | flags: bit 0, one-bit audio (the bands are density levels); bits 4 to 7, the onsets of the sub-bass, bass, mid and high groups |
+| 5 | u8 | flags, reserved: bit 0 for one-bit audio (the bands as density levels), bits 4 to 7 for the onsets of the sub-bass, bass, mid and high groups. The daemon of 0.7.50 sends 0. |
 | 6 | u16 | N, the bands per channel |
 | 8 | u32 | seq: the daemon's own count of datagrams, wrapping; not the ring's, which starts again with every stream |
 | 12 | u64 | the player's monotonic time, ns |
@@ -122,13 +122,13 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 | 46 | u8 xNxL | the bank, channel by channel: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
 | 46+NxL | u8 xNxL | the peak hold, the same way |
 
-At most 256 bands of two channels: 1070 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bands' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as the frame the player's own display reads, a one-channel bank standing for both.
+At most 256 bands of two channels: 1070 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bands' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as the frame the player's own display reads, a one-channel bank standing for both; peaks and RMS are clamped to 0 to 4 on the way in and a value that is not a number reads as 0. A player whose audio process still runs the previous tap's ring has its raw spectrum projected onto the default bank (128 log bands, two channels) before it is sent.
 
 When the player's ring goes quiet the daemon sends one frame of silence, which a remote takes as a stop; a remote that hears nothing for half a second shows silence anyway. A remote times its meter decay by the players' stamps on the packets, the time between two at the stream's rate, so a dropped datagram lengthens the decay of the next rather than losing it; the frames field stands in for the first packet and when the stamps are out of order. A remote orders packets by those stamps too, the count breaking a tie, so a daemon that numbered by the ring still feeds it across a track change.
 
 ### Subscribe (UDP, remote to player, to the frames port)
 
-JSON, every five seconds: `{"glass":"subscribe","protocol":2,"id":"<stable id>","name":"<shown name>","release":"0.7.0"}`. Frames go to the datagram's source address until fifteen seconds pass without one. A datagram from any other address than the player's is ignored by the remote.
+JSON, every five seconds: `{"glass":"subscribe","protocol":2,"id":"<stable id>","name":"<shown name>","release":"0.7.0"}`. Frames go to the datagram's source address until fifteen seconds pass without one; a subscribe of another protocol is dropped. A datagram from any other address than the player's is ignored by the remote.
 
 ### Beacon (UDP broadcast to the beacon port, from the player)
 
@@ -180,7 +180,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 
 ## On the player
 
-`glass-serve` is the frames daemon, started by the plugin as the player's user: `glass-serve --port 5580 --rate 60 --status /tmp/glass_serve.json`. It reads the live ring the way the display does, keeps the subscriber table, sends the frames, and writes its subscribers and the ring's state to the status file every two seconds. The plugin starts it again five seconds after it leaves.
+`glass-serve` is the frames daemon, started by the plugin as the player's user: `glass-serve --rate 60 --status /tmp/glass_serve.json --face /tmp/glass_face.sock` with `--port 5580` while remote displays are served, or `--local` when only the browser face is. It reads the live ring the way the display does, keeps the subscriber table, sends the frames, serves the same datagrams to browser pages on the face socket, and writes its state to the status file every two seconds: `port`, `rate`, `protocol`, the `subscribers` (address, id, name, release, seen, since, sent), the `ring` (path, rate, channels, bins, seq, live), `sent`, `pages` and `at`. The plugin starts it again after it leaves: five seconds the first time, doubling to a minute while it keeps leaving, back to five once a run lasts half a minute.
 
 ## The remote's page API
 
