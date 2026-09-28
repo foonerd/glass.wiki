@@ -89,8 +89,8 @@ A folder name is one the display accepts: letters, digits, spaces, dots, undersc
 
 | Route | What it does |
 | --- | --- |
-| `GET /api/cardash` | `{ "enabled", "dayTheme", "nightTheme", "dayAt": "07:00", "nightAt": "20:00", "period": "day" \| "night" \| null, "next": { "at": "<ISO time>", "period" } \| null, "active" }`: the settings, which period it is now, when the next switch comes and what it brings, and the theme on show. |
-| `POST /api/cardash` | The same five settings to set; the times are `HH:MM`. Applied at once: the period's theme goes on show when it is not, and the timer is set for the next switch. 400 `bad-time`, `same-time` or `bad-theme` (a theme must be installed; both when on). Answers with `ok` and the state as set. |
+| `GET /api/cardash` | `{ "enabled", "mode": "clock" \| "sun", "dayTheme", "nightTheme", "dayAt": "07:00", "nightAt": "20:00", "offsetMin", "lat", "lon", "location": { "lat", "lon", "source": "zone" \| "manual" \| "none", "zone" }, "sun": { "rise", "set" } \| null, "bySun", "period": "day" \| "night" \| null, "next": { "at": "<ISO time>", "period" } \| null, "active" }`: the settings, the place the sun is reckoned from, today's sunrise and sunset when the sun decides, which period it is now, when the next switch comes and what it brings, and the theme on show. |
+| `POST /api/cardash` | The settings to set: `enabled`, `mode`, the two themes, the two times (`HH:MM`), `offsetMin` (-180 to 180), `lat` and `lon` (both or neither, empty for the zone's place). Applied at once: the period's theme goes on show when it is not, and the timer is set for the next switch. 400 `bad-time`, `same-time`, `bad-theme` (a theme must be installed; both when on), `bad-location`, `bad-offset`, or `no-location` (by the sun with no place known for the zone and none given). Answers with `ok` and the state as set. |
 
 ## The meter selection
 
