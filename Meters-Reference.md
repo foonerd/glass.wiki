@@ -648,7 +648,7 @@ A meter meant for fingers says so, and its indicators and buttons act when tappe
 config.extend = True
 interactive = True
 button.play.pos = 20,400
-button.play.image = play.png
+button.play.image = play.png, play_on.png
 button.play.action = toggle
 button.next.pos = 100,400
 button.next.size = 64,64
@@ -662,7 +662,7 @@ button.nextmeter.action = meter.next
 | --- | --- |
 | `interactive` | `True`: this meter's controls act, with the setting on "as the theme says". A meter with buttons is interactive by itself. |
 | `button.<name>.pos` | The button's top left, `x,y`. `<name>` is any word of letters and digits. |
-| `button.<name>.image` | A picture drawn at the position, from the theme's folder; its size is the button's. |
+| `button.<name>.image` | A picture drawn at the position, from the theme's folder; its size is the button's. Two pictures, `rest.png, active.png`, give the button an active look: the second shows while the button is active, which its action decides: `play`, `pause` and `stop` while the player plays, pauses or is stopped, `toggle` while it plays, `mute`, `random` and `repeat` while that is on, and `next`, `previous`, `meter.next`, `meter.previous` and `dismiss` while a finger is on them. One picture shows throughout. |
 | `button.<name>.size` | The region's size, `w,h`, for a button without a picture, or over one; a bare region on a background that already shows the control. |
 | `button.<name>.action` | What a tap does, from the table below. A button without an action is not a button. |
 | `touch.margin` | Half the least size of a control's touch region, in pixels: a control drawn smaller than twice this answers to a finger within a region of that size centred on it, and a bar reaches half a margin past both ends. 24 unless set, so every control is at least 48 pixels to a finger; 0 keeps every control to its drawn box. |
