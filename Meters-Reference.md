@@ -152,7 +152,7 @@ folderlayer.2.border = 2
 | --- | --- |
 | `folderlayer.N.files` | Candidate file names, tried in order, case as on disk. N is 1 to 5. Absent, `back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png`. |
 | `folderlayer.N.pos`, `folderlayer.N.dimension` | The box. Both are required; they are what enables the layer. |
-| `folderlayer.N.scale` | `fit` (keep the shape, centred in the box) or `stretch` (fill the box). Default `fit`. |
+| `folderlayer.N.scale` | `fit` (keep the shape, centred in the box), `stretch` (fill the box) or `cover` (fill the box keeping the shape, the middle cut out). Default `fit`. |
 | `folderlayer.N.zorder` | `background` (behind the meters, as album art) or `overlay` (above them, below the foreground picture). Default `overlay`. |
 | `folderlayer.N.border` | A border in `font.color` around the box, in pixels. `0` or absent for none. |
 
@@ -172,7 +172,7 @@ fanart.zorder = background
 | Key | Meaning |
 | --- | --- |
 | `fanart.pos`, `fanart.dimension` | The box. Both are required; there is no `fanart.enabled`. |
-| `fanart.scale` | `fit` or `stretch`. Default `fit`. |
+| `fanart.scale` | `fit`, `stretch` or `cover` (fill the box keeping the shape, the middle cut out). Default `fit`. |
 | `fanart.zorder` | `background` (default) or `overlay`. Fades and merges between pictures apply to background fanart; overlay fanart cuts. |
 
 `background` is the usual choice for a full screen backdrop behind the meters; `overlay` suits a small framed photo above the meters.
@@ -361,8 +361,9 @@ playinfo.samplerate.color = 180,180,180
 | `playinfo.type.dimension` | The area's box. See the table below. `1,1` counts as no box. |
 | `playinfo.type.color` | The text's colour, and the tint of SVG icons. |
 | `playinfo.type.mode` | `icon` (default), `text`, or `both`. The theme's value wins over the settings page's. |
+| `playinfo.type.label` | What the label says: `format` (default), the format's name, or `samplerate`, the sample rate line (rate and depth, else the bitrate), so an icon and the rate sit on one line, centred as one when the box is aligned centre. |
 | `playinfo.type.fontsize` | The label's size. Absent: the sample rate line's size, or, with a real box, at most 45 percent of the box's height and at least 10. |
-| `playinfo.type.align` | `left`, `center` (default) or `right` inside a real box, for the icon and the text. Ignored without a box; `both` fills the box. |
+| `playinfo.type.align` | `left`, `center` (default) or `right` inside a real box, for the icon and the text; in `both`, the icon and the label move together as one. Ignored without a box. |
 | `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line. |
 | `playinfo.samplerate.color` | Absent, `playinfo.type.color`. |
 
