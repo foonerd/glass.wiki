@@ -171,6 +171,9 @@ A job:
 | `GET /api/face/events` | An event stream (`text/event-stream`) for the Face tab: `hop` events carry the frames daemon's datagrams in base64, `plugin` events the lines the displays hear (`state`, `infinity`, `config`, `showing`, each a JSON object with its `kind`), the last of each first on connection, and `feed` events `{ "frames": true \| false }` say whether the daemon's socket is connected. The daemon's stream is one upstream connection the manager shares between every page and opens only while a page is connected. 503 `no-face` before the plugin has started the feed. |
 | `GET /face/glass-face.wasm` | The browser module: the display's pipeline compiled to WebAssembly. 404 `no-module` when the release has none. |
 | `GET /face/face-page.js` | The Face tab's script, the page's side of the module's contract. |
+| `POST /api/face/command` | `{ "name", "value" }`: a command as a display sends it down the channel (`toggle`, `play`, `pause`, `stop`, `next`, `previous`, `seek`, `volume`, `random`, `repeat`), run the same way; the Face tab sends what a tap or a drag on a control asked for. 400 `bad-command` for a name that is not a word. |
+| `GET /anymote` | Anymote: the face on a page of its own, filling the window, with a full-screen button. |
+| `GET /anymote/manifest.json`, `GET /anymote/icon.svg` | The web manifest (`display: fullscreen`, landscape) and icon, so a phone keeps Anymote on its home screen as a full-screen app. |
 
 ## Interactive controls
 
