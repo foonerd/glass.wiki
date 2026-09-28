@@ -279,7 +279,7 @@ A text position's third value is its style, `light`, `regular`, `bold` or `itali
 
 ## Artwork from the library
 
-A skin can show pictures from the playing track's folder in up to five boxes, `folderlayer.1.pos` and `folderlayer.1.dimension` with the file names to try, behind the meters or above them; and offer a fanart box, `fanart.pos` and `fanart.dimension`, that the listener fills from the Artwork tab. The [[Artwork]] page has where the pictures come from.
+A skin can show pictures from the playing track's folder in up to five boxes, `folderlayer.1.pos` and `folderlayer.1.dimension` with the file names to try, behind the meters or above them; and offer a fanart box, `fanart.pos` and `fanart.dimension`, that the listener fills from the Appearance tab. The [[Artwork]] page has where the pictures come from.
 
 ## Format icons
 

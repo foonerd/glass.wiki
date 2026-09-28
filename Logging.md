@@ -11,7 +11,7 @@ Everything Glass does is said in plain lines in the player's journal: the plugin
 | Errors only | Errors: the display could not start, the daemon could not bind its port, an upgrade failed. |
 | Warnings | Errors and warnings: the display died and will be started again, the ALSA chain does not carry Glass yet, a theme folder a rule names is missing. The default. |
 | Info | Plus what happens: the display starting and leaving, each meter it moves to, a remote connecting, a theme change, an upgrade's steps, the ring the daemon reads. |
-| Verbose | Plus the detail: every state the player pushes, each command from a display, the files a remote syncs, remotes subscribing and leaving, the fonts loaded. |
+| Verbose | Plus the detail: every state the player pushes, each command from a display, each tap on a control and what it asked for, the files a remote syncs, remotes subscribing and leaving, the fonts loaded, the page's requests on a remote. |
 | Trace | Plus once a second on a remote: the frames received, refused, and the channel's state. |
 
 Errors are always written. The display and the daemon follow the level from their next start; the plugin follows it at once.
@@ -48,6 +48,7 @@ journalctl -u volumio --since "1 hour ago" | grep -i glass
 | `glass-launcher:` | The launcher script, when the display cannot be started at all. |
 | `glass: glass-serve:` | The frames daemon. |
 | `glass: upgrade:`, `glass: performance:`, `glass: logging:` | An upgrade's steps, a profile applied, the level changed. |
+| `glass: fonts:`, `glass: themes:`, `glass: car dash:`, `glass: interactive controls:` | The fonts settings, the theme folders taken over from the old plugin, Car Dash's switches, the controls setting. |
 
 The display and the daemon read the level from `GLASS_LOG` and the targets from `GLASS_LOG_TARGETS` in their environment, which the plugin sets from the panel. Run by hand, they say what `info` says unless told otherwise:
 
@@ -61,6 +62,7 @@ At start:
 
 ```text
 glass: frame.rate=30 size=1280x720 theme=/data/INTERNAL/glass/templates/1280x720_MyDeck meter=Studer A810 threads=4 as needed governor=on
+glass: interactive controls on, as the theme says
 glass: fonts loaded 5 of 5
 glass: renderer opengl on x11
 glass: channel /tmp/glass_channel
@@ -96,11 +98,11 @@ The [[Tests]] page has the workflow the project uses with these.
 
 ## The Status tab and its API
 
-The Status tab is a picture of the player, the System tab what acts on it; a script can read the same from the manager: `GET /api/status` answers with the version, the display's state, the theme on show, the player's state and whether it is measured, the rings, the channel's displays, the remotes, the catalog, the logging settings and the performance profile; `GET /api/logs?lines=300` has the last lines, and with `download=1` as a file. The [[Manager-API]] page lists every route.
+The Status tab is a picture of the player, the System tab what acts on it; a script can read the same from the manager: `GET /api/status` answers with the version, the display's state, the theme on show, the theme folders, the fonts, the network share, Car Dash, the controls setting, the artwork settings, the player's state and whether it is measured, the rings, the channel's displays, the remotes, the catalog, the logging settings and the performance profile; `GET /api/logs?lines=300` has the last lines, and with `download=1` as a file. The [[Manager-API]] page lists every route.
 
 ## A remote display
 
-A remote prints the same lines to its own standard output, at the level its environment names: what it synced from the player, the frames port and the channel, why it started its session again, and at Trace the frames it receives each second. Its settings page's Status panel shows the frames a second it receives and whether the channel is up. A remote installed as a user service writes to the user's journal:
+A remote prints the same lines to its own standard output, at the level set on its page, else the one its environment names: what it synced from the player, the frames port and the channel, why it started its session again, and at Trace the frames it receives each second. Its settings page's Status panel shows the frames a second it receives and whether the channel is up. A remote installed as a user service writes to the user's journal:
 
 ```sh
 journalctl --user -u glass-remote -f

@@ -1,41 +1,42 @@
 # Stations
 
-The code lives under `crates/` and `bins/` in the glass repository. Dependencies point along the line only.
+The code lives under `crates/` and `bins/` in the glass repository. Dependencies point along the line only: a crate reads from the ones before it and never from the binaries.
 
 ## lead
 
-Shared types. No I/O.
-
-| Type | Contents |
-| --- | --- |
-| `Levels` | `left`, `right`, `mono` as `f32` |
-| `Bins` | Latest spectrum frame, `values: Vec<f32>` |
-| `Metadata` | `title`, `artist`, `album` |
-| `Input` | One snapshot: levels, bins, metadata |
-| `SkinDesc` | Skin name and, later, geometry and asset names. No pixels. |
+The types and the readers, no drawing and no windows. `Input` is one snapshot: `Levels`, `Bins` and `Metadata` (the track, the player's status, position and length, volume, mute, random, repeat, infinity). `SkinDesc` is a theme as geometry: sizes, angles, boxes, keys, font files, the indicators, the buttons, the run settings. `lead` parses the display's `meter.txt` and a theme's `meters.txt` into those, resolves the fonts per style (`fonts_from_config`), reads the format key aliases, and holds the small pure helpers the others share (`current_value`, `frame_period`, the dismiss rule).
 
 ## intake
 
-`Source::poll` returns one `Input`. `IdleSource` returns the default snapshot until a FIFO or UDP source exists.
-
-The player binary polls the local FIFO and player events. `glass-remote` polls UDP. Both implement `Source`.
-
-`PipeSource` fills `Input.metadata` with the player's title, artist and album. It asks the player once a second over HTTP (`/api/v1/getState` on localhost) and reuses the answer for the frames in between. `PipeSource::without_player()` never asks, for tests and recordings on a host without a player.
+Where a frame's inputs come from. `TapSource` reads the tap's ring under `/dev/shm` (`tap::ring`) and the plugin's channel (`intake::channel`, a local socket of JSON lines; the player is asked over HTTP once a second without it), and sends the display's commands up the same channel. `Selector` rolls the meter rotation. Album art, the pictures from the track's folder and the artist fanart are fetched off the frame loop. `intake::remote` is the remote's side: `Beacon` (finding players), `NetHops` (the frames over UDP, the gain and the decay), and `Sync` (the player's configuration, theme and assets into a cache home, by checksum, with the configuration rewritten to point there, or at a folder on the remote's own machine).
 
 ## plot
 
-`step(skin, input) -> Scene`. Pure. `left` and `right` are fractions of `meter_max`. Each bar is a fraction of `spectrum_max`. Both are clamped to 0..1.
+`step(skin, input) -> Scene`. Pure. The scene is every drawn thing as geometry: needle angles, bar heights, text lines and their motion, art boxes, the record's and reels' angles, the indicators' states, the spectrum's bars. Recorded steps under `testdata/frames/` replay it without a display.
 
 ## expose
 
-`raster(scene) -> Frame`. `Frame` is `width`, `height`, and packed RGBA bytes. The scaffold returns an empty frame. One finished frame is the output; a per-bar draw call is not.
+Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames.
 
 ## pane
 
-`Surface::open` starts SDL2 and opens one window when `DISPLAY` is set. `plugin/run_glass.sh` exports `SDL_VIDEODRIVER=x11` when the X socket exists, and on x64 sets `SDL_RENDER_DRIVER=x11`, `SDL_FRAMEBUFFER_ACCELERATION=0`, and `_X11_NO_MITSHM=1` before exec. `Surface::show` uploads one RGBA frame. `--headless` does not open the window and does not raster, unless `--output` is also set. `write_ppm` writes that same frame as an RGB PPM. `publish(scene)` sends a scene onward. No pixels on the publish path.
+The window: SDL2, full screen, windowed or frameless, on a chosen screen, a streaming texture the frame's changed boxes are uploaded into. `Surface::show` returns what the window saw: kept, closed, touched, or a key asking to leave or take full screen; pointer events come out in the frame's own pixels through `take_pointer`. `write_ppm` and `write_png` write a frame as a file for headless runs.
+
+## tap
+
+The audio tap: `relay` carries periods off the audio thread, `measure` takes the peaks, RMS and the spectrum a hop at a time, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `legacy` the FIFO records and the old decay for what still reads them.
+
+## logline
+
+The lines every program writes: a level from `GLASS_LOG` or set while running, targets at the fine levels, standard output and error on the desktop, logcat on Android.
 
 ## Binaries
 
-`bins/glass` runs poll, then `step`. It rasters when a window is open or `--output` is set. It calls `publish` only when it is serving a remote.
-
-`bins/glass-remote` runs poll, `step`, and `raster`. It does not open a window.
+| Binary | What it does |
+| --- | --- |
+| `glass` | The display: polls, steps, rasters and shows at the frame rate; the review switches (`--list`, `--theme`, `--meter`, `--snapshot`, `--record`, `--dev`); as `glass --remote`, the same display fed over the network, with its settings page (`bins/glass/src/remote`). |
+| `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per hop to subscribed remotes. |
+| `glasstap` | The ALSA PCM plugin and scope, built around `tap`. |
+| `tapdump` | Prints the live ring. |
+| `glass-android` | The display as the library SDL's Android activity enters. |
+| `glass-remote` | A name kept from the first design; the remote is `glass --remote`. |

@@ -160,7 +160,7 @@ The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `fol
 
 ## Artist fanart
 
-A theme offers a fanart box; the listener turns the slideshow on in the Manager's Artwork tab. Pictures come from the artist's `fanart` folder in the library, from a personal folder on the player, from fanart.tv with a key, or from Volumio's artist art; the [[Artwork]] page has the order, the folders and the settings.
+A theme offers a fanart box; the listener turns the slideshow on in the Manager's Appearance tab. Pictures come from the artist's `fanart` folder in the library, from a personal folder on the player, from fanart.tv with a key, or from Volumio's artist art; the [[Artwork]] page has the order, the folders and the settings.
 
 ```ini
 fanart.pos = 0,0
@@ -641,6 +641,8 @@ progress.head.offset = 0,0
 
 A meter meant for fingers says so, and its indicators and buttons act when tapped: on the player's screen and on a remote alike, through the player. The display's setting, "Interactive controls" on the settings page and on the Manager's System tab, takes the theme's word by default, or turns the controls on for every theme that draws them, or off for every theme. A tap outside a control does what the touch settings say, as before.
 
+<p align="center"><img src="images/manager-interactive.png" width="720" alt="The Interactive controls panel on the Manager's System tab"></p>
+
 ```ini
 [dash]
 config.extend = True
@@ -684,7 +686,7 @@ From the back to the front: the screen picture, the meter background, background
 
 ## Keys read from the display's configuration
 
-These are not theme keys. They live in the display's own `meter.txt`, are set from the [[Settings]] page and the [[Manager]], and apply to every theme: `meter.folder` and `meter` (the theme and the meter selection), `random.meter.interval` and `random.change.title`, `frame.rate`, `smooth.buffer.size`, `scrolling.mode` and the three scrolling speeds, `rotation.quality`, `rotation.fps`, `rotation.speed`, `spool.left.speed`, `spool.right.speed`, `spool.adaptive`, `reel.direction`, `start.animation`, `transition.type`, `transition.duration`, `transition.color`, `transition.opacity`, `queue.mode`, `position.type`, `position.x`, `position.y`, `exit.on.touch`, `volume.gain.db`, the font files, and the `[data.source]` section that shapes the levels.
+These are not theme keys. They live in the display's own `meter.txt`, are set from the [[Settings]] page and the [[Manager]], and apply to every theme: `meter.folder` and `meter` (the theme and the meter selection), `random.meter.interval` and `random.change.title`, `frame.rate`, `smooth.buffer.size`, `scrolling.mode` and the three scrolling speeds, `rotation.quality`, `rotation.fps`, `rotation.speed`, `spool.left.speed`, `spool.right.speed`, `spool.adaptive`, `reel.direction`, `start.animation`, `transition.type`, `transition.duration`, `transition.color`, `transition.opacity`, `queue.mode`, `position.type`, `position.x`, `position.y`, `exit.on.touch` and `stop.display.on.touch`, `touch.interactive`, `volume.gain.db`, the font files, and the `[data.source]` section that shapes the levels.
 
 ## Older keys
 

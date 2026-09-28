@@ -24,7 +24,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 
 ```json
 {
-  "version": "0.7.5",
+  "version": "0.7.40",
   "arch": "arm",
   "binary": true,
   "running": true,
@@ -41,6 +41,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "themes": { "meterBase": "/data/INTERNAL/glass/templates", "meters": 40, "spectrumBase": "/data/INTERNAL/glass/templates_spectrum", "spectrum": 18 },
   "sharing": { "shared": true, "roots": ["/data/INTERNAL/glass/templates", "/data/INTERNAL/glass/templates_spectrum"] },
   "artwork": { "enabled": true, "keyMode": "project", "interval": 10, "order": "random", "cachedArtists": 12 },
+  "cardash": { "enabled": true, "mode": "clock", "dayTheme": "...", "nightTheme": "...", "period": "day", "next": { "at": "<ISO time>", "period": "night" } },
+  "interactive": "theme",
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
@@ -67,6 +69,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `themes` | The two theme folders and how many themes (folders with a `meters.txt`) and spectrum twins (with a `spectrum.txt`) each holds. |
 | `sharing` | Whether the theme folders are editable over the network share, and the folders. |
 | `artwork` | The artist fanart switch and settings, and how many artists have pictures cached. |
+| `cardash` | Car Dash as `/api/cardash` reports it: the settings, the period now and the next switch. |
+| `interactive` | The interactive controls setting: `theme`, `on` or `off`. |
 | `legacy` | Whether PeppyMeter Screensaver is enabled. |
 | `jobs` | Jobs still running. |
 
@@ -157,6 +161,13 @@ A job:
 | --- | --- |
 | `GET /api/sharing` | `{ "shared": false, "roots": ["/data/INTERNAL/glass/templates", "/data/INTERNAL/glass/templates_spectrum"] }`: whether the theme folders are writable from computers on Volumio's Internal Storage share, and the folders. |
 | `POST /api/sharing` | `{ "shared": true }` makes every theme folder writable over the share, now and for themes installed later; `false` makes them readable only. Answers with `ok`, `changed` and the state. |
+
+## Interactive controls
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/touch` | `{ "interactive": "theme" \| "on" \| "off" }`: whether a theme's indicators and buttons act when tapped, as the theme says, for every theme, or never. |
+| `POST /api/touch` | `{ "interactive": "theme" \| "on" \| "off" }` sets it; the display starts again with the change and remotes hear it. Answers with `ok`, `changed` and the value. |
 
 ## Settings the manager owns
 

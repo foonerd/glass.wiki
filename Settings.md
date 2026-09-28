@@ -1,6 +1,6 @@
 # Settings
 
-The plugin's settings page, under Settings, Plugins, Installed Plugins, Glass, holds what operates the display. What manages it, themes, the catalog, artwork, backups, remotes and upgrades, is in the [[Manager]], which the page opens.
+The plugin's settings page, under Settings, Plugins, Installed Plugins, Glass, holds what operates the display. What manages it, themes and Car Dash, the catalog, artwork and fonts, backups, remotes, the network share, the interactive controls and upgrades, is in the [[Manager]], which the page opens.
 
 <p align="center"><img src="images/settings-page.png" width="720" alt="The settings page"></p>
 
@@ -19,7 +19,7 @@ Each section has its own Apply. A change to the display's own settings restarts 
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Screensaver timeout | 15 s | Seconds without a touch before the meters appear while music plays. A touch or a click brings Volumio's interface back, and the timeout runs again. Set the Touch Display plugin's own screensaver longer than this, or turn it off, so the two do not fight. |
+| Screensaver timeout | 60 s | Seconds without a touch before the meters appear while music plays. A touch or a click brings Volumio's interface back, and the timeout runs again. Set the Touch Display plugin's own screensaver longer than this, or turn it off, so the two do not fight. |
 | Meter position | centered | Where a theme smaller than the screen sits: centred, or at Position X and Y. |
 | Position X, Position Y | 0, 0 | The window's top left when the position is manual. |
 | Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
@@ -62,8 +62,8 @@ A match puts that theme on show for the album, as choosing it in the Manager wou
 | VU-Meter | Random | Which meter of the theme shows: one by name, `Random` for all of them in turn, or `List` for the ones named below. The Manager's Themes tab sets the same with previews. |
 | VU-Meters for list | empty | The meters for `List`, separated by commas; the available names are listed under the field. |
 | Random mode | On title change | Whether the next meter comes with the next title or after the interval. |
-| Random interval | 120 s | Seconds between meters, 15 to 1000. |
-| Smooth needle | 8 | The needles' inertia, 2 (quick) to 15 (lazy): how many measurements are averaged. |
+| Random interval | 60 s | Seconds between meters, 15 to 1000. |
+| Smooth needle | 2 | The needles' inertia, 2 (quick) to 15 (lazy): how many measurements are averaged. |
 | Meter sensitivity | 0 dB | Adds to or takes from the needles' deflection without touching the sound: positive for quiet or ReplayGain-normalised material, negative for hot masters. |
 
 ## Frame rate
@@ -78,19 +78,19 @@ The Manager's System tab sets the frame rate, the rotation quality and the trans
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Rotation quality | Medium | How often turning pictures are redrawn: Low at 4 times a second, Medium at 8, High at 15, or Custom. |
-| Rotation FPS | 8 | The custom rate, 4 to 30. |
-| Vinyl rotation speed | 1.0 | A multiplier on the theme's record speed, 0.1 to 5, with Custom quality. |
+| Rotation quality | Custom | How often turning pictures are redrawn: Low at 4 times a second, Medium at 8, High at 15, or Custom with the values below. A performance profile from the Manager's System tab sets Low, Medium or High; the shipped configuration is Custom at 25. |
+| Rotation FPS | 25 | The custom rate, 4 to 30. |
+| Vinyl rotation speed | 2.0 | A multiplier on the theme's record speed, 0.1 to 5, with Custom quality. |
 | Left spool speed, Right spool speed | 1.0 | Multipliers on the theme's reel speed, with Custom quality. |
-| Adaptive spool speeds | off | Reels turn as real ones do: a full reel slowly, an empty one fast, with the progress of the track or the queue. |
+| Adaptive spool speeds | on | Reels turn as real ones do: a full reel slowly, an empty one fast, with the progress of the track or the queue. |
 | Reel rotation direction | Counter-clockwise | The reels' direction, for themes that do not say. |
 
 ## Text Scrolling
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Scrolling mode | Use skin value | Where the scrolling speed comes from: the theme's `meters.txt` (40 when it says nothing), the default of 40, or the three values below. |
-| Artist, Title, Album scrolling speed | 40 | Pixels a second, 5 to 200, with Custom mode. |
+| Scrolling mode | Custom | Where the scrolling speed comes from: the theme's `meters.txt` (40 when it says nothing), the default of 40, or the three values below. |
+| Artist, Title, Album scrolling speed | 10, 8, 8 | Pixels a second, 5 to 200, with Custom mode. |
 
 Scrolling direction and the ticker are the theme's; the [[Meters-Reference]] has them.
 

@@ -6,7 +6,7 @@ Each case under `testdata/frames/` in the glass repo is one recorded step: the `
 
 ## Recording a frame
 
-On a player with the FIFOs live:
+On a player with the tap's ring live:
 
 ```text
 glass --once --headless --record testdata/frames/<name>.json
@@ -38,7 +38,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 | `tapdump 2` on a player while FM or DAB plays | The ring named by the radio's own `aplay` process shows moving peaks: every source that plays through `volumio` meters, in both audio selections. |
 | `glass --headless --snapshot /tmp/snap --thumb 320 --theme ... --settle 0.5` | Every meter of the theme as a PNG and a 320 px thumbnail beside it, in under a second a meter on a Pi 5; what the manager runs for its previews. |
 | `node --test plugin/manager/test/*.test.js` | The zip reader against zips built in the test: the four layouts, twins, escapes and links left out, checksums, replacement of an installed folder. `scripts/check.sh` runs it (through docker when node is absent). |
-| `scripts/check.sh` | Besides the Rust checks, `node --check` on the plugin and the manager tests. |
+| `scripts/check.sh` | Besides the Rust checks: the shell scripts parsed, the plugin's JSON files parsed, the inline scripts of the manager's page and the remote's page parsed with node, the Windows installer run in its check mode against the release archive's layout and the checkout's, and the manager's tests. |
 
 `glass --record` without `--once` keeps only the last step: the file is written again at every frame.
 

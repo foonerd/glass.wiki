@@ -1,6 +1,6 @@
 # Artwork
 
-A theme can show three kinds of picture besides its own: the album art of what plays, pictures from the playing track's folder, and a slideshow of the artist's fanart. The theme says where each goes; this page says where the pictures come from and what the Artwork tab of the [[Manager]] sets.
+A theme can show three kinds of picture besides its own: the album art of what plays, pictures from the playing track's folder, and a slideshow of the artist's fanart. The theme says where each goes; this page says where the pictures come from and what the Appearance tab of the [[Manager]] sets.
 
 ## Album art
 
@@ -12,7 +12,7 @@ A theme can show up to five pictures from the folder of the playing track: a bac
 
 ## The artist fanart slideshow
 
-A theme with a `fanart.pos` and `fanart.dimension` offers a box for pictures of the playing artist; the slideshow runs when the Artwork tab's switch is on. Pictures are looked for in this order, and the first source that has any is used:
+A theme with a `fanart.pos` and `fanart.dimension` offers a box for pictures of the playing artist; the slideshow runs when the Appearance tab's switch is on. Pictures are looked for in this order, and the first source that has any is used:
 
 ```mermaid
 flowchart TD
@@ -58,11 +58,11 @@ For an artist without a folder in the library (a streamed artist), the personal 
 
 ### fanart.tv
 
-With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Artwork tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
+With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Appearance tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
 
 ### The cache
 
-Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<artist>/` for the display. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Artwork tab drops the copies at once (the MusicBrainz lookups are kept).
+Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<artist>/` for the display. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Appearance tab drops the copies at once (the MusicBrainz lookups are kept).
 
 ## Fonts
 
@@ -76,7 +76,7 @@ Save writes the choices into the meter configuration as `font.light`, `font.regu
 
 ## The Appearance tab
 
-<p align="center"><img src="images/manager-artwork.png" width="720" alt="The Artwork tab"></p>
+<p align="center"><img src="images/manager-artwork.png" width="720" alt="The Appearance tab"></p>
 
 | Setting | Default | Meaning |
 | --- | --- | --- |

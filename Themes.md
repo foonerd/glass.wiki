@@ -74,6 +74,7 @@ Glass repaints only the boxes whose content changed, so a large still background
 | Spectrum | A spectrum box, with or without meters | The bars and their reflection. |
 | Turntable | `vinyl.center`, `tonearm.*`, or `albumart.rotation = True` | The record and its label, the arm as the track plays. |
 | Cassette | `reel.left.center` or `reel.right.center` | The two reels, faster and slower as the tape moves when spools are adaptive. |
+| Dashboard | `interactive = True`, or `button.<name>.*` keys, in any of the kinds above | Its indicators and buttons act when tapped; the [[Meters-Reference]] has the controls. |
 
 <p align="center"><img src="images/theme-cassette.png" width="640" alt="A cassette theme"></p>
 

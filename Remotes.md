@@ -1,6 +1,6 @@
 # Remote displays
 
-A remote display is Glass on another machine, showing a player's meters with the player's theme, fonts and icons, drawn by the same pipeline the player draws with. The player provides five things; the remote brings the rest into a home directory of its own and reads it as it would read the player's.
+A remote display is Glass on another machine, showing a player's meters with the player's theme, or a theme of the remote's own, and the player's fonts and icons, drawn by the same pipeline the player draws with. The player provides five things; the remote brings the rest into a home directory of its own and reads it as it would read the player's.
 
 1. **Frames**: the tap's measurements, one datagram per hop over UDP.
 2. **The channel**: the player's state and commands, over TCP, as the local socket carries them.

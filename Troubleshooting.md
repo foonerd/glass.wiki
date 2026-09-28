@@ -50,8 +50,8 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 | --- | --- |
 | Album art missing | The theme's `albumart.pos` and `albumart.dimension`; whether the player's own interface shows art for the track. |
 | A folder picture missing | The file's name and case in the track's folder, and the theme's `folderlayer.N.files`. A stream has no folder. |
-| No fanart | The Artwork tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
-| The display slow or the player short of memory with fanart | The Artwork tab's unlimited switch: leave it off, and clear the fanart cache. |
+| No fanart | The Appearance tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
+| The display slow or the player short of memory with fanart | The Appearance tab's unlimited switch: leave it off, and clear the fanart cache. |
 
 ## Records, reels, the tonearm, text
 
@@ -89,6 +89,17 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | The remote stops moving after a track change while the player goes on | A remote or a player older than 0.7.6: the daemon numbered its packets by the ring, which starts again with every stream. Upgrade either; both is best. |
 | The remote does not follow a theme change | The remote is set to a theme of its own; or its channel is down, which the Remotes tab shows. Since 0.7.5 a remote hears the configuration on every connection. |
 | The remote's settings page does not open | It is served on port 5583 of the remote's machine, not the player's; the first screen names the address. |
+| The page opens but every button says the remote did not answer | The remote has stopped (Q quits it; before 0.7.36 Escape did too) or its page moved: start it again and reload the page. From 0.7.36 Escape leaves full screen and keeps the remote running, so the page can be used on the same machine. |
+| The remote lists no themes from its own folder | The folder holds theme folders, or a `templates` folder with `templates_spectrum` beside it; a share must be mounted first, or named by its UNC path on Windows. "Read the folder" says what it found. |
+
+## Controls and Car Dash
+
+| Symptom | Look at |
+| --- | --- |
+| A tap on a control does nothing | The Interactive controls setting on the settings page or the System tab: "as the theme says" needs `interactive = True` (or buttons) in the meter's section under `config.extend = True`; "on" acts for every theme that draws indicators. The display's start line in the log says whether the controls are on and why. |
+| A tap on a control closes the display | The tap missed the control and the touch settings closed the meters. Controls answer within 48 pixels of what is drawn; move the theme's controls apart, or lower `touch.margin` in the meter if two sit close. |
+| The bar moves but the volume or the position does not | The command reached the player over the channel; the Player line on the Status tab must show the channel connected. At Verbose the log says what each tap asked for. |
+| Car Dash did not switch | The Themes tab's Car Dash panel says which period it is and when the next switch comes; the player's clock and time zone (Volumio's System settings) decide. By the sun, a place must be known: the zone's, or a latitude and longitude typed there. |
 
 ## Upgrades
 
