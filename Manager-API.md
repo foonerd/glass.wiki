@@ -178,6 +178,8 @@ A job:
 | `GET /face/glass-face.wasm` | The browser module: the display's pipeline compiled to WebAssembly. 404 `no-module` when the release has none. |
 | `GET /face/face-page.js` | The Face tab's script, the page's side of the module's contract. |
 | `POST /api/face/command` | `{ "name", "value" }`: a command as a display sends it down the channel (`toggle`, `play`, `pause`, `stop`, `next`, `previous`, `seek`, `volume`, `random`, `repeat`), run the same way; the Face tab sends what a tap or a drag on a control asked for. 400 `bad-command` for a name that is not a word. |
+| `GET /api/face/picture?at=<location>` | A picture for the face, fetched from the player itself: `at` is the player's own `/albumart` route with its query (the album art the player reports, or `/albumart?sectionimage=<reference>` for a fanart picture), or the very address the player reports as the playing track's album art. Anything else, a non-image answer or a picture over 32 MB is 404 `not-found`; a player that does not answer is 502 `unreachable`. |
+| `GET /api/face/fanart?artist=<name>&uri=<track>` | The artist's fanart set as the display asks the plugin for it: `success`, `images` (references for `/albumart?sectionimage=`), `interval_ms`, `transition`, `transition_ms`, `order`. |
 | `GET /anymote` | Anymote: the face on a page of its own, filling the window, with a full-screen button. |
 | `GET /anymote/manifest.json`, `GET /anymote/icon.svg` | The web manifest (`display: fullscreen`, landscape) and icon, so a phone keeps Anymote on its home screen as a full-screen app. |
 

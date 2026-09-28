@@ -16,7 +16,7 @@ Where a frame's inputs come from. `TapSource` reads the tap's ring under `/dev/s
 
 ## expose
 
-Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames.
+Rasters a scene into a `Frame` of RGBA bytes: pictures, fonts (ab_glyph, a fallback face per glyph), needles and bars, turning pictures by row spans, fades, the spectrum, the indicators and the buttons. A scene becomes a list of read-only ops with keys and boxes; only the boxes whose keys changed are painted, in strips across the painter threads, over a base composed once per meter. `raster_over` is the entry; `Motion` keeps what moves between frames, and `Pictures` keeps every picture a scene names (the album art, the type icon, the folder layers, the fanart, the record and the reels), decoded once per file and box, off the frame loop on a machine and in the frame in a browser.
 
 ## controls
 
