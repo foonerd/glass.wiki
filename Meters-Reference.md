@@ -516,6 +516,8 @@ volume.font.size = 32
 | `knob` | `volume.knob.image`, `volume.knob.angle.start`, `volume.knob.angle.end`. |
 | `arc` | `volume.arc.width`, `volume.arc.angle.start`, `volume.arc.angle.end`, `volume.color`, `volume.bg.color`. |
 
+Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a number beside the gauge, in `light`, `regular`, `bold` or `digi`, with `volume.value.fontsize`, `volume.value.color`, `volume.value.maxwidth` (centred inside it when the meter centres its texts) and `volume.value.font`.
+
 A drawn slider needs no pictures:
 
 ```ini

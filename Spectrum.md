@@ -63,7 +63,7 @@ The [[Contracts]] page has the exact drawing rules, including how a bar picture 
 
 ## The analyser
 
-A section with a `style` is drawn by the analyser rather than by the bars above: anti-aliased shapes in the box, coloured from a palette, with peaks that hold and fall, in one of four channel layouts, mirrored and reflected as asked. The keys follow audioMotion-analyzer's controls, name for name where the meaning is the same and with the same defaults, so a configuration made for one ports to the other; the picture keys of the section (`bgr.*`, `fgr.filename`) still apply around the box.
+A section with a `style` is drawn by the analyser rather than by the bars above: anti-aliased shapes in the box, coloured from a palette, with peaks that hold and fall, in one of four channel layouts, mirrored and reflected as asked. The keys follow audioMotion-analyzer's controls, name for name where the meaning is the same and with the same defaults but for the level range, so a configuration made for one ports to the other; the picture keys of the section (`bgr.*`, `fgr.filename`) still apply around the box.
 
 ```ini
 [studio]
@@ -87,7 +87,7 @@ reflex.alpha = 0.2
 | --- | --- | --- |
 | `style` | | `bars`: the analyser. Absent or `legacy`: the engine's bars from the keys above. |
 | `range` | `20, 22000` | The bands drawn, in hertz, a crop of the bank. |
-| `level.range` | `-85, -25` | The decibels of an empty bar and of a full one. |
+| `level.range` | `-60, 0` | The decibels of an empty bar and of a full one. A band of the bank reads hotter than a browser's single bin, a full-scale sine reading 0 dB in its band, so the default is not audioMotion's `-85, -25`; a configuration ported from it wants its range raised by about 25 dB. |
 | `level.scale` | `log` | `linear` draws the amplitude itself, raised to one over `level.boost` (default 1) to lift quiet bands. |
 | `weighting` | `none` | `A`, `B`, `C`, `D` or `468`: a weighting curve applied to each band by its centre frequency. |
 | `smoothing` | `0.5` | How much of the last frame's bar stays each frame: 0 follows every hop, 1 never moves. |
