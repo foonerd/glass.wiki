@@ -663,6 +663,7 @@ button.nextmeter.action = meter.next
 | `button.<name>.image` | A picture drawn at the position, from the theme's folder; its size is the button's. |
 | `button.<name>.size` | The region's size, `w,h`, for a button without a picture, or over one; a bare region on a background that already shows the control. |
 | `button.<name>.action` | What a tap does, from the table below. A button without an action is not a button. |
+| `touch.margin` | Half the least size of a control's touch region, in pixels: a control drawn smaller than twice this answers to a finger within a region of that size centred on it, and a bar reaches half a margin past both ends. 24 unless set, so every control is at least 48 pixels to a finger; 0 keeps every control to its drawn box. |
 
 | Action | What it does |
 | --- | --- |
@@ -675,7 +676,7 @@ button.nextmeter.action = meter.next
 | `repeat` | Off, all, single, round again. |
 | `dismiss` (also `exit`) | What a touch does with `exit.on.touch`: the display leaves. |
 
-The playback indicators act without any key of their own once the meter is interactive: a tap on the play state indicator plays or pauses, on mute mutes or unmutes, on shuffle turns random on or off, on repeat moves it round; a tap on the volume bar sets the volume to where it lands, left to right along a wide bar or bottom to top along a tall one, and a tap on the progress bar seeks the same way. A LED's region is its size; a picture's is the picture's. Buttons are drawn after the indicators, and are tested first for a tap.
+The playback indicators act without any key of their own once the meter is interactive: a tap on the play state indicator plays or pauses, on mute mutes or unmutes, on shuffle turns random on or off, on repeat moves it round; a tap on the volume bar sets the volume to where it lands, left to right along a wide bar or bottom to top along a tall one, and a tap on the progress bar seeks the same way. A finger down on either bar drags it: the knob follows the finger, the volume goes to the player as the finger moves and the seek when it lifts. A LED's region is its size; a picture's is the picture's; both grow to the touch margin. Buttons are drawn after the indicators. A tap is tested against the drawn boxes first, buttons before indicators, then against the grown regions, where the nearest control wins.
 
 ## Drawing order
 
