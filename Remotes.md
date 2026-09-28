@@ -95,9 +95,9 @@ The release carries `glass-<version>-android.apk`. Download it on the phone or t
 
 The app is SDL's Android activity around the same display: the display is built as a library, `libmain.so`, that the activity loads and enters, and it runs as a remote with the settings above. `scripts/ship-android.sh` builds it, `scripts/android/Dockerfile` is the image with the Android SDK, NDK and emulator for a machine without them, and the release workflow builds and signs it. Every version carries the project's signing key, so an update installs over the previous one.
 
-## The wire, protocol 1
+## The wire, protocol 2
 
-All integers little-endian.
+All integers little-endian. Protocol 2 carries the bank per channel with its peak hold; protocol 1 carried the raw spectrum of the channels' average. A remote reads one protocol only, so a remote and its player upgrade together: a remote of an earlier release ignores the player's frames and its beacon until it is upgraded.
 
 ### Frame packet (UDP, player to remote)
 
@@ -106,33 +106,36 @@ One per hop, at most 60 a second; when hops come faster they are merged by maxim
 | Offset | Type | Field |
 | --- | --- | --- |
 | 0 | u32 | magic `GLSF` |
-| 4 | u8 | protocol, 1 |
-| 5 | u8 | flags: bit 0, one-bit audio (the bins are density levels) |
-| 6 | u16 | N, the number of bins |
+| 4 | u8 | protocol, 2 |
+| 5 | u8 | flags: bit 0, one-bit audio (the bands are density levels); bits 4 to 7, the onsets of the sub-bass, bass, mid and high groups |
+| 6 | u16 | N, the bands per channel |
 | 8 | u32 | seq: the daemon's own count of datagrams, wrapping; not the ring's, which starts again with every stream |
 | 12 | u64 | the player's monotonic time, ns |
 | 20 | u32 | rate, Hz |
-| 24 | u8 | channels |
-| 25 | u8 | reserved |
+| 24 | u8 | channels of the stream |
+| 25 | u8 | L, the channels of the bank: 1 when the two read alike, else 2 |
 | 26 | u16 | frames in the hop (the ring's count since the last datagram, not its running total) |
 | 28 | f32 x2 | peak left, right (1.0 full scale) |
 | 36 | f32 x2 | RMS left, right |
-| 44 | u8 xN | the two channels' average spectrum: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
+| 44 | u8 | the scale: 0 log, 1 mel, 2 linear |
+| 45 | u8 | the FFT window as a power of two |
+| 46 | u8 xNxL | the bank, channel by channel: 255 full scale, one step a quarter decibel down, 0 quieter than 63.75 dB down |
+| 46+NxL | u8 xNxL | the peak hold, the same way |
 
-N is 1024 for the tap's 2048-point FFT: 1068 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bins' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as a frame whose two spectra are that average, which is what the display mixes them to.
+At most 256 bands of two channels: 1070 bytes, one datagram inside an Ethernet frame. The peaks and RMS, which the needles follow, travel exact; the bands' quarter-decibel steps are finer than a pixel on any bar under 240 pixels per 60 dB. A remote takes a packet as the frame the player's own display reads, a one-channel bank standing for both.
 
 When the player's ring goes quiet the daemon sends one frame of silence, which a remote takes as a stop; a remote that hears nothing for half a second shows silence anyway. A remote times its meter decay by the players' stamps on the packets, the time between two at the stream's rate, so a dropped datagram lengthens the decay of the next rather than losing it; the frames field stands in for the first packet and when the stamps are out of order. A remote orders packets by those stamps too, the count breaking a tie, so a daemon that numbered by the ring still feeds it across a track change.
 
 ### Subscribe (UDP, remote to player, to the frames port)
 
-JSON, every five seconds: `{"glass":"subscribe","protocol":1,"id":"<stable id>","name":"<shown name>","release":"0.7.0"}`. Frames go to the datagram's source address until fifteen seconds pass without one. A datagram from any other address than the player's is ignored by the remote.
+JSON, every five seconds: `{"glass":"subscribe","protocol":2,"id":"<stable id>","name":"<shown name>","release":"0.7.0"}`. Frames go to the datagram's source address until fifteen seconds pass without one. A datagram from any other address than the player's is ignored by the remote.
 
 ### Beacon (UDP broadcast to the beacon port, from the player)
 
 JSON, every five seconds and when the configuration changes, to the network broadcast address and to each interface's own:
 
 ```json
-{"glass":"player","protocol":1,"name":"living-room","host":"living-room.local",
+{"glass":"player","protocol":2,"name":"living-room","host":"living-room.local",
  "frames_port":5580,"channel_port":5581,"manager_port":5582,"player_port":3000,
  "release":"0.7.0","config":"9746a5ec","theme":"1280x720_custom_3","meter":"random"}
 ```

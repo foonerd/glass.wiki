@@ -50,7 +50,8 @@ bgr.color = 0,0,0
 | Key | Meaning |
 | --- | --- |
 | `spectrum.x`, `spectrum.y` | Where the bars start inside the box. |
-| `size` | The number of bars. The tap's 1024 bins are folded into that many bars on a logarithmic frequency scale. |
+| `size` | The number of bars. The bank's bands are regrouped into that many bars on the previous engine's logarithmic frequency scale. |
+| `bins`, `channels`, `scale`, `window` | What the tap measures for this spectrum: the bands (1 to 256, over 20 Hz to 20 kHz), the channels (1 for the two channels' average, 2 for each), the scale (`log`, `mel` or `linear`) and the FFT window (2048 to 16384 samples). A section that names none is measured at `size` rounded up to 32, 64, 128 or 256 on the log scale. The player measures one bank for the whole spectrum theme, the largest any section asks. |
 | `bar.type` | `color` (one colour), `gradient` (a vertical gradient) or `image` (`bar.filename`, a picture stretched to the bar). |
 | `bar.color`, `bar.gradient`, `bar.filename` | The bar's colour, gradient stops (`r,g,b` triples top to bottom) or picture. |
 | `bar.width`, `bar.height`, `bar.gap` | The bar's size and the space between bars, in pixels. |

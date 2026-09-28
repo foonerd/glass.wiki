@@ -28,7 +28,11 @@ The window: SDL2, full screen, windowed or frameless, on a chosen screen, a stre
 
 ## tap
 
-The audio tap: `relay` carries periods off the audio thread, `measure` takes the peaks, RMS and the spectrum a hop at a time, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `legacy` the FIFO records and the old decay for what still reads them.
+The audio tap: `relay` carries periods off the audio thread, `measure` takes the peaks, RMS and the bank a hop at a time, `demand` follows the file the plugin writes to say what bank the theme on show wants, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `legacy` the FIFO records and the old decay for what still reads them, and the regrouping that gives a theme of the previous engine its bars from the bank.
+
+## bank
+
+The spectrum analyser behind every spectrum Glass draws, a port of the evo framework's terminus analyser under its Apache-2.0 licence. `Analyser::new(rate, demand)` for a `Demand` of bands (up to 256), channels (1 or 2), `Scale` (log, mel, linear) and window (2048 to 16384); `process` takes the last window of each channel and gives a `Bank`: the bands per channel with a full-scale sine reading one, the peak hold per band falling by half every quarter second, an onset per band group, the left-right correlation per band. The log scale is the ANSI/IEC S1.11 equal-ratio partition of 20 Hz to 20 kHz; bands that would read the same FFT bins are told apart at construction. Pure compute, no I/O, no allocation per hop.
 
 ## logline
 
