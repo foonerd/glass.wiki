@@ -92,6 +92,7 @@ reflex.alpha = 0.2
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `style` | | `bars`: the analyser's bars. `graph` (also `area`, `line`): the band levels joined into a line across the box, the area under it filled at `fill.alpha` in the palette and the line drawn `line.width` pixels thick (0, the default, draws the fill alone); `color.mode = index` colours by the place across the box. `dots`: a disc per band at its level, `dot.size` pixels across (0, the default, seven tenths of a band's width), the peaks as smaller discs. `waterfall`: a spectrogram, each frame's levels written as a row of colour at the base of the box (the palette by level in `gradient` and `level` modes, the band's colour at the level's opacity in `index`) and moved away `waterfall.speed` rows a frame (1) towards the far edge, or the other way with `waterfall.reverse`; the box keeps as many frames as it has rows. Absent, or any other value: the engine's bars from the keys above. |
+| `dot.hold` | `False` | In the dots style, the dot sits at the band's held peak and falls with it (`peaks.hold`, `gravity`), a constellation of peaks; no separate peak mark is drawn. |
 | `range` | `20, 22000` | The bands drawn, in hertz, a crop of the bank, which itself stops at 20 kHz. |
 | `level.range` | `-60, 0` | The decibels of an empty bar and of a full one. A band of the bank reads hotter than a browser's single bin, a full-scale sine reading 0 dB in its band, so the default is not audioMotion's `-85, -25`; a configuration ported from it wants its range raised by about 25 dB. |
 | `level.scale` | `log` | `linear` draws the amplitude itself, raised to one over `level.boost` (default 1) to lift quiet bands. |
@@ -128,6 +129,7 @@ reflex.alpha = 0.2
 | `bar.glow` | `0` | A soft halo behind each bar, wider than the bar by this share of a band's pitch at a quarter of the bar's opacity; `True` is 1.2. |
 | `bar.fade` | `False` | Each bar dim at its base and bright at its tip, in three steps; a LED column lamp by lamp. |
 | `sparkle` | `False` | Specks above bars louder than half way, thrown some frames in the tip's colour, twinkling. |
+| `blend` | `normal` | `add` makes the box's own drawing add its colour to what is under it within the box instead of covering it, so overlapping channels (`layout = dual-combined`), a trail's wake or a glow's halo bloom and saturate; the box still sits on the theme as its alpha says. |
 | `line.width.max` | `0` | In the `graph` style, the line this thick at a full level, thinning to `line.width` at nothing: a ribbon. |
 | `line.glow` | `0` | In the `graph` style, a soft band this many pixels wide around the line. |
 | `echo` | `0` | A ghost of the levels that follows them by this share a frame (`True` is 0.05), drawn as a thin line in the palette's top colour: on bars a mark per band, on a graph a line of its own. |
