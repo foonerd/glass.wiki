@@ -429,7 +429,7 @@ spectrum.name = black-white
 spectrum.size = 400,200
 ```
 
-The box's place on screen is the spectrum section's own `spectrum.x` and `spectrum.y`. The [[Spectrum]] page has these keys, the spectrum theme's own file and the analyser.
+The box's place on screen is the spectrum section's own `spectrum.x` and `spectrum.y`. `spectrum.name` may list several sections, `left, right`, one box each, with `spectrum.2.size` and so on for a box of another size; a section says which channel it draws with `channel`. The [[Spectrum]] page has these keys, the spectrum theme's own file and the analyser.
 
 ## Playback indicators
 

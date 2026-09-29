@@ -17,10 +17,11 @@ spectrum.size = 400,200
 | Key | Meaning |
 | --- | --- |
 | `spectrum.visible` | `True` shows the spectrum, `False` or absent hides it. The section needs `config.extend = True`. |
-| `spectrum.name` | The section of the spectrum theme to draw. Required: without it no spectrum is drawn. |
-| `spectrum.size` | Width and height of the box in pixels. |
+| `spectrum.name` | The section of the spectrum theme to draw. Required: without it no spectrum is drawn. A comma list, `left, right`, draws several boxes, one per section named, in that order. |
+| `spectrum.size` | Width and height of the box in pixels, of every box when there are several. |
+| `spectrum.2.size`, `spectrum.3.size`, … | The size of the second box, the third, and so on, when it differs. |
 
-The box's place on screen is the spectrum section's own `spectrum.x` and `spectrum.y`, below; a `spectrum.pos` in the meter section is not read. Everything the spectrum draws is clipped to its box. The box sits at the meter layer of the drawing order: above the background and any background artwork, below album art, reels, the tonearm, texts and the foreground picture.
+The box's place on screen is the spectrum section's own `spectrum.x` and `spectrum.y`, below; a `spectrum.pos` in the meter section is not read. Everything the spectrum draws is clipped to its box. A classic layout with a face per channel takes a spectrum per face: two sections, one with `channel = left` and one with `channel = right`, each at its own position, named together in `spectrum.name`. The box sits at the meter layer of the drawing order: above the background and any background artwork, below album art, reels, the tonearm, texts and the foreground picture.
 
 ## The spectrum theme
 
@@ -50,6 +51,7 @@ bgr.color = 0,0,0
 | Key | Meaning |
 | --- | --- |
 | `spectrum.x`, `spectrum.y` | The box's top left on screen. |
+| `channel` | `mean` (default), `left` or `right`: which channel of the stereo bank this box draws when the analyser's layout is `single`; a section for a box of its own beside another channel's. The previous engine's bars take the mean whatever is said. |
 | `origin.x`, `origin.y` | Inside the box, the first bar's left edge and the baseline the bars rise from. Default 0. |
 | `steps` | A bar rises in `bar.height / steps` pixel steps. Default 1. |
 | `bins`, `channels`, `scale`, `window` | What the tap measures for this spectrum: the bands (1 to 256, over 20 Hz to 20 kHz), the channels (1 for the two channels' mean, 2 for each), the scale (`log`, `mel` or `linear`) and the FFT window (2048, 4096, 8192 or 16384 samples; another value is rounded up to the next). A section that names some of these and no `bins` is measured at 256 bands; a theme whose sections name none is measured at the bar count rounded up to 32, 64, 128 or 256, on the log scale, two channels. The player measures one bank for the whole spectrum theme: the most bands any section names, two channels when any section asks or none says, the first scale named, the longest window. |
