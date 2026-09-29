@@ -83,7 +83,7 @@ Save writes the choices into the meter configuration as `font.light`, `font.regu
 | Artist fanart slideshow | off | The master switch. Fanart shows only when this is on and the theme on show has a fanart box. |
 | fanart.tv key | Personal key | Whose key fanart.tv lookups use: yours, or the project's for testing. |
 | Personal fanart.tv key | empty | Your key. |
-| Fanart change interval | 0 | Seconds between pictures. 0 changes only with the track. |
+| Fanart change interval | 0 | Seconds between pictures, counted from the last change whatever the player does; a new track moves the picture on as well. 0 changes only with the track. |
 | Fanart order | Sequential | File name order, or random. The picture stays when a random meter change keeps the artist. |
 | Fanart transition | None | How pictures change in a background box: at once, a fade out and in, or a merge of the two. An overlay box always cuts. |
 | Transition duration | 600 ms | The fade's or merge's length, 50 to 3000 ms. |
