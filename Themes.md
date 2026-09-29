@@ -108,7 +108,15 @@ glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_amber -
 
 The copy lands under `/tmp/cut/templates/1280x720_amber` with its spectrum twin under `/tmp/cut/templates_spectrum/1280x720_amber` when the theme has one; the size in front of the name is replaced, a name without one gets it. `--theme` also takes the name of an installed theme. Every position, size, length and font size in the two text files is scaled, every picture resampled, and the theme keeps its shape, centred on the new screen with the display's background around it when the shapes differ; `--stretch` fits the screen's shape instead. Comments, the order of the keys and any key the cutter does not know are kept as they are, and the unknown ones are named on the way out, as is a picture the text names but the folder does not hold. A theme whose folder name does not start with its size takes `--from WIDTHxHEIGHT`; `--spectrum FOLDER` names a twin that does not sit beside the theme.
 
-The cutter's table classifies each key the parser reads, and a test holds the parser to it: a new key fails the build until it is classified. A creator shrinks a 4K theme to check it on a smaller screen, or lifts a small one to a larger, and then works on the differences: the scaled pictures are a starting point, and a needle or a scale drawn for the original size may want redrawing at the new one.
+The cutter's table classifies each key the parser reads, and a test holds the parser to it: a new key fails the build until it is classified.
+
+The same binary packages a theme for the collection:
+
+```
+glass --package --theme 1280x720_amber --out /tmp/pkg --settle 3
+```
+
+The display shows every meter of the theme headless for the settle seconds, with the player's state and levels as they are, and tiles the pictures into one `preview.png` the theme's own width, three across; `/tmp/pkg/1280x720_amber.zip` then holds the theme, its spectrum twin and the preview in the layout the [[Catalog]] takes. `--tailor` and `--package` together cut first and package the cut, so a theme made for one screen goes to the collection at another in one step. A creator shrinks a 4K theme to check it on a smaller screen, or lifts a small one to a larger, and then works on the differences: the scaled pictures are a starting point, and a needle or a scale drawn for the original size may want redrawing at the new one.
 
 ## Sharing a theme
 
