@@ -148,8 +148,9 @@ The analyser repaints its whole box every frame, so its cost is the box's area t
 | wire | 96 bands, two channels | outlined bars, both channels over each other, faint fill | 45 percent |
 | lamps | 64 bands, two channels | LED columns, mirrored, with a reflection | 48 percent |
 | glow | 256 bands, two channels | luminance bars side by side, the box see-through | 71 percent |
+| pair | 64 bands, two channels | two boxes of rounded bars, 590x420 each, one channel in each | 26 percent |
 
-Every bar is drawn as rectangles, a rounded or outlined one too but for the few rows its corners and end lines touch, so the looks cost by how much of the box they cover: luminance bars cover all of it, and a see-through box (`bgr.alpha` below 1) blends every pixel against the theme where a solid one writes them. Each figure includes the strip below the box, the same in all four. (At 0.7.50 the studio and wire meters took 64 and 100 percent, drawn row by row.)
+Every bar is drawn as rectangles, a rounded or outlined one too but for the few rows its corners and end lines touch, so the looks cost by how much of the box they cover: luminance bars cover all of it, and a see-through box (`bgr.alpha` below 1) blends every pixel against the theme where a solid one writes them. Each figure includes the strip below the box, the same in every row. Several boxes cost as their areas add: the pair's two boxes together cover less than one wide box, and the looks theme's pair, two 590x600 boxes, takes 49 percent. (At 0.7.50 the studio and wire meters took 64 and 100 percent, drawn row by row.)
 
 The analyser is recommended from a Raspberry Pi 4 class board up; it is not blocked on smaller boards, where the [governor](#the-governor) lowers the frame rate to what the board keeps, but a Pi 3 or a Zero 2 W is not recommended for it. At 30 frames a second every figure above halves.
 
