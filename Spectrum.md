@@ -89,13 +89,14 @@ reflex.alpha = 0.2
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `style` | | `bars`: the analyser. Absent, or any other value: the engine's bars from the keys above. |
+| `style` | | `bars`: the analyser's bars. `graph` (also `area`, `line`): the band levels joined into a line across the box, the area under it filled at `fill.alpha` in the palette and the line drawn `line.width` pixels thick (0, the default, draws the fill alone); `color.mode = index` colours by the place across the box. Absent, or any other value: the engine's bars from the keys above. |
 | `range` | `20, 22000` | The bands drawn, in hertz, a crop of the bank, which itself stops at 20 kHz. |
 | `level.range` | `-60, 0` | The decibels of an empty bar and of a full one. A band of the bank reads hotter than a browser's single bin, a full-scale sine reading 0 dB in its band, so the default is not audioMotion's `-85, -25`; a configuration ported from it wants its range raised by about 25 dB. |
 | `level.scale` | `log` | `linear` draws the amplitude itself, raised to one over `level.boost` (default 1) to lift quiet bands. |
 | `weighting` | `none` | `A`, `B`, `C`, `D` or `468` (also `itu468`): a weighting curve applied to each band by its centre frequency. `off` is none. |
 | `smoothing` | `0.5` | How much of the last frame's bar stays each frame: 0 follows every reading, 1 never moves. |
 | `peaks`, `peaks.hold`, `gravity`, `peaks.fade` | `True`, `500`, `3.8`, `off` | A mark at each bar's peak, held for `peaks.hold` milliseconds, then falling at `gravity` thousands of pixels a second squared, or fading out over `peaks.fade` milliseconds instead (`on` or `true` is 750; `off`, `false` or `0` none). |
+| `peaks.line` | `False` | In the `graph` style, the peaks joined into a line of their own instead of a mark per band. |
 | `bar.space` | `0.1` | The gap between bars: below 1 a share of a bar's pitch, else pixels. |
 | `bar.round` | `False` | Rounded tops. |
 | `bar.outline`, `line.width`, `fill.alpha` | `False`, `0`, `1` | Bars as outlines of `line.width` pixels (rounded to whole pixels, at least 1), filled inside at `fill.alpha`. `fill.alpha` also dims plain and LED bars. |
@@ -111,10 +112,21 @@ reflex.alpha = 0.2
 | `color.mode` | `gradient` | `gradient` paints the palette along each bar; `index` (also `bar-index`) gives each bar one colour by its place across the bands; `level` (also `bar-level`) gives each bar one colour by its level. |
 | `reflex`, `reflex.alpha`, `reflex.bright`, `reflex.fit` | `0`, `0.15`, `1`, `True` | The bottom `reflex` share of the box (up to 0.99) shows the bars upside down at `reflex.alpha`, their colours multiplied by `reflex.bright` (up to 4), squeezed to fit the share (`reflex.fit`) or cut. |
 | `bgr.alpha` | `0.7` | How solid the box's black background is under the bars, letting the theme show through below 1. |
+| `radial` | `False` | The bands round a circle in the middle of the box instead of along a baseline: each band a sector, clockwise from the top, its bar growing out from the base circle to the rim. `dual-vertical` puts the left channel outside the base circle and the right inside it, growing inward; `dual-horizontal` gives the left channel the left half of the circle and the right the right half, both from the top; `dual-combined` lays the two over each other. `mirror` runs the bands over half the turn and back (1 and -1 alike, but in `dual-horizontal`). The palettes run along the bars, out from the base; `color.mode`, `peaks`, `bar.space` and `alpha` apply; `led`, `lumi`, `bar.outline`, `bar.round` and `reflex` do not. |
+| `radial.invert` | `False` | The bars grow in from the rim towards the centre, `radius` saying how close to it they may reach. Not in `dual-vertical`. |
+| `radius` | `0.3` | The base circle, as a share of the box's radius (the smaller of half its width and half its height). |
+| `spin` | `0` | Revolutions a minute the radial picture turns at, clockwise for positive values (`spin.speed` is read too). |
+| `scale.x`, `note.labels` | `False`, `False` | A strip under the bars with the frequencies labelled (20, 50, 100 … 20k, those inside the bands drawn), a tick above each; with `note.labels` the notes C1 to C8 instead. One set per run of bands: each half of a mirror, each channel's side. Not in the radial look. |
+| `scale.y` | `False` | Decibel labels at the left of each bars area, every 10 dB of `level.range` (20 when the range spans 90 or more), with a faint line across at each. Not with `level.scale = linear`, `lumi` or the radial look. |
+| `scale.size`, `scale.color` | `11`, `180,180,180` | The labels' size in pixels and colour, set in the theme's regular font. |
 
-The [[Catalog]] offers a development reference theme, `1280x720_glass_analyser`, with four meters that show the analyser's looks (a rounded stereo pair with a split palette and a reflection, LED lamps mirrored, luminance bars side by side, outlines with an A-weighting) over a strip with the cover, the progress as an arc with the times, the title and the tickers, the type icon with the sample rate, the volume as an arc with the mute button inside and the number under it, the fanart covering its square, and the six transport buttons; an author starts from it.
+### Examples to start from
 
-<p align="center"><img src="images/analyser-reference.png" width="640" alt="The four meters of the reference theme"></p>
+The [[Catalog]] offers two reference themes for authors. `1280x720_glass_looks` is the vocabulary: one meter per look, eighteen of them from the plainest bars to the radial and graph styles, the scales, a palette of the theme's own and colouring by level, each spectrum section a few lines under a comment that names the keys it shows. Put it on show, flip through the rotation or the Manager's previews to the look wanted, and copy its section. `1280x720_glass_analyser` is the dashboard: six of those looks over a strip with the cover, the progress as an arc with the times, the title and the tickers, the type icon with the sample rate, the volume as an arc with the mute button inside and the number under it, the fanart covering its square, and the six transport buttons; a finished theme to adapt.
+
+<p align="center"><img src="images/analyser-looks.png" width="640" alt="Six of the looks theme's meters"></p>
+
+<p align="center"><img src="images/analyser-reference.png" width="640" alt="The six meters of the dashboard theme"></p>
 
 The bank behind the analyser is the section's demand (`bins`, `channels`, `scale`, `window` above); a `style` section that names none of them, in a theme where another section does, is measured at 256 bands. The peaks are the analyser's own, timed on the display, as the previous engine's toppings are.
 
