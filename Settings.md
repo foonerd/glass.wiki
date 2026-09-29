@@ -20,7 +20,7 @@ Each section has its own Apply. A change to the display's own settings restarts 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | Screensaver timeout | 60 s | Seconds without a touch before the meters appear while music plays. A touch or a click brings Volumio's interface back, and the timeout runs again. Set the Touch Display plugin's own screensaver longer than this, or turn it off, so the two do not fight. |
-| Meter position | centered | Where a theme smaller than the screen sits: centred, or at Position X and Y. |
+| Meter position | centered | Where a theme of another size goes: centred and pixel for pixel, at Position X and Y, or fitted to the screen, scaled with its shape kept and centred, so any size in the catalogue can show. Touches land on the theme's controls in every case. |
 | Position X, Position Y | 0, 0 | The window's top left when the position is manual. |
 | Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
 | Interactive controls | as the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. Remote displays and the browser face ([[Anymote]]) follow this setting. The [[Meters-Reference]] has the theme keys. |
