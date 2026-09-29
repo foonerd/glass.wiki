@@ -98,6 +98,18 @@ glass --dev --theme 1280x720_MyDeck --meter "My VU Meter"
 
 The Manager's previews are made the same way. The [[Tests]] page has the rest of the review workflow.
 
+## Cutting a theme to another size
+
+A theme made for one screen is cut to another with the display's own binary on any machine, the player included:
+
+```
+glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_amber --out /tmp/cut
+```
+
+The copy lands under `/tmp/cut/templates/1280x720_amber` with its spectrum twin under `/tmp/cut/templates_spectrum/1280x720_amber` when the theme has one; the size in front of the name is replaced, a name without one gets it. `--theme` also takes the name of an installed theme. Every position, size, length and font size in the two text files is scaled, every picture resampled, and the theme keeps its shape, centred on the new screen with the display's background around it when the shapes differ; `--stretch` fits the screen's shape instead. Comments, the order of the keys and any key the cutter does not know are kept as they are, and the unknown ones are named on the way out, as is a picture the text names but the folder does not hold. A theme whose folder name does not start with its size takes `--from WIDTHxHEIGHT`; `--spectrum FOLDER` names a twin that does not sit beside the theme.
+
+The cutter's table classifies each key the parser reads, and a test holds the parser to it: a new key fails the build until it is classified. A creator shrinks a 4K theme to check it on a smaller screen, or lifts a small one to a larger, and then works on the differences: the scaled pictures are a starting point, and a needle or a scale drawn for the original size may want redrawing at the new one.
+
 ## Sharing a theme
 
 Zip the folder (and its spectrum twin under `templates_spectrum/` when it has one) and open a pull request on [peppy_templates](https://github.com/foonerd/peppy_templates); the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
