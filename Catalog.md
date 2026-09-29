@@ -12,13 +12,13 @@ The Catalog tab of the [[Manager]] installs themes from the community collection
 | Size | The screen size the theme is drawn for. The list starts at the size of the theme on show. |
 | Kind | Meter, spectrum, or both (a meter theme with its spectrum twin). |
 | State | `absent` (not installed), `installed` (as in the index), `update` (the index has a newer zip), `present` (a folder of that name exists but was not installed from the catalog). |
-| Refresh the catalog | Reads the index again. It is read on its own once a day. |
+| Refresh the catalog | Reads the index again. The tab reads it on its own when the one kept is older than ten minutes, and an install whose zip no longer matches the index reads it again before trying once more. |
 
 Each entry shows its thumbnail, its size, its kind, and the folders its zip holds.
 
 ## Installing
 
-An install downloads the zip, checks its size and checksum against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or the spectrum tree through a staging directory that replaces the folder in one step, records the checksum, and draws the theme's previews. The job is followed on the tab while it downloads, checks and unpacks; a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
+An install downloads the zip, checks its size and checksum against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or the spectrum tree through a staging directory that replaces the folder in one step, records the checksum, and draws the theme's previews. The job is followed on the tab while it downloads, checks and unpacks; a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete. A zip that changed in the collection since the index was read is downloaded again against the index read afresh.
 
 Installs run one at a time. An installed theme is put on show from the Themes tab.
 
