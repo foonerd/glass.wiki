@@ -100,7 +100,7 @@ The Manager's previews are made the same way. The [[Tests]] page has the rest of
 
 ## Cutting a theme to another size
 
-A theme made for one screen is cut to another with the display's own binary on any machine, the player included:
+A theme made for one screen is cut to another with the display's own binary on any machine, the player included; the [[Tailor]] page has the whole of it, the Manager's buttons and pictures of the outcome. The command:
 
 ```
 glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_amber --out /tmp/cut

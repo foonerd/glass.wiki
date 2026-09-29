@@ -26,6 +26,7 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 | Page | What it is for |
 | --- | --- |
 | [[Themes]] | What a theme is made of, where themes live, how they are shared. |
+| [[Tailor]] | A theme on a screen of another size: fitted on the player, or cut to a copy at the new size and packaged for the collection. |
 | [[Skin-Creation-Guide]] | Making a theme from an empty folder to the screen: pictures, coordinates, a meter, a turntable and a cassette step by step. |
 | [[Meters-Reference]] | Every key of `meters.txt`. |
 | [[Spectrum]] | Placing a spectrum in a theme, the analyser's looks and palettes, and the stereo bank behind them. |

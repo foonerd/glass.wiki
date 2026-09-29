@@ -92,6 +92,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `GET /api/themes/:folder/previews` | `{ "folder", "state", "meters": [ { "meter", "url", "thumb" } ] }`: the rendered pictures and their addresses. |
 | `POST /api/themes/:folder/render` | Draws the previews unless fresh. Body `{ "force": true }` draws again, `{ "wait": true }` answers when done, with the same answer as `previews`. 404 when the theme has no `meters.txt`; 500 `render-failed` with the reason. |
 | `GET /api/themes/:folder/preview/:meter` | The rendered picture, PNG; `?thumb=1` the thumbnail. 404 until rendered. |
+| `POST /api/themes/:folder/tailor` | Body `{ "width", "height", "stretch": false }`: a copy of the theme cut to that size on the player, its shape kept and the copy centred, or stretched to the screen's shape with `stretch`, installed beside the original with its spectrum twin (a copy of that name is replaced) and its previews drawn. 202 with the job, kind `tailor`. 400 `bad-size` (64 to 7680 by 64 to 4320), 404 without a `meters.txt`. The [[Tailor]] page has what the cutter does. |
+| `POST /api/themes/:folder/package` | Body `{ "settle": 3 }` (1 to 30 seconds a meter): the theme as the [[Catalog]] takes it, a zip with the theme, its twin and a `preview.png` of every meter shown for `settle` seconds each. 202 with the job, kind `package`; the zip comes from `GET /api/jobs/:id/file` when the job is `done`. 404 without a `meters.txt`. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums: `{ "folder", "files": [ { "path", "sha256", "bytes" } ], "spectrum": { "folder", "files": [ ... ] } }` or `"spectrum": null`. What a remote display syncs from. |
 | `GET /api/themes/:folder/file?tree=templates&path=...` | One file of the theme, from `templates` or `templates_spectrum`, only from inside the folder. |
 
@@ -127,6 +129,7 @@ A folder name is one the display accepts: letters, digits, spaces, dots, undersc
 | `POST /api/upload?name=file.zip` | The theme zip as the request body (or the name in an `X-File-Name` header). 202 with the job. 413 `too-large` above 512 MB, 400 `empty` or `bad-name`. |
 | `GET /api/jobs` | `{ "jobs": [ ... ] }`, newest first, the last fifty. |
 | `GET /api/jobs/:id` | `{ "job": { ... } }`. |
+| `GET /api/jobs/:id/file` | A finished `package` job's zip, as an attachment named after the theme. 404 for any other job, or before it is done; the file goes when the plugin starts again. |
 
 A job:
 
@@ -143,6 +146,8 @@ A job:
 | --- | --- |
 | `install`, `upload` | `queued`, `downloading` (install only), `checking`, `unpacking`, `rendering`, then `done` or `failed` |
 | `upgrade`, `rollback` | `queued`, `downloading` or `staging`, `verifying`, `backing-up`, `applying`, `restarting`, or `failed` |
+| `tailor` | `queued`, `cutting`, `unpacking`, `rendering`, then `done` or `failed`; `folders` names the copy and its twin. |
+| `package` | `queued`, `packaging`, then `done` or `failed`; `progress` counts the meters shown of the theme's count, `settle` is the seconds a meter, and `file` the zip's path on the player when done. |
 
 `error` on a failed job is `{ "error": "<code>", "message": "..." }`: `checksum`, `size`, `bad-theme`, `units-differ`, `network`, and the like. Installs, uploads and upgrades run one at a time; a job waits in `queued` for its turn.
 
@@ -196,6 +201,20 @@ A job:
 | --- | --- |
 | `GET /api/settings` | `{ "themeTagRules": "...", "doNotDeleteThemes": false, "managerPort": 5582, "managerHost": "" }`. |
 | `POST /api/settings` | `themeTagRules` and `doNotDeleteThemes` to set. The port and address are set on the settings page. |
+
+## Where the theme goes on the screen
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/display` | `{ "fit": false, "position": "center" \| "manual", "x": 0, "y": 0 }`: whether the theme is scaled to the screen with its shape kept, and where it goes, centred or with its top left at `x`, `y`. The Appearance tab's Display section and the [[Settings]] page's Meter Position and Fit to screen are the same keys. |
+| `POST /api/display` | The same fields to set; the meter configuration is written, the displays hear of the change, and the player's display starts again with it. 400 `GLASS.MANAGER_BAD_REQUEST` for a position that is not `center` or `manual`, or coordinates out of 0 to 7680 by 4320. Answers with `ok` and the placement as set. |
+
+## The old plugin's themes
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/legacy` | `{ "present", "themes", "bytes", "installed" }`: whether PeppyMeter Screensaver's folder still holds a `templates` tree, how many theme folders and how many bytes in both trees, and whether that plugin is still installed. The System tab shows its panel while `present`. |
+| `POST /api/legacy/wipe` | Removes that folder's `templates` and `templates_spectrum` trees, nothing else. Answers with `ok`, `removed` (the trees removed) and the state after. |
 
 ## Backups
 
