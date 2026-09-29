@@ -89,7 +89,7 @@ reflex.alpha = 0.2
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `style` | | `bars`: the analyser's bars. `graph` (also `area`, `line`): the band levels joined into a line across the box, the area under it filled at `fill.alpha` in the palette and the line drawn `line.width` pixels thick (0, the default, draws the fill alone); `color.mode = index` colours by the place across the box. Absent, or any other value: the engine's bars from the keys above. |
+| `style` | | `bars`: the analyser's bars. `graph` (also `area`, `line`): the band levels joined into a line across the box, the area under it filled at `fill.alpha` in the palette and the line drawn `line.width` pixels thick (0, the default, draws the fill alone); `color.mode = index` colours by the place across the box. `dots`: a disc per band at its level, `dot.size` pixels across (0, the default, seven tenths of a band's width), the peaks as smaller discs. `waterfall`: a spectrogram, each frame's levels written as a row of colour at the base of the box (the palette by level in `gradient` and `level` modes, the band's colour at the level's opacity in `index`) and moved away `waterfall.speed` rows a frame (1) towards the far edge, or the other way with `waterfall.reverse`; the box keeps as many frames as it has rows. Absent, or any other value: the engine's bars from the keys above. |
 | `range` | `20, 22000` | The bands drawn, in hertz, a crop of the bank, which itself stops at 20 kHz. |
 | `level.range` | `-60, 0` | The decibels of an empty bar and of a full one. A band of the bank reads hotter than a browser's single bin, a full-scale sine reading 0 dB in its band, so the default is not audioMotion's `-85, -25`; a configuration ported from it wants its range raised by about 25 dB. |
 | `level.scale` | `log` | `linear` draws the amplitude itself, raised to one over `level.boost` (default 1) to lift quiet bands. |
@@ -119,10 +119,20 @@ reflex.alpha = 0.2
 | `scale.x`, `note.labels` | `False`, `False` | A strip under the bars with the frequencies labelled (20, 50, 100 … 20k, those inside the bands drawn), a tick above each; with `note.labels` the notes C1 to C8 instead. One set per run of bands: each half of a mirror, each channel's side. Not in the radial look. |
 | `scale.y` | `False` | Decibel labels at the left of each bars area, every 10 dB of `level.range` (20 when the range spans 90 or more), with a faint line across at each. Not with `level.scale = linear`, `lumi` or the radial look. |
 | `scale.size`, `scale.color` | `11`, `180,180,180` | The labels' size in pixels and colour, set in the theme's regular font. |
+| `onset` | `off` | What an onset does, a band group rising after quiet as the bank hears it: `flash` brightens that group's bars towards `onset.color` and fades them back; `pulse` grows every bar by up to three tenths and settles it back; `ring` sends a line from the base to the top of the box, a ring out from the base circle in the radial look, fading as it goes. Glass's own, not audioMotion's. |
+| `onset.decay`, `onset.strength` | `150`, `0.6` | How long an onset's effect lasts, in milliseconds, and how strong it is, 0 to 1. |
+| `onset.groups`, `onset.color` | `all`, `255,255,255` | Which groups fire it, a list of `sub`, `bass`, `mid`, `high`, and the colour of a flash or a ring. |
+| `trail` | `0` | The share of the last frame kept under this one, up to 0.98: a fading wake behind whatever moves, in every style but the waterfall. |
+| `bar.glow` | `0` | A soft halo behind each bar, wider than the bar by this share of a band's pitch at a quarter of the bar's opacity; `True` is 1.2. |
+| `bar.fade` | `False` | Each bar dim at its base and bright at its tip, in three steps; a LED column lamp by lamp. |
+| `sparkle` | `False` | Specks above bars louder than half way, thrown some frames in the tip's colour, twinkling. |
+| `line.width.max` | `0` | In the `graph` style, the line this thick at a full level, thinning to `line.width` at nothing: a ribbon. |
+| `line.glow` | `0` | In the `graph` style, a soft band this many pixels wide around the line. |
+| `echo` | `0` | A ghost of the levels that follows them by this share a frame (`True` is 0.05), drawn as a thin line in the palette's top colour: on bars a mark per band, on a graph a line of its own. |
 
 ### Examples to start from
 
-The [[Catalog]] offers two reference themes for authors. `1280x720_glass_looks` is the vocabulary: one meter per look, eighteen of them from the plainest bars to the radial and graph styles, the scales, a palette of the theme's own and colouring by level, each spectrum section a few lines under a comment that names the keys it shows. Put it on show, flip through the rotation or the Manager's previews to the look wanted, and copy its section. `1280x720_glass_analyser` is the dashboard: six of those looks over a strip with the cover, the progress as an arc with the times, the title and the tickers, the type icon with the sample rate, the volume as an arc with the mute button inside and the number under it, the fanart covering its square, and the six transport buttons; a finished theme to adapt.
+The [[Catalog]] offers two reference themes for authors. `1280x720_glass_looks` is the vocabulary: one meter per look, over twenty of them from the plainest bars through the graph, dots, waterfall and radial styles, the scales, a palette of the theme's own, colouring by level and the onsets, each spectrum section a few lines under a comment that names the keys it shows. Put it on show, flip through the rotation or the Manager's previews to the look wanted, and copy its section. `1280x720_glass_analyser` is the dashboard: six of those looks over a strip with the cover, the progress as an arc with the times, the title and the tickers, the type icon with the sample rate, the volume as an arc with the mute button inside and the number under it, the fanart covering its square, and the six transport buttons; a finished theme to adapt.
 
 <p align="center"><img src="images/analyser-looks.png" width="640" alt="Six of the looks theme's meters"></p>
 
