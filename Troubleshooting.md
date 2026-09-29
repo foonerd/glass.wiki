@@ -14,6 +14,10 @@ When asking for help, post the Status tab: "Copy as text" puts the whole sheet o
 | The installer says PeppyMeter Screensaver is enabled | Disable that plugin first, then install Glass; Glass takes its themes and settings over, the themes copied into its own folder, that plugin's folder left as it was. |
 | Glass is installed but stays disabled | The same: PeppyMeter Screensaver is still enabled. The settings page offers to disable it. |
 
+## A theme I removed is back
+
+Before 0.7.66 the install brought PeppyMeter Screensaver's themes and the four bundled ones into Glass's folder at every upgrade, without overwriting, so a theme removed from Glass's folder returned at the next upgrade while the old plugin's folder still held it. From 0.7.66 both are copied once, when Glass's theme folder is first made. If the old plugin's folder still holds themes, the Manager's System tab says so and can wipe them.
+
 ## The meters never appear
 
 | Check | What to do |
