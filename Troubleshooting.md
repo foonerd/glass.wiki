@@ -18,6 +18,10 @@ When asking for help, post the Status tab: "Copy as text" puts the whole sheet o
 
 They are for the player's own screen: how big the theme is drawn on it and where. The Face is a browser window looking at the same theme, and a browser window has no fixed size, so the Face always shows the whole theme sized to the window; there is nothing for an offset to act on. Expect the settings to work on the player and the Face to fill itself.
 
+## The settings page's Fit switch will not turn on
+
+Fixed in 0.7.80. Before it the settings page's Display section did not send the "Fit to screen" switch when saved, so every save read it as off: the switch could turn the fit off but never on, and the toast said there was nothing to change. On an earlier version the Manager's Display panel sets the fit; it always did.
+
 ## A theme I removed is back
 
 Before 0.7.66 the install brought PeppyMeter Screensaver's themes and the four bundled ones into Glass's folder at every upgrade, without overwriting, so a theme removed from Glass's folder returned at the next upgrade while the old plugin's folder still held it. From 0.7.66 both are copied once, when Glass's theme folder is first made. If the old plugin's folder still holds themes, the Manager's System tab says so and can wipe them.
@@ -43,6 +47,10 @@ The Status tab's Player line says "measured" or "not measured". Not measured mea
 | A DSP plugin in the chain | The tap sits at the head of the chain and measures before the DSP; FusionDSP and the like are fine. |
 
 The needles' response is the Meter section's: Smooth needle for inertia, Meter sensitivity for quiet material.
+
+## One meter reloads at every interval
+
+Fixed in 0.7.80. A theme with one meter, or one meter chosen from the Meter section's list, with a change interval set, loaded that same meter again at every interval, a visible reload. The display now moves on only to a meter that is not the one on show and stays put when the rotation holds no other. On an earlier version choose two meters or the longest interval.
 
 ## The display dies at once or keeps restarting
 
