@@ -10,7 +10,6 @@ When the tab opens the Manager reads the kernel and the system and says what it 
 - **Touch, mice, keyboards**: the input devices by what they are. An HDMI remote arrives as a pointing device and is named as a remote, not a mouse.
 - **Backlight**: each backlight with its brightness and its greatest.
 - **The screen**: whether the kiosk holds it, whether the Touch Display or the Display Configuration plugin is on, and whether an X server is running.
-
 **Look again** reads it all afresh, after a mouse is plugged in or a plugin turned off.
 
 <p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab: what the player has, the suggestion, the settings"></p>
@@ -19,13 +18,16 @@ From what it found the Manager suggests a rotation and a pointer: a portrait pan
 
 ## The settings
 
+The screen is drawn by fact, never by choice. The kiosk, the Touch Display plugin's browser or the one an image ships, is the player's interface on the screen, at times the only way into the player, and Glass never takes it away. The plugin reads the fact at every start and every two seconds: an X server up, the kiosk unit running, starting or enabled at boot, the Touch Display or the Display Configuration plugin on, a panel connected. While the kiosk runs or is on its way, Glass draws on X as a screensaver over it, and the tab shows no screen controls. Only when no kiosk uses the screen at all is the screen Glass's: the display draws on it through KMS/DRM, stays on it, and the controls below apply. The moment the kiosk comes back, the display steps aside, and starts the kiosk again if it failed against the display in between.
+
+The tab says it in plain words at the top of the settings: what the display draws on now, as it reported when it opened the screen, or what it will draw on when it starts; whether the screen is Glass's or the kiosk's; and the facts behind that, the kiosk service, the X server, the two plugins.
+
 | Setting | Values | What it does |
 | --- | --- | --- |
-| Drawn by | Auto, X, Wayland, the screen itself (KMS/DRM) | What draws the display's window. Auto takes X when the kiosk runs one, else the screen itself. |
-| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no X server turns; the same angle the Touch Display plugin uses. With X the server turns the screen and this stays 0. |
-| Pointer | Auto, Shown, Hidden | Whether the pointer is drawn on the player's window. Auto shows it with a mouse and hides it with a touch panel alone, resolved from what the player has at every save and at every start. |
+| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no X server turns; the same angle the Touch Display plugin uses. Shown when the screen is Glass's. |
+| Pointer | Auto, Shown, Hidden | Whether the pointer is drawn on the player's window. Auto shows it with a mouse and hides it with a touch panel alone, resolved from what the player has at every save and at every start. Shown when the screen is Glass's. |
 
-The display starts again with a change. KMS/DRM cannot be chosen while the kiosk holds the screen: two owners of it fight, so the Touch Display plugin goes off first, and comes back on the way out.
+The display starts again with a change.
 
 The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `screen.pointer` (the choice) and `screen.pointer.shown` (what the plugin resolved). The [[Manager-API]] page has the routes.
 
@@ -39,10 +41,10 @@ How a finger's place on the panel becomes a place on the picture, set on the sam
 
 Behind all three is one 3x3 matrix in the display's configuration, `touch.matrix`, applied to a finger's share of the panel before the rotation of the screen, so calibrate in the orientation you use. `touch.mapping` names which of the three is in force, `touch.swap`, `touch.flip.x` and `touch.flip.y` the switches, and `touch.calibrated` the matrix the wizard found, kept even while another mapping is chosen.
 
-## A screen with no X server
+## A screen with no kiosk
 
-With the driver on KMS/DRM the device shows Glass alone: no X server and no kiosk browser on the device, which on a Raspberry Pi 5 with the same theme and music means about 300 MB less in use, every browser process gone, and the display's own cost unchanged. The picture is drawn in the panel's own orientation and turned by the rotation; touch is turned the same way. `GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
+On a player with a panel and no kiosk at all, no Touch Display plugin, no kiosk unit from the image, the screen is Glass's: the display draws on it through KMS/DRM, no X server involved, which on a Raspberry Pi 5 with the same theme and music means about 300 MB less in use than the same player with the kiosk, and the display's own cost unchanged. The picture is drawn in the panel's own orientation and turned by the rotation; touch is turned the same way. `GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
 
-When the screen is Glass's alone, the display never leaves it: after a stop or a pause it shows the persist countdown as before and then black, not the console, and it stays on the screen with the player stopped, so the screen is never empty; a touch outside a control does nothing there, where under a kiosk it would end the screensaver. The display is started with the plugin and started again whenever it is found gone.
+When the screen is Glass's, the display never leaves it: after a stop or a pause it shows the persist countdown as before and then black, not the console, and it stays on the screen with the player stopped, so the screen is never empty; a touch outside a control does nothing there, where under a kiosk it would end the screensaver. The display is started with the plugin and started again whenever it is found gone, and steps aside the moment a kiosk wants the screen.
 
 The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM refused; nothing shown; touches landing in the wrong place.
