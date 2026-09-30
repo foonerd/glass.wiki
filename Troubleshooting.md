@@ -117,6 +117,9 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## The face and Anymote
 
+- **The Face or Anymote stood still after the player stopped.** From 0.7.76 they show what the player's screen shows: the persist countdown after a stop or a pause, and then a banner saying the player is stopped or paused and the display has left the screen, until the player plays again. Before, the page kept the last picture with no word.
+- **The Face showed a track as just begun after a reload.** Fixed in 0.7.75: a page or a display that attaches mid-track now starts at the player's position.
+
 | Symptom | Look at |
 | --- | --- |
 | The face shows the theme but no title, time, volume or play state until something is tapped or the track changes | The state the player holds reaches a page only on a push from the player in releases before 0.7.43; from 0.7.43 a new page gets the state the plugin holds at once. Upgrade. |
