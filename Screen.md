@@ -13,6 +13,8 @@ When the tab opens the Manager reads the kernel and the system and says what it 
 
 **Look again** reads it all afresh, after a mouse is plugged in or a plugin turned off.
 
+<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab: what the player has, the suggestion, the settings"></p>
+
 From what it found the Manager suggests a rotation and a pointer: a portrait panel suggests the angle the Touch Display plugin has on file, or 270 when it has none, the way the common panels are mounted; a mouse suggests the pointer shown, a touch panel alone suggests it hidden.
 
 ## The settings
