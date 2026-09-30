@@ -29,8 +29,20 @@ The display starts again with a change. KMS/DRM cannot be chosen while the kiosk
 
 The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `screen.pointer` (the choice) and `screen.pointer.shown` (what the plugin resolved). The [[Manager-API]] page has the routes.
 
+## Touch
+
+How a finger's place on the panel becomes a place on the picture, set on the same tab:
+
+- **As the panel reports**: right for most panels, and the default.
+- **Swap or mirror**: for a panel whose touch frame is swapped or mirrored against the picture, three switches, applied in that order: swap the axes, mirror left and right, mirror top and bottom.
+- **Calibrated**: for a panel that reports something else. **Calibrate on the screen** puts five targets on the player's screen, one after another, the four corners and the centre; touch the centre of each once. The display reads where the finger really was, computes the map that puts each touch on its target with the least error, keeps it, and uses it from that moment. The tab says when it is done and the worst error left in pixels, or why it could not fit: touches that do not fit one map, or none arriving within a minute and a half.
+
+Behind all three is one 3x3 matrix in the display's configuration, `touch.matrix`, applied to a finger's share of the panel before the rotation of the screen, so calibrate in the orientation you use. `touch.mapping` names which of the three is in force, `touch.swap`, `touch.flip.x` and `touch.flip.y` the switches, and `touch.calibrated` the matrix the wizard found, kept even while another mapping is chosen.
+
 ## A screen with no X server
 
 With the driver on KMS/DRM the device shows Glass alone: no X server and no kiosk browser on the device, which on a Raspberry Pi 5 with the same theme and music means about 300 MB less in use, every browser process gone, and the display's own cost unchanged. The picture is drawn in the panel's own orientation and turned by the rotation; touch is turned the same way. `GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
 
-The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM refused; nothing shown.
+When the screen is Glass's alone, the display never leaves it: after a stop or a pause it shows the persist countdown as before and then black, not the console, and it stays on the screen with the player stopped, so the screen is never empty; a touch outside a control does nothing there, where under a kiosk it would end the screensaver. The display is started with the plugin and started again whenever it is found gone.
+
+The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM refused; nothing shown; touches landing in the wrong place.

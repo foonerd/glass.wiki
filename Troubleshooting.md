@@ -132,6 +132,8 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 - **The picture is portrait and cropped.** With the driver on KMS/DRM the display draws in the panel's own orientation, and many panels are portrait by nature; X turned them for you before. Set the rotation on the Manager's Screen tab to the angle the Touch Display plugin used, which the tab suggests, and touch turns with it.
 - **KMS/DRM cannot be chosen.** The kiosk holds the screen; two owners of it fight. Turn the Touch Display plugin off, then choose the driver. Going back is the same in reverse: the driver on Auto or X, then the plugin on.
+- **Touches land in the wrong place, or on the wrong side.** The panel's touch frame is not the picture's. On the Screen tab, under Touch, try the swap and mirror switches first; if the touches are off in a way those do not fix, calibrate on the screen: five targets, one touch each, and the display keeps the map.
+- **The screen showed the console when the player stopped.** Fixed in 0.7.79: with the display drawing through KMS/DRM the screen is Glass's alone, so the display stays on it, black after the countdown, and comes back by itself if it is ever gone.
 - **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first frames, so it can be looked at from a terminal.
 
 ## Upgrades
