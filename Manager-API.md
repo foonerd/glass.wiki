@@ -194,8 +194,9 @@ A job:
 | --- | --- |
 | `GET /api/touch` | `{ "interactive": "theme" \| "on" \| "off" }`: whether a theme's indicators and buttons act when tapped, as the theme says, for every theme, or never. |
 | `POST /api/touch` | `{ "interactive": "theme" \| "on" \| "off" }` sets it; the display starts again with the change and remotes hear it. Answers with `ok`, `changed` and the value. |
-| `GET /api/screen` | `{ "driver": "auto" \| "x11" \| "wayland" \| "kmsdrm", "rotation": 0 \| 90 \| 180 \| 270, "kioskActive": bool }`: what draws the display's window, how the picture and touch are turned on a screen no X server turns, and whether the kiosk holds the screen now. |
-| `POST /api/screen` | `{ "driver", "rotation" }` sets them; `kmsdrm` is refused with `MANAGER_SCREEN_KIOSK_HOLDS` while the kiosk is active. The display starts again with the change. Answers with `ok` and the values. |
+| `GET /api/screen` | `{ "driver": "auto" \| "x11" \| "wayland" \| "kmsdrm", "rotation": 0 \| 90 \| 180 \| 270, "pointer": "auto" \| "show" \| "hide", "pointerShown": bool, "kioskActive": bool, "probe": {...} }`: the settings, the pointer as resolved, whether the kiosk holds the screen, and the probe: `board`, `connectors` (name, status, native size, portrait), `inputs` (touch, mice, keyboards, remotes), `backlights`, `holders` (kiosk, xserver, touchDisplay, displayConfiguration), `touchDisplayAngle`, `suggestion` (rotation, pointer, panel). |
+| `GET /api/screen/probe` | The probe alone, read afresh. |
+| `POST /api/screen` | `{ "driver", "rotation", "pointer" }` sets them, the pointer resolved from the probe; `kmsdrm` is refused with `MANAGER_SCREEN_KIOSK_HOLDS` while the kiosk is active. The display starts again with the change. Answers with `ok` and the values. |
 
 ## Settings the manager owns
 

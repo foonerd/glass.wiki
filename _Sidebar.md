@@ -18,6 +18,7 @@ Themes
 
 - [[Themes]]
 - [[Tailor]]
+- [[Screen]]
 - [[Skin-Creation-Guide]]
 - [[Meters-Reference]]
 - [[Spectrum]]

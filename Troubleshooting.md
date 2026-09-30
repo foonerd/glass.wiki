@@ -130,7 +130,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## The screen without X
 
-- **The picture is portrait and cropped.** With the driver on KMS/DRM the display draws in the panel's own orientation, and many panels are portrait by nature; X turned them for you before. Set the rotation on the Manager's System tab, Screen, to the angle the Touch Display plugin used, and touch turns with it.
+- **The picture is portrait and cropped.** With the driver on KMS/DRM the display draws in the panel's own orientation, and many panels are portrait by nature; X turned them for you before. Set the rotation on the Manager's Screen tab to the angle the Touch Display plugin used, which the tab suggests, and touch turns with it.
 - **KMS/DRM cannot be chosen.** The kiosk holds the screen; two owners of it fight. Turn the Touch Display plugin off, then choose the driver. Going back is the same in reverse: the driver on Auto or X, then the plugin on.
 - **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first frames, so it can be looked at from a terminal.
 
