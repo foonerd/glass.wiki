@@ -125,6 +125,12 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | A tap on a control does nothing on the face | The player's Interactive controls setting, as for its own screen: "as the theme says" needs the meter's `interactive = True` or buttons; "on" acts for every theme that draws indicators. The tab's line at the bottom says which meter is on show. |
 | The face is slow or drops frames on a phone | It paints at the theme's frame rate on one thread; a lower frame rate on the settings page or a smaller theme costs the phone less. |
 
+## The screen without X
+
+- **The picture is portrait and cropped.** With the driver on KMS/DRM the display draws in the panel's own orientation, and many panels are portrait by nature; X turned them for you before. Set the rotation on the Manager's System tab, Screen, to the angle the Touch Display plugin used, and touch turns with it.
+- **KMS/DRM cannot be chosen.** The kiosk holds the screen; two owners of it fight. Turn the Touch Display plugin off, then choose the driver. Going back is the same in reverse: the driver on Auto or X, then the plugin on.
+- **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first frames, so it can be looked at from a terminal.
+
 ## Upgrades
 
 The System tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:
