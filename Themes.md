@@ -120,7 +120,7 @@ The display shows every meter of the theme headless for the settle seconds, with
 
 ## Sharing a theme
 
-Zip the folder (and its spectrum twin under `templates_spectrum/` when it has one) and open a pull request on [peppy_templates](https://github.com/foonerd/peppy_templates); the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
+Zip the folder (and its spectrum twin under `templates_spectrum/` when it has one) and open a pull request on [glass_templates](https://github.com/foonerd/glass_templates); the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
 
 ## Car Dash
 

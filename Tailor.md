@@ -65,7 +65,7 @@ glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_Amber -
 
 <p align="center"><img src="images/tailor-progress.png" width="720" alt="A package job on the Themes tab, the meters counted"></p>
 
-The zip is what you share. The collection's [contributing guide](https://github.com/foonerd/peppy_templates/blob/main/CONTRIBUTING.md) says how a pull request is made; with no GitHub account, post the zip on the community forum and a member with access takes it from there. The command line does the same:
+The zip is what you share. The collection's [contributing guide](https://github.com/foonerd/glass_templates/blob/main/CONTRIBUTING.md) says how a pull request is made; with no GitHub account, post the zip on the community forum and a member with access takes it from there. The command line does the same:
 
 ```text
 glass --package --theme 1280x720_Amber --out /tmp/pkg --settle 3

@@ -314,4 +314,4 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 
 ## Sharing the skin
 
-Zip the folder (and its spectrum twin when it has one), add a `preview.png`, and open a pull request on [peppy_templates](https://github.com/foonerd/peppy_templates). The catalog's index is generated from the repository, and every Glass player sees the skin on its Catalog tab.
+Zip the folder (and its spectrum twin when it has one), add a `preview.png`, and open a pull request on [glass_templates](https://github.com/foonerd/glass_templates). The catalog's index is generated from the repository, and every Glass player sees the skin on its Catalog tab.
