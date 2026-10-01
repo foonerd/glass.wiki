@@ -169,7 +169,7 @@ Restore a backup from the Backups tab, or remove the plugin and install it again
 
 ## Reporting a problem
 
-Post the Manager's Status tab: "Copy as text" puts the whole sheet on the clipboard, or a screenshot of the tab. It carries the versions, the screen, the audio path, the theme, the settings that matter and the last warnings from the journal. The addresses stay hidden unless "Reveal addresses" is pressed; reveal them only for a question about reaching the player.
+Post the Manager's Status tab: "Copy as text" puts the whole sheet on the clipboard, or a screenshot of the tab. It carries the versions, the screen (what draws on it, the kiosk, the panels and the inputs), the audio path, the theme, the settings that matter and the last warnings from the journal. The addresses stay hidden unless "Reveal addresses" is pressed; reveal them only for a question about reaching the player.
 
 Open an issue at [foonerd/glass](https://github.com/foonerd/glass/issues) with:
 

@@ -1,26 +1,31 @@
 # Screen
 
-The Screen tab of the [[Manager]] is where the player's screen is described and set: what the player has, what Glass suggests from it, and the three settings the display reads. It matters most on a screen with no X server, where Glass draws through the kernel's KMS/DRM directly and turns the picture itself; under X the server does the turning and the tab says so.
+The Screen tab of the [[Manager]] is where the player's screen is set: what the display draws on, whose the screen is, and the settings the display reads, with what Glass suggests for them. What the player has for a screen is described on the Status tab, in its Screen section, a button away from here. It matters most on a screen with no X server, where Glass draws through the kernel's KMS/DRM directly and turns the picture itself; under X the server does the turning and the tab says so.
 
 ## What the player has
 
-When the tab opens the Manager reads the kernel and the system and says what it found, in plain words:
+When the Status tab opens the Manager reads the kernel and the system and says what it found in the sheet's Screen section, in plain words:
 
+- **Drawn on**: what the display draws on now and through which renderer, or what it will draw on when it starts, and whose the screen is, Glass's or the kiosk's.
+- **Kiosk**: the kiosk service as systemd states it and whether it is enabled at boot, whether an X server is up, and whether the Touch Display plugin (with the angle it has on file) and the Display Configuration plugin are on.
+- **Screen settings** and **Touch mapping**: the rotation, the pointer as set and as resolved, the mapping in use, and the calibration as it stands.
 - **Panels**: every connector the kernel knows, connected or not, with its native size; a panel taller than wide is named portrait by nature, which many small DSI and DPI panels are.
-- **Touch, mice, keyboards**: the input devices by what they are. An HDMI remote arrives as a pointing device and is named as a remote, not a mouse.
+- **Inputs**: the touch panels, mice and keyboards by what they are, each with its event node. An HDMI remote arrives as a pointing device and is named as a remote, not a mouse.
 - **Backlight**: each backlight with its brightness and its greatest.
-- **The screen**: whether the kiosk holds it, whether the Touch Display or the Display Configuration plugin is on, and whether an X server is running.
-**Look again** reads it all afresh, after a mouse is plugged in or a plugin turned off.
 
-<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab: what the player has, the suggestion, the settings"></p>
+**Refresh** on the Status tab reads it all afresh, after a mouse is plugged in or a plugin turned off, and **Copy as text** carries it into a report.
 
-From what it found the Manager suggests a rotation and a pointer: a portrait panel suggests the angle the Touch Display plugin has on file, or 270 when it has none, the way the common panels are mounted; a mouse suggests the pointer shown, a touch panel alone suggests it hidden.
+<p align="center"><img src="images/status-screen.png" width="720" alt="The Status tab's Screen section"></p>
+
+From what it found the Manager suggests a rotation and a pointer, beside the controls on the Screen tab: a portrait panel suggests the angle the Touch Display plugin has on file, or 270 when it has none, the way the common panels are mounted; a mouse suggests the pointer shown, a touch panel alone suggests it hidden.
 
 ## The settings
 
 The screen is drawn by fact, never by choice. The kiosk, the Touch Display plugin's browser or the one an image ships, is the player's interface on the screen, at times the only way into the player, and Glass never takes it away. The plugin reads the fact at every start and every two seconds: an X server up, the kiosk unit running, starting or enabled at boot, the Touch Display or the Display Configuration plugin running or starting (its enabled flag alone counts only in the first two minutes after Glass starts, when plugins come up one after another at boot), a panel connected. While the kiosk runs or is on its way, Glass draws on X as a screensaver over it, and the tab shows no screen controls. Only when no kiosk uses the screen at all is the screen Glass's: the display draws on it through KMS/DRM, stays on it, and the controls below apply. The moment the kiosk comes back, the display steps aside, and starts the kiosk again if it failed against the display in between.
 
-The tab says it in plain words at the top of the settings: what the display draws on now, as it reported when it opened the screen, or what it will draw on when it starts; whether the screen is Glass's or the kiosk's; and the facts behind that, the kiosk service, the X server, the two plugins.
+The tab says it in plain words at the top of the settings: what the display draws on now, as it reported when it opened the screen, or what it will draw on when it starts; and whether the screen is Glass's or the kiosk's. The facts behind that, the kiosk service, the X server, the two plugins, are on the Status sheet.
+
+<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab: what the display draws on and whose the screen is"></p>
 
 | Setting | Values | What it does |
 | --- | --- | --- |
