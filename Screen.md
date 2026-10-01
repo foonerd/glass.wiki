@@ -53,3 +53,14 @@ On a player with a panel and no kiosk at all, no Touch Display plugin, no kiosk 
 When the screen is Glass's, the display never leaves it: after a stop or a pause it shows the persist countdown as before and then black, not the console, and it stays on the screen with the player stopped, so the screen is never empty; a touch outside a control does nothing there, where under a kiosk it would end the screensaver. The display is started with the plugin and started again whenever it is found gone, and steps aside the moment a kiosk wants the screen.
 
 The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM refused; nothing shown; touches landing in the wrong place.
+
+## With glass-evo
+
+[glass-evo](https://github.com/foonerd/glass-evo) is the Glass interface for the player's own screen: Glass's display with a face of controls over it, in the kiosk's place. From 0.7.97 the plugin carries its side of it, and on a player that has the glass-evo component the Screen tab shows three more things; on a player without it nothing of this shows and the kiosk stays the interface.
+
+- **The screen's owner**: the kiosk, or glass-evo. Handing the screen to glass-evo turns the kiosk and the plugins that run one off and records each change; giving it back restores exactly what was changed. Each asks once before it goes.
+- **Face size**: normal, large for a hand at arm's length, car for a glance while driving.
+- **How the screen looks**: a row of looks to choose from, a likeness of the screen, and the adjustments a section for each part. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
+
+The status sheet's Screen section names the owner and what the last take changed.
+
