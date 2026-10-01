@@ -71,6 +71,10 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 | No fanart | The Appearance tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
 | The display slow or the player short of memory with fanart | The Appearance tab's unlimited switch: leave it off, and clear the fanart cache. |
 
+## The theme previews are missing after an upgrade
+
+Fixed in 0.7.91. With the log level below Info, the Manager could not tell which pictures a preview render had made and gave up with "the render produced no pictures", for every theme, whenever an upgrade made the previews stale. On an earlier version, set Logging to Info on the System tab and open the Themes tab again; the previews render.
+
 ## A theme's folder pictures do not show for a CUE album
 
 Fixed in 0.7.88. Volumio names a track inside a cue sheet in its own way, and Glass took it for a stream with no folder, so back.jpg and the other pictures a theme reads from the album's folder never showed for CUE + FLAC or CUE + APE albums, while single files worked. The sheet's folder is the track's now, on the player's screen and on remote displays alike.
