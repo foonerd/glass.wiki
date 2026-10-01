@@ -37,6 +37,10 @@ The page is `plugin/manager/manage.html`, one file with no framework. It reads t
 
 - **Upgrades.** The System tab shows the installed version and the latest release on GitHub (checked a minute after the manager starts, once a day after, and on demand; a newer release is announced in the page's header on every tab). When the release is newer, one press upgrades: the plugin zip is downloaded and checked against the digest the release carries, a settings backup named `before-<version>` is written (these automatic backups are kept to the newest five; named backups are never touched), the installed plugin is kept as a zip under `/data/INTERNAL/glass/upgrade/`, the meter and spectrum configurations are snapshotted, the player's own plugin manager replaces the plugin and runs its install script (the settings in `/data/configuration` stay), the configurations go back, and the player's backend restarts so the new code loads. Music keeps playing through the restart. The page follows the job, waits for the new version to answer, and reloads. The kept version can be put back the same way, from the same tab.
 
+- **glass-evo.** Under Glass's own release, from 0.8.0, the System tab has [glass-evo](https://github.com/foonerd/glass-evo), the Glass interface for the player's own screen, as a preview: **Get** it, **Update** it, **Go back** to the version before, **Remove** it. The release is read from GitHub, its zip checked against the release's checksum, this player's binary checked against the component's own list, and the version in place kept for going back. Getting it changes nothing on the screen: the screen is handed over on the [[Screen]] tab. Glass and glass-evo each name the least of the other they work with; a version outside that is not installed, and an upgrade of Glass that needs a newer glass-evo installs that first. It is removed only while the kiosk owns the screen.
+
+<p align="center"><img src="images/manager-system-glass-evo.png" width="720" alt="glass-evo on the System tab"></p>
+
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
 Installs, uploads, removals and upgrades run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
@@ -54,6 +58,11 @@ Installs, uploads, removals and upgrades run one at a time. Jobs are followed on
   upgrade/state.json      the kept version and the last upgrade's outcome
   upgrade/previous-<v>.zip  the plugin as it was before the last upgrade
   upgrade/config/         the meter and spectrum configurations across an upgrade
+  evo/                    glass-evo, when got: manifest.json, bin/<arch>/glass-evo, themes/, face.txt
+  evo.prev/               the glass-evo before the last update, for going back
+  evo-state/latest.json   the latest glass-evo release as last checked
+  faces/                  face themes of the user's own
+  screen-owner.json       who owns the screen, and what the last take changed
 ```
 
 Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the manager belong to the player's user.

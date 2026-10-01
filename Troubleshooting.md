@@ -166,6 +166,14 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **The screen showed the console when the player stopped.** Fixed in 0.7.79: with the display drawing through KMS/DRM the screen is Glass's alone, so the display stays on it, black after the countdown, and comes back by itself if it is ever gone.
 - **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first thirty frames, so it can be looked at from a terminal; `GLASS_GRAB_AFTER=240` waits that many frames instead.
 
+## glass-evo on the screen
+
+- **The kiosk is back and glass-evo is gone from the screen.** The screen went back by itself, and the Screen tab says why: glass-evo could not start (the reason follows in brackets), its component was gone, or Glass was turned off. Fix the cause, then hand the screen over again.
+- **"This player has no screen glass-evo can draw on by itself."** The player has neither a screen the kernel drives nor an X server installed. The kiosk stays the interface there.
+- **The pointer on x86 is a cross.** Before 0.8.0's own X server set an arrow, the server's default showed. Give the screen back and hand it over again.
+- **On x86 the theme is cut off or stands small under glass-evo, and "fit the theme to the screen" does nothing.** 0.8.0 only, fixed in 0.8.1: the X server brought up for glass-evo ran no window manager, so the window kept the theme's size. Upgrade, then give the screen back and hand it over again.
+- **glass-evo is "older than this Glass works with".** Update it on the System tab; where no newer release is out yet, the tab says so.
+
 ## Upgrades
 
 The System tab upgrades Glass to the latest release and goes back to the kept version. The backend restarts a few seconds after the job says so; the page waits for the new version and reloads. A backup named `before-<version>` is written first and is on the Backups tab. If the player's backend does not come back within a minute, restart it from the command line:

@@ -64,5 +64,13 @@ The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM
 
 The status sheet's Screen section names the owner and what the last take changed.
 
+From 0.8.0 the component is got on the Manager's System tab, and three things hold on every take:
+
+- **How the screen is held.** On a Raspberry Pi glass-evo draws on the screen itself, with no X server at all. On x86 the picture may reach the screen through X alone, the graphics card having no kernel driver, so there the kiosk and its browser are stopped and a plain X server is brought up in their place, with glass-evo as its only client; the way back stops it before the kiosk starts its own. The Screen tab says which it is.
+- **No take where there is nothing to draw on.** A player with neither a screen the kernel drives nor an X server is told so, and nothing is turned off.
+- **The screen goes back by itself.** While glass-evo owns the screen the kiosk is off, so the screen returns to the kiosk without being asked where glass-evo cannot hold it: it failed to start three times in a row, its component is gone, or Glass was turned off or removed. An upgrade of Glass keeps the screen. The Screen tab says why it went back.
+
+glass-evo is a preview: verified on a Raspberry Pi 5 with a DSI screen and the Touch Display plugin, and on an x86 player; other screens are untried. The way back is on this tab, from any browser.
+
 From 0.7.99 the display can be told, by `GLASS_SCREEN_OURS=1` in its environment, that the X server it draws on is there for it alone, with no kiosk on it. It then treats that screen as one it draws on itself: it stays on it, shows black after the countdown, and turns the picture itself. The plugin says so only for an X server it brought up for glass-evo; under a kiosk's X server nothing changes.
 
