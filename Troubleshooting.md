@@ -17,6 +17,7 @@ When asking for help, make a report there. For a quick question the sheet alone 
 | `volumio plugin install` ends with `mv: target '/tmp/plugins/glass.zip': No such file or directory` | The downloaded zip sits inside the folder being installed. The command compresses the folder into a zip and moves every zip it finds; remove the downloaded one from the folder, or unpack it from the parent directory as the [[Quick-Start]] shows. |
 | The installer says PeppyMeter Screensaver is enabled | Disable that plugin first, then install Glass; Glass takes its themes and settings over, the themes copied into its own folder, that plugin's folder left as it was. |
 | Glass is installed but stays disabled | The same: PeppyMeter Screensaver is still enabled. The settings page offers to disable it. |
+| After the one-line install Glass is listed but off, and its manager does not answer | An installer fetched before 0.7.98 restarted the player before the player had recorded Glass as enabled, which a fast player (x86) lost. Turn Glass on under Settings, Plugins, Installed Plugins. The installer now waits for the player's record before it restarts. |
 
 ## Fit and Position do nothing on the Face
 
@@ -64,6 +65,8 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 | --- | --- |
 | `the shipped binary for this machine is missing or is the wrong CPU` | The plugin zip did not match the player, or a library it needs is missing. Install the zip from the releases page for your player; SDL2 is part of Volumio. |
 | `could not open the window` | No X display at the number chosen, or the Touch Display plugin is not running. |
+| `Authorization required, but no authorization protocol specified` and `x11 not available` | On a player whose image runs its own kiosk (x86, and the products with a built-in screen) the X server runs as root and admits only root. Glass's install admits the player's own user; before 0.7.98 that took effect only when the kiosk next started, so nothing showed until then. Upgrade from the System tab, or restart the player once. |
+| `no screen to draw on: no X server, no Wayland and no KMS/DRM device` | Since 0.7.98. The player has nothing the display can open: no kiosk's X server is up and the kernel drives no screen (a graphics card with no kernel driver of its own, or no screen at all). Before 0.7.98 the display ran there and showed nothing. A player with no screen of its own is set so on the [[Settings]] page. |
 | `the display died N s after launch; next attempt in M s` | The plugin restarts the display with a growing delay; the lines before it say what went wrong. |
 
 ## Album art, artwork, fanart

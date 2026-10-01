@@ -64,3 +64,5 @@ The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM
 
 The status sheet's Screen section names the owner and what the last take changed.
 
+From 0.7.99 the display can be told, by `GLASS_SCREEN_OURS=1` in its environment, that the X server it draws on is there for it alone, with no kiosk on it. It then treats that screen as one it draws on itself: it stays on it, shows black after the countdown, and turns the picture itself. The plugin says so only for an X server it brought up for glass-evo; under a kiosk's X server nothing changes.
+
