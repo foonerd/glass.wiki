@@ -21,6 +21,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | Route | Answer |
 | --- | --- |
 | `GET /api/status` | The Status tab's data, below. |
+| `GET /api/diagnose` | `{ "symptoms": [...] }`: the symptoms the guided diagnosis knows: `no-meters`, `not-moving`, `restarts`, `touch`, `screen`, `artwork`, `remotes`, `slow`, `other`. |
+| `POST /api/diagnose` | `{ "symptom" }` runs the checks for it and answers `{ "symptom", "found": bool, "findings": [{ "check", "kind": "cause" \| "note" \| "ok", "key", "with": {...}, "go" }] }`, likely causes first: `key` names the string (`MANAGER_<key>` in the strings), `with` the values it fills in, `go` the Manager's tab where it is set or null. 400 `bad-symptom` for one it does not know. |
 
 ```json
 {

@@ -1,10 +1,14 @@
 # Troubleshooting
 
-Start at the [[Manager]]'s Status tab: it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. The System tab's Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
+Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wrong and runs the checks the Manager can run itself: is the player playing, is the display on the screen and did it die, does the audio tap head the sound path and is what plays measured, are the controls on and is there a panel to touch, whose is the screen and is it turned as the panel suggests, are remote displays served and receiving, did the display lower its frame rate. It lists the likely causes first, then what is worth knowing, then what it checked and found right, each with a button to the tab where it is set; most of this page is those checks in words.
+
+<p align="center"><img src="images/status-find-a-problem.png" width="720" alt="Find a problem on the Status tab: the findings for a symptom"></p>
+
+The sheet below it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. The System tab's Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
-When asking for help, post the Status tab: "Copy as text" puts the whole sheet on the clipboard, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
+When asking for help, post the Status tab: "Copy as text" puts the whole sheet on the clipboard, with the findings of a diagnosis when one was run, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
 
 ## Installing
 
