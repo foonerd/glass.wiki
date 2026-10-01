@@ -83,6 +83,10 @@ Fixed in 0.7.91. With the log level below Info, the Manager could not tell which
 
 Fixed in 0.7.88. Volumio names a track inside a cue sheet in its own way, and Glass took it for a stream with no folder, so back.jpg and the other pictures a theme reads from the album's folder never showed for CUE + FLAC or CUE + APE albums, while single files worked. The sheet's folder is the track's now, on the player's screen and on remote displays alike.
 
+## A letter of a title is a grey smear
+
+Fixed in 0.7.96. A letter drawn as a grey block with a faint shape in it, the w of "The Show Must Go On" in a theme's bold title for one, was a fault of the text rasteriser for a glyph standing at an exact quarter or half of a pixel; rare, and the same wherever the theme was drawn. Upgrade from the System tab.
+
 ## Records, reels, the tonearm, text
 
 | Symptom | Look at |
@@ -157,7 +161,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **The kiosk did not come back after turning its plugin on.** Before 0.7.83 the display could hold the screen while the kiosk's X server tried to start. Since 0.7.83 the display steps aside within two seconds and starts the kiosk again if it failed in between.
 - **Touches land in the wrong place, or on the wrong side.** The panel's touch frame is not the picture's. On the Screen tab, under Touch, try the swap and mirror switches first; if the touches are off in a way those do not fix, calibrate on the screen: five targets, one touch each, and the display keeps the map.
 - **The screen showed the console when the player stopped.** Fixed in 0.7.79: with the display drawing through KMS/DRM the screen is Glass's alone, so the display stays on it, black after the countdown, and comes back by itself if it is ever gone.
-- **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first frames, so it can be looked at from a terminal.
+- **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first thirty frames, so it can be looked at from a terminal; `GLASS_GRAB_AFTER=240` waits that many frames instead.
 
 ## Upgrades
 
