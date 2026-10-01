@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wrong and runs the checks the Manager can run itself: is the player playing, is the display on the screen and did it die, does the audio tap head the sound path and is what plays measured, are the controls on and is there a panel to touch, whose is the screen and is it turned as the panel suggests, are remote displays served and receiving, did the display lower its frame rate. It lists the likely causes first, then what is worth knowing, then what it checked and found right, each with a button to the tab where it is set; most of this page is those checks in words.
+Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wrong and runs the checks the Manager can run itself: is the player playing, is the display on the screen and did it die, does the audio tap head the sound path and is what plays measured, are the controls on and is there a panel to touch, whose is the screen and is it turned as the panel suggests, are remote displays served and receiving, did the display lower its frame rate. It lists the likely causes first, then what is worth knowing, then what it checked and found right, each with a button to the tab where it is set; most of this page is those checks in words. When that does not settle it, **Make a report** under the findings captures the problem and builds the report to post; [Reporting a problem](#reporting-a-problem) has the steps.
 
 <p align="center"><img src="images/status-find-a-problem.png" width="720" alt="Find a problem on the Status tab: the findings for a symptom"></p>
 
@@ -8,7 +8,7 @@ The sheet below it says whether the display is up, which theme is on show, wheth
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
-When asking for help, post the Status tab: "Copy as text" puts the whole sheet on the clipboard, with the findings of a diagnosis when one was run, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
+When asking for help, make a report there. For a quick question the sheet alone will do: "Copy as text" puts the whole sheet on the clipboard, with the findings of a diagnosis when one was run, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
 
 ## Installing
 
@@ -173,11 +173,15 @@ Restore a backup from the Backups tab, or remove the plugin and install it again
 
 ## Reporting a problem
 
-Post the Manager's Status tab: "Copy as text" puts the whole sheet on the clipboard, or a screenshot of the tab. It carries the versions, the screen (what draws on it, the kiosk, the panels and the inputs), the audio path, the theme, the settings that matter and the last warnings from the journal. The addresses stay hidden unless "Reveal addresses" is pressed; reveal them only for a question about reaching the player.
+**Make a report** on the Status tab, under Find a problem's findings, builds the report for you, whatever the checks said:
 
-Open an issue at [foonerd/glass](https://github.com/foonerd/glass/issues) with:
+1. **Start.** Glass logs in full from here, and the display starts again so its own lines are full too. The log level goes back by itself: when the report is made, on Cancel, after ten minutes, and after a restart of the player in between, which is a fair way to reproduce a problem that shows at start.
+2. **Reproduce.** Do what goes wrong. When it has happened, say in a line what you did and what you saw, and press the button.
+3. **The system log.** The player's system log is sent to Volumio's log server through Volumio's own submitter, the one the player's dev page uses: the kernel's and the player's journal, with Glass's lines of those minutes in it, the configuration and the network details, passwords left out. Its link joins the report.
+4. **The report.** Your words, the minutes it was reproduced in by the player's clock, the log's link, what the checks found, and the status sheet.
 
-1. The Glass version and the player (a Raspberry Pi model or a PC), from the Status tab.
-2. The theme and meter on show.
-3. What you did and what you saw.
-4. The log lines around the moment, from the [[Logging]] page's command.
+<p align="center"><img src="images/status-report.png" width="720" alt="The report: the user's words, the window, the system log's link, the findings and the sheet"></p>
+
+Hand it over one of two ways. **Open a GitHub issue** at [foonerd/glass](https://github.com/foonerd/glass/issues) for a defect: the issue opens with the report in it, and the report is on the clipboard too. **Copy for the forum** for a question or anything else, and paste it into a post on the community forum.
+
+On a player with no way out to the internet the log cannot be sent: the report says so, and **Download the system log** gives the file to attach. The addresses in the status sheet stay hidden unless "Reveal addresses" is pressed; the system log itself carries the player's network details, as every Volumio log does.

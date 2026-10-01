@@ -23,6 +23,11 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `GET /api/status` | The Status tab's data, below. |
 | `GET /api/diagnose` | `{ "symptoms": [...] }`: the symptoms the guided diagnosis knows: `no-meters`, `not-moving`, `restarts`, `touch`, `screen`, `artwork`, `remotes`, `slow`, `other`. |
 | `POST /api/diagnose` | `{ "symptom" }` runs the checks for it and answers `{ "symptom", "found": bool, "findings": [{ "check", "kind": "cause" \| "note" \| "ok", "key", "with": {...}, "go" }] }`, likely causes first: `key` names the string (`MANAGER_<key>` in the strings), `with` the values it fills in, `go` the Manager's tab where it is set or null. 400 `bad-symptom` for one it does not know. |
+| `GET /api/diagnose/capture` | Where a report's capture stands: `{ "state": "idle" }`, or `{ "state": "capturing" \| "sending", "symptom", "startedAt", "until", "from", "to" }`, the times in milliseconds and as the journal writes them by the player's clock. |
+| `POST /api/diagnose/capture` | `{ "symptom" }` starts a capture: the checks are run and kept, the log level is raised to verbose, the display starts again, and the level goes back by itself after ten minutes. 409 `capturing` while one is under way. |
+| `POST /api/diagnose/capture/finish` | `{ "text" }` ends it: the player's system log is sent through Volumio's submitter, the level goes back, and the report's parts come back: `{ "symptom", "startedAt", "endedAt", "from", "to", "text", "diagnosis", "log": { "link" } }`, or `"log": { "error": "not-sent" \| "no-reply", "said", "kept": bool }` when the log could not be sent, `kept` saying the file stayed on the player. 409 `not-capturing`. |
+| `POST /api/diagnose/capture/cancel` | Ends a capture with no report; the level goes back. |
+| `GET /api/diagnose/log` | The system log Volumio's submitter kept on the player when it could not send it, as a download; 404 `no-log` when there is none. |
 
 ```json
 {
