@@ -18,7 +18,21 @@ The theme on show and the meter the player's own display shows, following both a
 
 A tap or a drag on a theme's controls acts on the player as on its own screen: play, pause, stop, next, previous, mute, shuffle, repeat, the volume bar, the progress bar, and the buttons a theme draws of its own. Whether the controls act follows the player's own setting, "Interactive controls" on the settings page and the Manager's System tab; the [[Meters-Reference]] has the theme's keys. A tap elsewhere does nothing.
 
-With [glass-evo](https://github.com/foonerd/glass-evo) on the player (0.1.14 or later, Glass 0.8.10 or later) Anymote can show more than the theme: glass-evo's face over it, as the player's own screen has it. The clock and the date stand when the player stands still, a touch brings the bar of controls and its sheet, the look and the sizes are the ones chosen for the player, and a touch on a button acts on the player. It is drawn by glass-evo's own code, compiled for the browser, so the page and the screen cannot differ. The Manager's Screen tab says what Anymote and the Face tab show: what the player's screen shows (the face while glass-evo holds the screen, the theme alone under the kiosk), the Glass interface always (a tablet on Anymote is then a Glass interface by itself, whatever the player's own screen does), or the theme alone.
+Anymote is Glass's picture, not a copy of the player's screen: what a kiosk shows on that screen, Volumio's interface or the Now Playing plugin's screen, does not appear here.
+
+## With glass-evo: the Glass interface in a browser
+
+With [glass-evo](https://github.com/foonerd/glass-evo/wiki) on the player (0.1.14 or later, Glass 0.8.10 or later) Anymote and the Face tab can show more than the theme: glass-evo's face over it, as the player's own screen has it once the screen is handed to glass-evo. While the player stands still the clock and the date stand, with the bar of controls under them; while it plays a touch brings the bar, which leaves again by itself, and More opens its sheet with repeat, random and mute. The look and the sizes are the ones chosen for the player, a touch on a button acts on the player, and the clock tells the time of the device the browser runs on. It is drawn by glass-evo's own code, compiled for the browser, so the page and the screen cannot differ.
+
+Whether the pages carry the face is a setting on the Manager's Screen tab, **The Face tab and Anymote show**:
+
+| Choice | While glass-evo owns the player's screen | While the kiosk owns it |
+| --- | --- | --- |
+| **what the player's screen shows** (as it comes) | the theme with the face over it | the theme alone |
+| **the Glass interface, always** | the theme with the face over it | the theme with the face over it |
+| **the theme alone** | the theme alone | the theme alone |
+
+On a player whose screen stays with the kiosk, the first and the third choice show the same thing, the theme alone; "the Glass interface, always" is the one that makes a tablet on Anymote a Glass interface by itself. Without glass-evo, or with one older than 0.1.14, the setting is not shown and Anymote shows the theme alone. The [[Screen]] page has the setting [in full](Screen#the-face-tab-and-anymote-show).
 
 ## Full screen
 
@@ -43,7 +57,7 @@ The page speaks to the player over plain HTTP, and browsers allow a page to keep
 
 ## Anymote or a remote display
 
-A remote display ([[Remotes]]) is Glass itself running on the machine: full screen from its own start, its own settings page, a theme of its own if wanted, a service that starts with the machine, and the Windows and Android builds. Anymote is the face in a browser: nothing to install, any device, the player's theme only, and a tap on the page or a kiosk launch for the full screen. A machine that will live as a display wants the remote; anything that happens to be at hand wants Anymote.
+A remote display ([[Remotes]]) is Glass itself running on the machine: full screen from its own start, its own settings page, a theme of its own if wanted, a service that starts with the machine, and the Windows and Android builds. Anymote is the face in a browser: nothing to install, any device, the player's theme only, and a tap on the page or a kiosk launch for the full screen. A machine that will live as a display wants the remote; anything that happens to be at hand wants Anymote. The Glass interface is on both: in Anymote by the setting above, on a remote as the bundle from glass-evo's releases, which the [[Remotes]] page describes.
 
 ## Under the hood
 

@@ -1,6 +1,16 @@
 # Screen
 
-The Screen tab of the [[Manager]] is where the player's screen is set: what the display draws on, whose the screen is, and the settings the display reads, with what Glass suggests for them. What the player has for a screen is described on the Status tab, in its Screen section, a button away from here. It matters most on a screen with no X server, where Glass draws through the kernel's KMS/DRM directly and turns the picture itself; under X the server does the turning and the tab says so.
+The Screen tab of the [[Manager]] is where the player's screen is set: what the display draws on, whose the screen is, and the settings the display reads, with what Glass suggests for them. Where [glass-evo](https://github.com/foonerd/glass-evo/wiki) is installed, the Glass interface, the same tab hands the screen to it and back, sets how it looks, and says what the Face tab and Anymote show. What the player has for a screen is described on the Status tab, in its Screen section, a button away from here.
+
+| On this page | |
+| --- | --- |
+| [What the player has](#what-the-player-has) | What the Manager reads of the screen, and what it suggests. |
+| [Whose the screen is](#whose-the-screen-is) | The kiosk's or Glass's, by fact. |
+| [The settings](#the-settings) | Rotation and pointer, on a screen that is Glass's. |
+| [Touch](#touch) | The mapping from the panel to the picture, and calibration. |
+| [A screen with no kiosk](#a-screen-with-no-kiosk) | What the display does when the screen is its own. |
+| [With glass-evo](#with-glass-evo) | The screen's owner, the face size, the look. |
+| [The Face tab and Anymote show](#the-face-tab-and-anymote-show) | What each of the three choices means. |
 
 ## What the player has
 
@@ -19,22 +29,32 @@ When the Status tab opens the Manager reads the kernel and the system and says w
 
 From what it found the Manager suggests a rotation and a pointer, beside the controls on the Screen tab: a portrait panel suggests the angle the Touch Display plugin has on file, or 270 when it has none, the way the common panels are mounted; a mouse suggests the pointer shown, a touch panel alone suggests it hidden.
 
+## Whose the screen is
+
+The screen is drawn by fact, never by choice. The kiosk, the Touch Display plugin's browser or the one an image ships, is the player's interface on the screen, at times the only way into the player, and Glass never takes it away by itself. The plugin reads the fact at every start and then every two seconds while the display draws on the screen itself, every five otherwise: an X server up, the kiosk unit running, starting or enabled at boot, the Touch Display or the Display Configuration plugin running or starting (its enabled flag alone counts only in the first two minutes after Glass starts, when plugins come up one after another at boot), a panel connected.
+
+| The fact | The screen is | The display |
+| --- | --- | --- |
+| A kiosk runs, is on its way, or is enabled | the kiosk's | draws on the kiosk's X server as a screensaver over it, and leaves once the music has stopped and the persist time has passed. The tab shows no screen controls. |
+| No kiosk at all, no X server, a panel connected | Glass's | draws on the screen itself through the kernel's KMS/DRM, stays on it, and turns the picture itself. The controls below apply. |
+| The screen was handed to glass-evo on an x86 player | Glass's, through an X server brought up for it | draws on that X server, alone on it, stays on it and turns the picture itself. The controls below apply. |
+
+The moment a kiosk comes back, the display steps aside, and starts the kiosk again if it failed against the display in between.
+
+The tab says it in plain words at the top: what the display draws on now, as it reported when it opened the screen, or what it will draw on when it starts; and whether the screen is Glass's or the kiosk's. The facts behind that, the kiosk service, the X server, the two plugins, are on the Status sheet.
+
 ## The settings
-
-The screen is drawn by fact, never by choice. The kiosk, the Touch Display plugin's browser or the one an image ships, is the player's interface on the screen, at times the only way into the player, and Glass never takes it away. The plugin reads the fact at every start and every two seconds: an X server up, the kiosk unit running, starting or enabled at boot, the Touch Display or the Display Configuration plugin running or starting (its enabled flag alone counts only in the first two minutes after Glass starts, when plugins come up one after another at boot), a panel connected. While the kiosk runs or is on its way, Glass draws on X as a screensaver over it, and the tab shows no screen controls. Only when no kiosk uses the screen at all is the screen Glass's: the display draws on it through KMS/DRM, stays on it, and the controls below apply. The moment the kiosk comes back, the display steps aside, and starts the kiosk again if it failed against the display in between.
-
-The tab says it in plain words at the top of the settings: what the display draws on now, as it reported when it opened the screen, or what it will draw on when it starts; and whether the screen is Glass's or the kiosk's. The facts behind that, the kiosk service, the X server, the two plugins, are on the Status sheet.
-
-<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab: what the display draws on and whose the screen is"></p>
 
 | Setting | Values | What it does |
 | --- | --- | --- |
-| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no X server turns; the same angle the Touch Display plugin uses. Shown when the screen is Glass's. |
+| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no kiosk turns; the same angle the Touch Display plugin uses. Shown when the screen is Glass's. |
 | Pointer | Auto, Shown, Hidden | Whether the pointer is drawn on the player's window. Auto shows it with a mouse and hides it with a touch panel alone, resolved from what the player has at every save and at every start. Shown when the screen is Glass's. |
 
 The display starts again with a change.
 
-The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `screen.pointer` (the choice) and `screen.pointer.shown` (what the plugin resolved). The [[Manager-API]] page has the routes.
+Rotation, pointer and touch are not on the tab while the kiosk is the player's interface: the Touch Display plugin or the Display Configuration plugin running or starting, the kiosk unit running or enabled at boot, an X server of the kiosk's up, or no panel connected. The kiosk's own settings turn its screen there.
+
+The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `screen.pointer` (the choice) and `screen.pointer.shown` (what the plugin resolved); with glass-evo, `face.size` and the `face.<name>` keys the look panel writes. The [[Manager-API]] page has the routes.
 
 ## Touch
 
@@ -44,36 +64,75 @@ How a finger's place on the panel becomes a place on the picture, set on the sam
 - **Swap or mirror**: for a panel whose touch frame is swapped or mirrored against the picture, three switches, applied in that order: swap the axes, mirror left and right, mirror top and bottom.
 - **Calibrated**: for a panel that reports something else. **Calibrate on the screen** puts five targets on the player's screen, one after another, the four corners and the centre; touch the centre of each once. The display reads where the finger really was, computes the map that puts each touch on its target with the least error, keeps it, and uses it from that moment. The tab says when it is done and the worst error left in pixels, or why it could not fit: touches that do not fit one map, or none arriving within a minute and a half. Only touches made while the targets are on the screen count, and a map whose worst miss is more than a twentieth of the screen's diagonal is refused, the error shown and the mapping in force kept: calibrate again, touching the centre of each target.
 
-Behind all three is one 3x3 matrix in the display's configuration, `touch.matrix`, applied to a finger's share of the panel before the rotation of the screen, so calibrate in the orientation you use. `touch.mapping` names which of the three is in force, `touch.swap`, `touch.flip.x` and `touch.flip.y` the switches, and `touch.calibrated` the matrix the wizard found, kept even while another mapping is chosen.
+Behind all three is one matrix of six numbers in the display's configuration, `touch.matrix` (`a,b,c,d,e,f`, the two rows of an affine map), applied to a finger's share of the panel before the rotation of the screen, so calibrate in the orientation you use. `touch.mapping` names which of the three is in force, `touch.swap`, `touch.flip.x` and `touch.flip.y` the switches, and `touch.calibrated` the matrix the wizard found, kept even while another mapping is chosen.
 
 ## A screen with no kiosk
 
-On a player with a panel and no kiosk at all, no Touch Display plugin, no kiosk unit from the image, the screen is Glass's: the display draws on it through KMS/DRM, no X server involved, which on a Raspberry Pi 5 with the same theme and music means about 300 MB less in use than the same player with the kiosk, and the display's own cost unchanged. The picture is drawn in the panel's own orientation and turned by the rotation; touch is turned the same way. `GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
+On a player with a panel and no kiosk at all, no Touch Display plugin, no kiosk unit from the image, the screen is Glass's: the display draws on it through KMS/DRM, no X server involved, which on a Raspberry Pi 5 with the same theme and music means about 300 MB less in use than the same player with the kiosk, and the display's own cost unchanged. The picture is drawn in the panel's own orientation and turned by the rotation; touch is turned the same way.
 
-When the screen is Glass's, the display never leaves it: after a stop or a pause it shows the persist countdown as before and then black, not the console, and it stays on the screen with the player stopped, so the screen is never empty; a touch outside a control does nothing there, where under a kiosk it would end the screensaver. The display is started with the plugin and started again whenever it is found gone, and steps aside the moment a kiosk wants the screen.
+When the screen is Glass's, the display never leaves it:
 
-The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM refused; nothing shown; touches landing in the wrong place.
+- **After a stop or a pause** it stays: the persist time passes as it is set on the settings page, with its countdown where that is chosen, and then the theme stands still on the screen, its meters at rest, until the player plays again. The console never shows.
+- **A touch outside a control does nothing**, where under a kiosk it would end the screensaver.
+- **A player standing still is drawn fifteen times a second** (from 0.8.2): three seconds after the player last played or the screen was last touched the display slows down, and it is back at its full rate with the next touch or the next note.
+- **The display is started with the plugin** and started again whenever it is found gone. A display that dies as it starts is tried again after a wait that doubles each time, up to a minute (from 0.8.17), so a screen it cannot open does not fill the player's log.
+- **It steps aside** the moment a kiosk wants the screen.
+
+Drawing on the screen itself needs three libraries: SDL2, EGL and OpenGL. A player with a kiosk has them through its X server; a player without one may not. The plugin's installer brings what is missing (from 0.8.16), which needs the player on the internet when Glass is installed, and says so when it could not.
+
+`GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
 
 ## With glass-evo
 
-[glass-evo](https://github.com/foonerd/glass-evo) is the Glass interface for the player's own screen: Glass's display with a face of controls over it, in the kiosk's place. From 0.7.97 the plugin carries its side of it, and on a player that has the glass-evo component the Screen tab shows three more things; on a player without it nothing of this shows and the kiosk stays the interface.
+[glass-evo](https://github.com/foonerd/glass-evo) is the Glass interface for the player's own screen: Glass's display with a face over it, a bar of controls, a clock and a date, in the kiosk's place. It is a preview, got on the Manager's System tab (from 0.8.0), and nothing changes on the screen until the screen is handed to it here. On a player without it nothing of this section shows, and the kiosk stays the interface.
 
-- **The screen's owner**: the kiosk, or glass-evo. Handing the screen to glass-evo turns the kiosk and the plugins that run one off and records each change; giving it back restores exactly what was changed. Each asks once before it goes.
-- **Face size**: normal, large for a hand at arm's length, car for a glance while driving.
-- **How the screen looks**: a row of looks to choose from, a likeness of the screen, and the adjustments a section for each part. A size set here, of the clock, the date or the buttons, is drawn as set (from glass-evo 0.1.13): a clock can fill the screen and run over its edges, and the likeness shows it. From 0.8.12 with glass-evo 0.1.15 the clock has a face: in type, in 7 or 16 segments, a flip clock, or a dial with hands (station, numbers, Roman numerals, marks only), each with its own colours behind "More", and the likeness shows it drawn by glass-evo itself. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
-- **What the Face tab and Anymote show** (from 0.8.10, with a glass-evo that carries its face for a browser, 0.1.14 or later): what the player's screen shows, the Glass interface always, or the theme alone. An open page follows the choice at once.
+<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab with glass-evo on the screen: the owner, the face size, what the Face tab and Anymote show, rotation and pointer"></p>
 
-The status sheet's Screen section names the owner and what the last take changed.
+With glass-evo installed the tab shows four more things:
 
-On a screen that is the display's own, a player standing still is drawn fifteen times a second (from 0.8.2): three seconds after the player last played or the screen was last touched the display slows down, and it is back at its full rate with the next touch or the next note. A clock that says the same and a bar nobody touches are not sent to the screen again at all.
+- **The screen's owner**: the kiosk, or glass-evo. **Use glass-evo on the screen** hands the screen over; **Give the screen back to the kiosk** restores exactly what the take changed. Each asks once before it goes.
+- **Face size**: Normal, Large (for a hand at arm's length) or Car (for a glance while driving). It scales every piece of the face together.
+- **The Face tab and Anymote show**: whether the browser views carry glass-evo's face. It has [a section of its own](#the-face-tab-and-anymote-show) below.
+- **How the screen looks**: a row of looks to choose from, a likeness of the screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons. The clock has a face (from 0.8.12 with glass-evo 0.1.15): in type, in 7 or 16 segments, a flip clock, or a dial with hands (Station, Numbers, Roman numerals, Marks only), each with its own colours behind "More"; the likeness shows it drawn by glass-evo itself. A size set here for the clock or the date is drawn as set (from glass-evo 0.1.13), from half to four times the look's own: a clock can fill the screen and run over its edges. The buttons go from half to two and a half times, and their bar never takes more than a third of the screen. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
 
-From 0.8.0 the component is got on the Manager's System tab, and three things hold on every take:
+The owner's lines and "The Face tab and Anymote show" are there wherever the component is. Face size and the look are shown where glass-evo has a binary for this player and the screen is its own or one it could hold. Where it could hold none, the tab says "This player has no screen glass-evo can draw on by itself" and offers no take.
 
+### What a take does
+
+- **What is turned off, and recorded.** The plugins that bring a kiosk, where they are installed and on: Now Playing, Touch Display and Display Configuration, each through the player's own plugin manager. Then the units behind the kiosk: `volumio-kiosk` and `getty@tty1`, the console that would show through an empty screen. Every change is recorded with what it was before, the tab lists what the take turned off, and giving the screen back restores each, in reverse order, where it is still as the take left it.
 - **How the screen is held.** On a Raspberry Pi glass-evo draws on the screen itself, with no X server at all. On x86 the picture may reach the screen through X alone, the graphics card having no kernel driver, so there the kiosk and its browser are stopped and a plain X server is brought up in their place, with glass-evo as its only client; the way back stops it before the kiosk starts its own. The Screen tab says which it is.
 - **No take where there is nothing to draw on.** A player with neither a screen the kernel drives nor an X server is told so, and nothing is turned off.
 - **The screen goes back by itself.** While glass-evo owns the screen the kiosk is off, so the screen returns to the kiosk without being asked where glass-evo cannot hold it: it failed to start three times in a row, its component is gone, or Glass was turned off or removed. An upgrade of Glass keeps the screen. The Screen tab says why it went back.
+- **glass-evo is not removed while it owns the screen.** The System tab's Remove says so: give the screen back first.
+
+While glass-evo holds the screen the display behaves as on [a screen with no kiosk](#a-screen-with-no-kiosk): it never leaves, and when the player stands still the theme stands with glass-evo's clock, date and bar over it. A clock that says the same and a bar nobody touches are not sent to the screen again at all.
+
+Glass and glass-evo each name the least of the other they work with: Glass 0.8.24 works with glass-evo 0.1.13 or later, and the Manager keeps to it on every install and upgrade. The status sheet's Screen section names the owner and what the last take changed.
 
 glass-evo is a preview: verified on a Raspberry Pi 5 with a DSI screen and the Touch Display plugin, and on an x86 player; other screens are untried. The way back is on this tab, from any browser.
 
-From 0.7.99 the display can be told, by `GLASS_SCREEN_OURS=1` in its environment, that the X server it draws on is there for it alone, with no kiosk on it. It then treats that screen as one it draws on itself: it stays on it, shows black after the countdown, and turns the picture itself. The plugin says so only for an X server it brought up for glass-evo; under a kiosk's X server nothing changes.
+## The Face tab and Anymote show
 
+The Manager's Face tab and [[Anymote]] are Glass's picture in a browser: the theme the player has on show, with its meters, drawn in the page by Glass's own engine. They are not a copy of the player's screen. What a kiosk shows on that screen, Volumio's interface or the Now Playing plugin's screen, never appears in them, whatever this setting says.
+
+The setting decides one thing: whether glass-evo's face, its clock, its date and its bar of controls, is drawn over the theme in those pages.
+
+| Choice | While glass-evo owns the player's screen | While the kiosk owns it |
+| --- | --- | --- |
+| **what the player's screen shows** (as it comes) | the theme with the face over it | the theme alone |
+| **the Glass interface, always** | the theme with the face over it | the theme with the face over it |
+| **the theme alone** | the theme alone | the theme alone |
+
+- **what the player's screen shows** follows the owner of the player's screen, as the tab names it above. Once the screen is handed to glass-evo, the pages carry the face as the screen does. While the kiosk owns the screen, Glass's display there is the theme with no face, so the pages show the theme alone. On a player whose screen stays with the kiosk, this choice and "the theme alone" therefore show the same thing; they differ from the moment the screen is handed to glass-evo.
+- **the Glass interface, always** puts the face in the browser whoever owns the player's screen. A phone or a tablet on Anymote is then a Glass interface by itself, with the player's own screen left to the kiosk.
+- **the theme alone** keeps the face out of the browser, also while glass-evo owns the player's screen.
+
+The line under the choice says which of the two the pages carry now. The choice is saved as it is made; an open page follows a change of it at once, and a change of the screen's owner within a few seconds.
+
+With the face, a page shows what glass-evo shows on a screen: while the player stands still, the clock and the date with the bar of controls under them; while it plays, the theme alone until a touch or a click brings the bar, which leaves again by itself. The look and the sizes are the ones chosen for the player, a touch on a button acts on the player, and the clock tells the time of the device the browser runs on. It is drawn by glass-evo's own code, compiled for the browser.
+
+The row is on the tab from Glass 0.8.10, where a glass-evo that carries its face for a browser is installed, 0.1.14 or later. Without one the row is not shown and the pages show the theme alone. It does not depend on the player's own screen: a player whose screen glass-evo cannot hold still has the choice.
+
+## When something is wrong
+
+The [[Troubleshooting]] page has the cases: a portrait, cropped picture; no rotation, pointer or touch controls on the tab; nothing shown on a screen with no kiosk; touches landing in the wrong place; and glass-evo's.

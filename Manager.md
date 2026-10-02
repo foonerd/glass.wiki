@@ -86,7 +86,7 @@ With glass-evo installed (the System tab gets it):
 
 - **Who owns the screen**, the kiosk or glass-evo, with the button that hands it over, **Use glass-evo on the screen**, or back, **Give the screen back to the kiosk**; each asks first.
 - **Face size**: Normal, Large (for a hand at arm's length) or Car (for a glance while driving), kept as chosen.
-- **The Face tab and Anymote show**: what the browser views carry, kept as chosen, and followed at once by a page that is open. The line under it says what the pages carry now.
+- **The Face tab and Anymote show**: whether the browser views carry glass-evo's clock and controls over the theme, kept as chosen, and followed at once by a page that is open. The line under it says what the pages carry now. The views are Glass's picture, never a copy of the player's screen: a kiosk's own pages do not appear in them.
 
 | Choice | While glass-evo owns the player's screen | While the kiosk owns it |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ With glass-evo installed (the System tab gets it):
 | the Glass interface, always | the theme with the clock and controls | the theme with the clock and controls |
 | the theme alone | the theme alone | the theme alone |
 
-  The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone.
+  Under a kiosk the first and the third choice show the same; they differ once the screen is handed to glass-evo. The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone. The [[Screen]] page has it [in full](Screen#the-face-tab-and-anymote-show).
 - **How the screen looks**: a row of looks to choose from, a likeness of the player's screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons, with **Save** and **Put everything back**. The glass-evo wiki's Face-Themes page has it.
 
 On a screen that is Glass's own, with no kiosk on it: the **rotation** and the **pointer**, with what the player's hardware suggests beside them, and **Touch**, the mapping from the panel to the picture (as the panel reports, swapped or mirrored, or calibrated) with **Calibrate on the screen**.
