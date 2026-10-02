@@ -156,7 +156,7 @@ A job:
 | `tailor` | `queued`, `cutting`, `unpacking`, `rendering`, then `done` or `failed`; `folders` names the copy and its twin. |
 | `package` | `queued`, `packaging`, then `done` or `failed`; `progress` counts the meters shown of the theme's count, `settle` is the seconds a meter, and `file` the zip's path on the player when done. |
 
-`error` on a failed job is `{ "error": "<code>", "message": "..." }`: `checksum`, `size`, `bad-theme`, `units-differ`, `network`, and the like. Installs, uploads and upgrades run one at a time; a job waits in `queued` for its turn.
+`error` on a failed job is `{ "error": "<code>", "message": "..." }`: `checksum`, `size`, `bad-theme`, `units-differ`, `network`, and the like. A download reports `network` only after it has been made again three times (from Glass 0.8.13); each new attempt is a line in the player's log. Installs, uploads and upgrades run one at a time; a job waits in `queued` for its turn.
 
 ## Artwork
 
