@@ -64,6 +64,8 @@ The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM
 
 The status sheet's Screen section names the owner and what the last take changed.
 
+On a screen that is the display's own, a player standing still is drawn fifteen times a second (from 0.8.2): three seconds after the player last played or the screen was last touched the display slows down, and it is back at its full rate with the next touch or the next note. A clock that says the same and a bar nobody touches are not sent to the screen again at all.
+
 From 0.8.0 the component is got on the Manager's System tab, and three things hold on every take:
 
 - **How the screen is held.** On a Raspberry Pi glass-evo draws on the screen itself, with no X server at all. On x86 the picture may reach the screen through X alone, the graphics card having no kernel driver, so there the kiosk and its browser are stopped and a plain X server is brought up in their place, with glass-evo as its only client; the way back stops it before the kiosk starts its own. The Screen tab says which it is.

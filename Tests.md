@@ -46,3 +46,17 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 `--settle` covers the fade in, the level ramp, the album art fetch and the fanart answer; make it longer for themes that fetch art over the network on a slow link. Snapshots are the frame as rendered, alpha included, at the theme's size. Copy them off the device with `scp` (quote names with spaces) or look at them in the browser through the player's own file share.
 
 The fade lock `glass_fade_lock` in the temp directory is shared by every display on the machine: two starts within a fade's time plus a second show no second fade, which is expected.
+
+## The builder image
+
+CI and the release run the check, the cross builds and the Windows build in one image, `ghcr.io/foonerd/glass-builder`: Ubuntu 24.04 with the cross compilers, MinGW-w64, the libraries the host build links against, Node, PowerShell and the Rust toolchain `rust-toolchain.toml` names. It is described by `scripts/builder/Dockerfile`, pushed by the `builder` workflow when that file or the toolchain changes, and named in `ci.yml` and `release.yml` by its digest, so a build installs no system package while it runs. glass-evo builds in the same image.
+
+The same image runs every script on a machine that has Docker and none of the compilers:
+
+```sh
+docker build -t glass-builder -f scripts/builder/Dockerfile .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/glass" -w /glass glass-builder scripts/check.sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/glass" -w /glass glass-builder scripts/ship.sh
+```
+
+A release is five jobs: the check, the Linux builds with the plugin zip and the remotes' archives, the Windows build and the Android app side by side, then one job that signs the Windows files and publishes. It refuses a tag that does not name the workspace's version, and run by hand (`workflow_dispatch`) it builds everything and publishes nothing.

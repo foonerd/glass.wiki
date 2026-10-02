@@ -146,6 +146,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 - **The Face or Anymote stood still after the player stopped.** From 0.7.76 they show what the player's screen shows: the persist countdown after a stop or a pause, and then a banner saying the player is stopped or paused and the display has left the screen, until the player plays again. Before, the page kept the last picture with no word.
 - **The Face showed a track as just begun after a reload.** Fixed in 0.7.75: a page or a display that attaches mid-track now starts at the player's position.
+- **A waterfall fills with green when the player stops or pauses.** Before 0.8.3, in a look laid out for two channels that names only `palette.left` and `palette.right`: silence was taken for a one-channel analyser, and the silent rows were written across both sides in the one-channel palette's lowest colour. Upgrade Glass, and glass-evo to 0.1.12 for the player's own screen.
 
 | Symptom | Look at |
 | --- | --- |
@@ -172,6 +173,8 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **"This player has no screen glass-evo can draw on by itself."** The player has neither a screen the kernel drives nor an X server installed. The kiosk stays the interface there.
 - **The pointer on x86 is a cross.** Before 0.8.0's own X server set an arrow, the server's default showed. Give the screen back and hand it over again.
 - **On x86 the theme is cut off or stands small under glass-evo, and "fit the theme to the screen" does nothing.** 0.8.0 only, fixed in 0.8.1: the X server brought up for glass-evo ran no window manager, so the window kept the theme's size. Upgrade, then give the screen back and hand it over again.
+- **The clock flashes and the bar comes up at every change of track.** glass-evo before 0.1.11 took the moment the player says "stop" between two tracks for the player standing still. Update glass-evo on the System tab.
+- **In the look panel the clock is larger than on the screen.** Before 0.8.4 the likeness set the clock at any size asked for, while the screen sets it no wider than its margins and its glass leave and no taller than half the picture. From 0.8.4 the likeness makes the same fit: where the clock stops growing in the panel, it has reached the largest the screen shows.
 - **glass-evo is "older than this Glass works with".** Update it on the System tab; where no newer release is out yet, the tab says so.
 
 ## Upgrades
