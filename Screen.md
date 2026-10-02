@@ -60,7 +60,7 @@ The [[Troubleshooting]] page has the cases: a portrait, cropped picture; KMS/DRM
 
 - **The screen's owner**: the kiosk, or glass-evo. Handing the screen to glass-evo turns the kiosk and the plugins that run one off and records each change; giving it back restores exactly what was changed. Each asks once before it goes.
 - **Face size**: normal, large for a hand at arm's length, car for a glance while driving.
-- **How the screen looks**: a row of looks to choose from, a likeness of the screen, and the adjustments a section for each part. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
+- **How the screen looks**: a row of looks to choose from, a likeness of the screen, and the adjustments a section for each part. A size set here, of the clock, the date or the buttons, is drawn as set (from glass-evo 0.1.13): a clock can fill the screen and run over its edges, and the likeness shows it. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
 
 The status sheet's Screen section names the owner and what the last take changed.
 
