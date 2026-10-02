@@ -38,13 +38,13 @@ The folder's name is the screen size, an underscore, and a name: `1280x720_MyDec
 | --- | --- | --- |
 | Background | `bgr.filename` | The meter's face. Its size is the meter's size. Opaque where the meters are; put see-through parts in the foreground instead. |
 | Foreground | `fgr.filename` | Drawn last, above everything. Transparent where the meters and art show through. Good for glass reflections, bezels, a frame. |
-| Needle | `indicator.filename` | Transparent around the needle. Draw it pointing as it should at `start.angle`; Glass turns it to the level. Note where its pivot is. |
+| Needle | `indicator.filename` | Transparent around the needle. Draw it upright, pointing up its own axis; Glass turns it to `start.angle` at silence and on to `stop.angle` at full scale. The point it turns about lies `distance` pixels below the picture's centre. |
 | Bar | `indicator.filename` on a linear meter | The picture of the full bar; Glass shows as much of it as the level says, in `direction`. |
 | Screen | `screen.bgr` | A full screen picture behind a meter smaller than the screen. |
-| Record | `vinyl.filename` | Transparent around the disc, its centre at `vinyl.center`. |
+| Record | `vinyl.filename` | Transparent around the disc, the disc in the middle of the picture: the picture's centre is put on `vinyl.center`. |
 | Tonearm | `tonearm.filename` | Transparent around the arm, the headshell included, drawn as it lies at 0 degrees. Note the pivot's place in the picture. |
-| Reels | `reel.left.filename`, `reel.right.filename` | Transparent around the reel, the hub at `reel.<side>.center`. Spokes make the turning visible. |
-| Mask | `albumart.mask` | Alpha cuts the album art's shape: a round label, a cassette window. |
+| Reels | `reel.left.filename`, `reel.right.filename` | Transparent around the reel, the hub in the middle of the picture: the picture's centre is put on `reel.<side>.center`. Spokes make the turning visible. |
+| Mask | `albumart.mask` | Cuts the album art's shape, a round label, a cassette window: black keeps the art, white cuts it away, greys in between. The mask's transparency is not read. |
 | Preview | `preview.png` | Any size; the catalog's thumbnail. Glass draws its own previews for the Manager. |
 
 PNG with alpha for anything transparent; JPEG does for an opaque background. Draw at the screen's size: a picture larger than its box is scaled at load and costs memory for nothing.
@@ -62,32 +62,33 @@ Angles are in degrees. For needles, 0 is the needle's own upright axis; `start.a
 From the back to the front:
 
 1. The screen picture and the meter background.
-2. Artwork with `zorder = background`: folder layers and fanart.
-3. The needles or bars, and the spectrum.
-4. Reels, then the record, then album art, then the tonearm.
-5. Indicators.
-6. Texts and times.
-7. Artwork with `zorder = overlay`.
-8. The foreground picture.
+2. Reels, then the record, then album art.
+3. Artwork with `zorder = background`: folder layers, then fanart.
+4. The needles or bars, then the spectrum.
+5. Texts and times.
+6. The tonearm.
+7. Indicators and buttons, then the format's type area.
+8. Artwork with `zorder = overlay`: folder layers, then fanart.
+9. The foreground picture.
 
-Design the pictures with this in mind: a needle passes under the foreground, album art sits on the record, the arm sits on the art.
+Design the pictures with this in mind: a needle passes under the foreground, album art sits on the record, the arm sits on the art, background artwork lies over the record and the art, and texts lie under the arm.
 
 ## What kind of skin it is
 
-Glass reads the kind from the keys the section uses:
+A skin is the parts its section gives keys to, and each part stands on its own keys:
 
 | Kind | What makes it | What moves |
 | --- | --- | --- |
 | Meter | Needles or bars and the rest, nothing below | Needles or bars, scrolling text. |
-| Turntable | `vinyl.center`, any `tonearm.*` key, or `albumart.rotation = True` | The record and its label, the arm as the track plays. |
-| Cassette | `reel.left.center` or `reel.right.center` | The two reels. |
+| Turntable | A record: `vinyl.filename` and `vinyl.center`. A tonearm: `tonearm.filename`, `tonearm.pivot.screen` and `tonearm.pivot.image`, all three. Turning art: `albumart.rotation = True` with `albumart.rotation.speed` above 0. | The record and its label, the arm as the track plays. |
+| Cassette | `reel.<side>.filename` with `reel.<side>.center`, in a section without a `vinyl.center` or a tonearm | The two reels. |
 
-A skin that only means to show still album art must not set `albumart.rotation = True`, or it becomes a turntable and the art turns.
+A skin that only means to show still album art leaves `albumart.rotation` out: with `True` the art is cut round where no mask shapes it, and it turns when `albumart.rotation.speed` is above 0.
 
 ## A meter skin, step by step
 
-1. Draw `background.png` at the screen's size with the two meter faces, and `needle.png` pointing as it should at silence.
-2. Find the two needles' origins on the screen (the point each turns about) and the distance from the origin to the needle picture's pivot.
+1. Draw `background.png` at the screen's size with the two meter faces, and `needle.png` upright.
+2. Find the two needles' origins (the point each turns about, measured inside the background picture) and the distance from the origin to the centre of the needle picture.
 3. Write `meters.txt`:
 
 ```ini
@@ -108,7 +109,7 @@ meter.x = 0
 meter.y = 0
 ```
 
-4. Add what the skin shows around the meters. `config.extend = True` turns the extended keys on:
+4. Add what the skin shows around the meters. `config.extend = True` is needed for the spectrum, the playback indicators and the buttons; set it in every section, as PeppyMeter Screensaver themes do:
 
 ```ini
 config.extend = True
@@ -156,7 +157,6 @@ right.origin.x = 1100
 right.origin.y = 300
 
 vinyl.filename = vinyl.png
-vinyl.pos = 100,50
 vinyl.center = 300,250
 vinyl.direction = cw
 
@@ -176,7 +176,7 @@ tonearm.drop.duration = 1.8
 tonearm.lift.duration = 1.2
 ```
 
-The record turns at `albumart.rotation.speed` turns a minute with the album art as its label, cut round by the mask; the arm drops when playback starts, follows the track from the outer groove to the inner one, and lifts at its end. `vinyl.filename = disc.png,vinyl.png` shows a `disc.png` from the track's folder when there is one, the skin's disc otherwise.
+The record turns at `albumart.rotation.speed` turns a minute with the album art as its label, cut round by the mask; the arm drops when playback starts, follows the track from the outer groove to the inner one, and lifts at its end. `vinyl.filename = disc.png,vinyl.png` shows a `disc.png` from the track's folder when there is one, the skin's disc otherwise. A record picture that is not drawn at its size on the screen takes `vinyl.dimension = width,height` and is scaled to it.
 
 <p align="center"><img src="images/theme-turntable.png" width="640" alt="A turntable skin"></p>
 
@@ -202,10 +202,8 @@ step.width.regular = 16
 direction = left-right
 
 reel.left.filename = reel.png
-reel.left.pos = 100,150
 reel.left.center = 150,200
 reel.right.filename = reel.png
-reel.right.pos = 300,150
 reel.right.center = 350,200
 reel.rotation.speed = 2.0
 reel.direction = ccw
@@ -227,13 +225,15 @@ spectrum.name = black-white
 spectrum.size = 400,200
 ```
 
-The [[Spectrum]] page has the spectrum theme's own file: the bars of the previous engine's kind, with their colours, gradients and reflection, and the analyser (`style = bars`), with its layouts, palettes, peaks and LEDs. The catalog's `1280x720_glass_analyser` shows four analyser looks over a strip of controls, a starting point for a skin of that kind.
+The [[Spectrum]] page has the spectrum theme's own file: the bars of the previous engine's kind, with their colours, gradients and reflection, and the analyser (`style = bars`), with its layouts, palettes, peaks and LEDs. The catalog's `1280x720_glass_analyser` shows seven analyser meters over a strip of controls, a starting point for a skin of that kind.
 
 ## Adding playback indicators
 
-Volume, mute, shuffle, repeat, play state and progress. Each is a LED, a coloured shape with a glow, or a set of pictures, one per state:
+Volume, mute, shuffle, repeat, play state and progress, in a section with `config.extend = True`. Each is a LED, a coloured shape with a glow, or a set of pictures, one per state:
 
 ```ini
+config.extend = True
+
 mute.pos = 50,680
 mute.led = 16,16
 mute.led.shape = circle
@@ -297,7 +297,7 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 
 `--dev` opens a movable window at the theme's exact size with the theme and meter in its title bar, on the player's desktop or on any machine with the theme in a Glass home; without it the display takes the whole screen.
 
-4. The journal names a picture that could not be read: the [[Logging]] page has the command.
+4. A picture the display cannot read is left out, and the journal does not name it: look for the gap in the Manager's previews. A cut of the skin ([[Tailor]]) names every picture `meters.txt` asks for and the folder does not hold.
 
 ## Common mistakes
 
@@ -305,13 +305,13 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 | --- | --- |
 | A picture missing | The file name's case, and that the file sits in the skin's folder. |
 | The needle pointing the wrong way | `start.angle` and `stop.angle`, and how the needle is drawn in its picture. |
-| A record or reel turning about the wrong point | `vinyl.center` and `reel.<side>.center` are screen coordinates, not points inside the picture. |
+| A record or reel turning about the wrong point | `vinyl.center` and `reel.<side>.center` are screen coordinates, not points inside the picture; the picture's own centre is put there. |
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. 0 points right, negative turns clockwise. |
-| Album art turning when it should not | `albumart.rotation = True` makes a turntable. |
-| Text cut and not scrolling | `playinfo.<field>.maxwidth`, and the Scrolling section of the settings page. |
+| Album art turning or cut round when it should not | `albumart.rotation = True` cuts the art round where no mask shapes it, and turns it with a speed above 0. |
+| Text cut and not scrolling | The sample rate line is clipped at its `maxwidth` and does not scroll; every other field scrolls inside its box. |
 | Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. |
-| The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, high rotation quality, pictures larger than their boxes. |
+| The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, pictures larger than their boxes. |
 
 ## Sharing the skin
 
-Zip the folder (and its spectrum twin when it has one), add a `preview.png`, and open a pull request on [glass_templates](https://github.com/foonerd/glass_templates). The catalog's index is generated from the repository, and every Glass player sees the skin on its Catalog tab.
+Press **Package** on the skin's card on the Manager's Themes tab: the zip downloads in the collection's layout, the skin with its spectrum twin and a preview of its meters. Open a pull request on [glass_templates](https://github.com/foonerd/glass_templates) with it; the [[Tailor]] page has the rest. The catalog's index is generated from the repository, and every Glass player sees the skin on its Catalog tab.

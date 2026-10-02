@@ -15,7 +15,7 @@ Both halves keep the theme's shape. A 16:9 theme on a 16:10 screen gets a band o
 
 ## Fit: any theme on your screen
 
-Fit to screen is a switch on the plugin's settings page under Display, and in the Manager's Appearance tab under Display. With it on, the theme on show is scaled to the screen with its shape kept and centred; touches on the theme's controls land where they should, because the display maps them through the same scale. Meter Position beside it says where the frame goes, centred or at a position of your own, and applies to the fitted frame as to a pixel-for-pixel one, so a fitted theme can sit at the top of the screen with the band below if that is what you want.
+Fit is a switch in two places: "Fit to screen" on the plugin's settings page under Display & Activation, and "Fit the theme to the screen" in the Display panel of the Manager's Appearance tab. With it on, the theme on show is scaled to the screen with its shape kept and centred; touches on the theme's controls land where they should, because the display maps them through the same scale. Meter Position beside it says where the frame goes, centred or at a position of your own, and applies to the fitted frame as to a pixel-for-pixel one, so a fitted theme can sit at the top of the screen with the band below if that is what you want.
 
 Before and after, a 3840x2160 theme on a 1280x720 player. Left, Fit off: the theme is drawn at its own size, and the screen is a window onto the middle of it. Right, Fit on: the whole theme, scaled to the screen.
 
@@ -31,7 +31,7 @@ Fit is a player setting. The Face in the Manager is a browser window looking at 
 
 ## Tailor: a copy at another size
 
-On the Manager's Themes tab every theme's card has **Tailor…**. It asks for a width and a height, offering the theme on show's size first, which is what your screen shows, and a switch to stretch to the screen's shape instead of keeping the theme's. Cut makes the copy on the player and installs it beside the original, named after the new size: `3840x2160_Amber` becomes `1280x720_Amber`. The tab follows the job and draws the copy's previews when it lands; a copy of that name already there is replaced.
+On the Manager's Themes tab every theme's card has **Tailor…**. It asks for a width from 64 to 7680 and a height from 64 to 4320, offering the theme on show's size first, which is what your screen shows, and a switch to stretch to the screen's shape instead of keeping the theme's. Cut makes the copy on the player and installs it beside the original, named after the new size: `3840x2160_Amber` becomes `1280x720_Amber`. The tab follows the job and draws the copy's previews when it lands; a copy of that name already there is replaced.
 
 <p align="center"><img src="images/tailor-themes-tab.png" width="720" alt="The Themes tab, each card with Tailor and Package"></p>
 
@@ -47,7 +47,7 @@ Before and after, a 1920x550 theme on a 1280x720 player, both drawn pixel for pi
 
 <p align="center"><img src="images/tailor-cut-before-after.png" width="960" alt="A 1920x550 theme on a 1280x720 screen, the original and then the cut copy, pixel for pixel"></p>
 
-The copy is a starting point, and the last mile is yours: a needle drawn for 4K may want redrawing at a third of the size, pixel art blurs when scaled, a text row that just fitted at one size may run over at another, and a meter's `steps.per.degree` or a spectrum's bar count are yours to reconsider. Open the copy's `meters.txt` and work on the differences; nothing in the original was touched.
+The copy is a starting point, and the last mile is yours: a needle drawn for 4K may want redrawing at a third of the size, pixel art blurs when scaled, a text row that just fitted at one size may run over at another, and a bar's steps (`position.regular`, `step.width.regular`) or a spectrum's `bar.width` and `bar.gap` are yours to reconsider. Open the copy's `meters.txt` and work on the differences; nothing in the original was touched.
 
 For the command line, on the player or on any machine with the display binary:
 
@@ -55,11 +55,11 @@ For the command line, on the player or on any machine with the display binary:
 glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_Amber --out /tmp/cut
 ```
 
-`--theme` takes a folder or an installed theme's name; `--stretch` fits the screen's shape; `--from WIDTHxHEIGHT` gives the size of a theme whose folder name does not start with it; `--spectrum FOLDER` names a twin that does not sit beside the theme. The copy lands under `--out` in `templates/` and `templates_spectrum/`, ready to be copied into a player's theme folders or packaged.
+`--theme` takes a folder or an installed theme's name; `--stretch` fits the screen's shape; `--from WIDTHxHEIGHT` gives the theme's size, and is needed only where the folder's name does not start with it and `meters.txt` has no `screen.width` and `screen.height`; `--spectrum FOLDER` names a twin that does not sit beside the theme. The copy lands under `--out` in `templates/` and `templates_spectrum/`, ready to be copied into a player's theme folders or packaged.
 
 ## Package: a theme for the collection
 
-**Package** on a theme's card makes the zip the [[Catalog]] takes: the theme, its spectrum twin and a `preview.png`. For the preview the display shows every meter of the theme for a few seconds, headless, with the player's state and levels as they are, and tiles the pictures three across, nine at most, so start a track you like first. The job row on the tab counts the meters shown and says how long is left; when it is done the zip downloads on its own and a Download link stays in the row.
+**Package** on a theme's card makes the zip the [[Catalog]] takes: the theme, its spectrum twin and a `preview.png`. For the preview the display shows every meter of the theme for three seconds, headless, with the player's state and levels as they are, and tiles the pictures, up to three across and nine in all, so start a track you like first. The job row on the tab counts the meters shown and says how long is left; when it is done the zip downloads on its own and a Download link stays in the row.
 
 <p align="center"><img src="images/tailor-package-preview.png" width="720" alt="A package's preview: nine meters of a theme, tiled"></p>
 

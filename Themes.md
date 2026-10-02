@@ -37,17 +37,17 @@ The folder's name starts with the screen size the theme is drawn for, `1280x720_
 | --- | --- |
 | Background (`bgr.filename`) | The meter's face, opaque where the meters are. Its size is the meter's size. |
 | Foreground (`fgr.filename`) | Transparent where the meters show through; drawn last. |
-| Needle (`indicator.filename`) | Transparent around the needle, drawn pointing as it does at `start.angle`; Glass turns it to the level. |
-| Record (`vinyl.filename`) | Transparent around the disc, its centre at `vinyl.center`. |
-| Tonearm (`tonearm.filename`) | Transparent around the arm, drawn at its rest angle; the pivot is `tonearm.pivot.image`. |
-| Reels (`reel.<side>.filename`) | Transparent around the reel, the hub at `reel.<side>.center`. |
+| Needle (`indicator.filename`) | Transparent around the needle, drawn upright; Glass turns it to `start.angle` at silence and on to the level. |
+| Record (`vinyl.filename`) | Transparent around the disc; the picture's centre is put on `vinyl.center`. |
+| Tonearm (`tonearm.filename`) | Transparent around the arm, drawn as it lies at 0 degrees; the pivot is `tonearm.pivot.image`. |
+| Reels (`reel.<side>.filename`) | Transparent around the reel; the picture's centre, its hub, is put on `reel.<side>.center`. |
 | Screen (`screen.bgr`) | A full screen picture behind a meter smaller than the screen. |
 
 PNG with alpha for anything transparent. JPEG does for an opaque background. Pictures are read once per meter and kept; a large background costs memory, not time.
 
 ## Coordinates and angles
 
-The origin is the top left corner; x grows to the right, y downwards. Angles are in degrees: 0 points right, positive angles turn counter clockwise, negative ones clockwise. A needle sweeping from `start.angle = 45` to `stop.angle = -45` swings from upper left to upper right.
+The origin is the top left corner; x grows to the right, y downwards. Angles are in degrees, positive counter clockwise, negative clockwise. For needles 0 is the needle as drawn, upright, so a needle sweeping from `start.angle = 45` to `stop.angle = -45` swings from upper left to upper right. For the tonearm, the knob and the arc 0 points right.
 
 <p align="center"><img src="images/tonearm-reference.png" width="560" alt="Angles on a turntable theme"></p>
 
@@ -56,13 +56,14 @@ The origin is the top left corner; x grows to the right, y downwards. Angles are
 From the back to the front:
 
 1. The screen picture and the meter background.
-2. Artwork with `zorder = background`: folder layers and fanart.
-3. The needles or bars, and the spectrum.
-4. Reels, then the record, then album art, then the tonearm.
-5. Indicators.
-6. Texts and times.
-7. Artwork with `zorder = overlay`.
-8. The foreground picture.
+2. Reels, then the record, then album art.
+3. Artwork with `zorder = background`: folder layers, then fanart.
+4. The needles or bars, then the spectrum.
+5. Texts and times.
+6. The tonearm.
+7. Indicators and buttons, then the format's type area.
+8. Artwork with `zorder = overlay`: folder layers, then fanart.
+9. The foreground picture.
 
 Glass repaints only the boxes whose content changed, so a large still background costs nothing per frame; what moves is what is paid for.
 
@@ -72,13 +73,13 @@ Glass repaints only the boxes whose content changed, so a large still background
 | --- | --- | --- |
 | Meter | Needles or bars, texts, art | The needles or bars, the texts as they scroll. |
 | Spectrum | A spectrum box, with or without meters | The bars and their reflection; with `style = bars` in the spectrum theme, the analyser: bars per channel from a palette, peaks, mirrors, reflections, LEDs, outlines. The [[Spectrum]] page has it. |
-| Turntable | `vinyl.center`, `tonearm.*`, or `albumart.rotation = True` | The record and its label, the arm as the track plays. |
-| Cassette | `reel.left.center` or `reel.right.center` | The two reels, faster and slower as the tape moves when spools are adaptive. |
+| Turntable | A record (`vinyl.filename` and `vinyl.center`), a tonearm (`tonearm.filename`, `tonearm.pivot.screen` and `tonearm.pivot.image`), or turning art (`albumart.rotation = True` with a speed above 0) | The record and its label, the arm as the track plays. |
+| Cassette | `reel.<side>.filename` with `reel.<side>.center`, in a section without a `vinyl.center` or a tonearm | The two reels, faster and slower as the tape moves when spools are adaptive. |
 | Dashboard | `interactive = True`, or `button.<name>.*` keys, in any of the kinds above | Its indicators and buttons act when tapped; the [[Meters-Reference]] has the controls. |
 
 <p align="center"><img src="images/theme-cassette.png" width="640" alt="A cassette theme"></p>
 
-A theme that only means to show still album art must not set `albumart.rotation = True`, or it becomes a turntable.
+A theme that only means to show still album art leaves `albumart.rotation` out: with `True` the art is cut round where no mask shapes it, and it turns when `albumart.rotation.speed` is above 0.
 
 ## Making a theme
 
@@ -106,7 +107,7 @@ A theme made for one screen is cut to another with the display's own binary on a
 glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_amber --out /tmp/cut
 ```
 
-The copy lands under `/tmp/cut/templates/1280x720_amber` with its spectrum twin under `/tmp/cut/templates_spectrum/1280x720_amber` when the theme has one; the size in front of the name is replaced, a name without one gets it. `--theme` also takes the name of an installed theme. Every position, size, length and font size in the two text files is scaled, every picture resampled, and the theme keeps its shape, centred on the new screen with the display's background around it when the shapes differ; `--stretch` fits the screen's shape instead. Comments, the order of the keys and any key the cutter does not know are kept as they are, and the unknown ones are named on the way out, as is a picture the text names but the folder does not hold. A theme whose folder name does not start with its size takes `--from WIDTHxHEIGHT`; `--spectrum FOLDER` names a twin that does not sit beside the theme.
+The copy lands under `/tmp/cut/templates/1280x720_amber` with its spectrum twin under `/tmp/cut/templates_spectrum/1280x720_amber` when the theme has one; the size in front of the name is replaced, a name without one gets it. `--theme` also takes the name of an installed theme. Every position, size, length and font size in the two text files is scaled, every picture resampled, and the theme keeps its shape, centred on the new screen with the display's background around it when the shapes differ; `--stretch` fits the screen's shape instead. Comments, the order of the keys and any key the cutter does not know are kept as they are, and the unknown ones are named on the way out, as is a picture the text names but the folder does not hold. `--from WIDTHxHEIGHT` gives the theme's size, and is needed only where the folder's name does not start with it and `meters.txt` has no `screen.width` and `screen.height`; `--spectrum FOLDER` names a twin that does not sit beside the theme.
 
 The cutter's table classifies each key the parser reads, and a test holds the parser to it: a new key fails the build until it is classified.
 
@@ -116,11 +117,11 @@ The same binary packages a theme for the collection:
 glass --package --theme 1280x720_amber --out /tmp/pkg --settle 3
 ```
 
-The display shows every meter of the theme headless for the settle seconds, with the player's state and levels as they are, and tiles the pictures into one `preview.png` the theme's own width, three across; `/tmp/pkg/1280x720_amber.zip` then holds the theme, its spectrum twin and the preview in the layout the [[Catalog]] takes. `--tailor` and `--package` together cut first and package the cut, so a theme made for one screen goes to the collection at another in one step. A creator shrinks a 4K theme to check it on a smaller screen, or lifts a small one to a larger, and then works on the differences: the scaled pictures are a starting point, and a needle or a scale drawn for the original size may want redrawing at the new one.
+The display shows every meter of the theme headless for the settle seconds, with the player's state and levels as they are, and tiles the pictures into one `preview.png` the theme's own width, up to three across and nine in all; `/tmp/pkg/1280x720_amber.zip` then holds the theme, its spectrum twin and the preview in the layout the [[Catalog]] takes. `--tailor` and `--package` together cut first and package the cut, so a theme made for one screen goes to the collection at another in one step. A creator shrinks a 4K theme to check it on a smaller screen, or lifts a small one to a larger, and then works on the differences: the scaled pictures are a starting point, and a needle or a scale drawn for the original size may want redrawing at the new one.
 
 ## Sharing a theme
 
-Zip the folder (and its spectrum twin under `templates_spectrum/` when it has one) and open a pull request on [glass_templates](https://github.com/foonerd/glass_templates); the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
+**Package** on the theme's card in the [[Manager]], or `glass --package` above, makes the zip the collection takes: the theme, its spectrum twin when it has one, and a preview. Open a pull request on [glass_templates](https://github.com/foonerd/glass_templates) with it; the catalog index is generated from the repository and every Glass player sees the theme on its Catalog tab. The repository's contributing guide has the layout it expects.
 
 ## Car Dash
 
@@ -146,7 +147,7 @@ Besides album art, a theme can show pictures from the playing track's folder (a 
 
 ## What costs
 
-Glass repaints only the boxes that change, so a large still background is free after the first frame. What is paid for each frame is what moves: needles, a spectrum's bars, a turning record or reel, scrolling text, a fanart fade. A theme for a Raspberry Pi 3 or a Zero 2 W keeps the spectrum small and leaves the analyser to a Pi 4 class board or better, turns its pictures at the Rotation section's Low or Medium rate, and uses a screen sized picture set rather than a larger one scaled down. Pictures are kept in memory at their drawn size; a 1920x1080 background costs eight megabytes.
+Glass repaints only the boxes that change, so a large still background is free after the first frame. What is paid for each frame is what moves: needles, a spectrum's bars, a turning record or reel, scrolling text, a fanart fade. A theme for a Raspberry Pi 3 or a Zero 2 W keeps the spectrum small and leaves the analyser to a Pi 4 class board or better, and uses a screen sized picture set rather than a larger one scaled down. Pictures are kept in memory at their drawn size; a 1920x1080 background costs eight megabytes.
 
 ## Common mistakes
 
@@ -156,5 +157,5 @@ Glass repaints only the boxes that change, so a large still background is free a
 | A record or reel turning about the wrong point | `vinyl.center` and `reel.<side>.center` are screen coordinates, not points inside the picture. |
 | The needle pointing the wrong way | `start.angle` and `stop.angle`, and how the needle is drawn in its picture. |
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. |
-| Text never scrolling | The text fits its box: `playinfo.<field>.maxwidth`, else `playinfo.maxwidth`, else 60 percent of the screen when centred or the width to the screen's edge. Or the Scrolling section of the settings page at a speed of 0. |
-| A theme meant to be still turning into a turntable | `albumart.rotation = True`. |
+| Text never scrolling | The text fits its box: `playinfo.<field>.maxwidth`, else `playinfo.maxwidth`, else 60 percent of the screen when centred or the width to 20 pixels short of the screen's right edge. |
+| Album art turning or cut round in a theme meant to be still | `albumart.rotation = True`. |
