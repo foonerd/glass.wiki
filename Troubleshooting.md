@@ -144,7 +144,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## The face and Anymote
 
-- **The Face or Anymote stood still after the player stopped.** From 0.7.76 they show what the player's screen shows: the persist countdown after a stop or a pause, and then a banner saying the player is stopped or paused and the display has left the screen, until the player plays again. Before, the page kept the last picture with no word.
+- **The Face or Anymote stood still after the player stopped.** From 0.7.76 they show what the player's screen shows: the persist countdown after a stop or a pause, and then a banner saying the player is stopped or paused and the display has left the screen, until the player plays again. Before, the page kept the last picture with no word. From 0.8.7, on a screen that is the display's own (glass-evo holding it, or a player with no kiosk), where the display stays on the screen, the banner says only that the player is stopped or paused; the pages do not yet show glass-evo's clock and bar.
 - **The Face showed a track as just begun after a reload.** Fixed in 0.7.75: a page or a display that attaches mid-track now starts at the player's position.
 - **A waterfall fills with green when the player stops or pauses.** Before 0.8.3, in a look laid out for two channels that names only `palette.left` and `palette.right`: silence was taken for a one-channel analyser, and the silent rows were written across both sides in the one-channel palette's lowest colour. Upgrade Glass, and glass-evo to 0.1.12 for the player's own screen.
 
