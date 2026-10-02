@@ -12,6 +12,21 @@ Serving remotes is off until the manager's Remotes tab turns it on; the tab also
 
 A player with no screen of its own, a headless box in a rack, sets its display to "no screen of its own, remote displays only" on the settings page: it opens no window, the tap measures as ever, and the remotes are served. That is PeppyMeter's server mode.
 
+## Two flavours
+
+A remote comes in two flavours. Both are the same display with the same settings page, configuration and menu entries, and one is installed in the other's place whenever wanted: the settings stay.
+
+- **Standalone**, from [Glass's releases](https://github.com/foonerd/glass/releases): the player's theme and nothing over it.
+- **Bundle**, from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases): the same display with the Glass interface in it, a clock and the date when the player stands still and a bar of controls (previous, play or pause, next, volume, and more), in the player's look. It shows them where the player's own screen shows them, which is when glass-evo holds that screen; the remote's settings page can have them always, or never. The controls need a touch screen or a mouse on the remote; the clock needs neither. The player needs Glass 0.8.20 or later.
+
+| | Standalone | Bundle |
+| --- | --- | --- |
+| Linux (x64, armv8, armv7) | yes | yes, from glass-evo 0.1.18 |
+| Windows | yes | not yet |
+| Android | yes | not yet |
+
+Where the bundle is not built yet, [[Anymote]] shows the Glass interface in any browser.
+
 ## Running a remote
 
 ```text
@@ -36,6 +51,7 @@ The page holds:
 <p align="center"><img src="images/remote-fitted.png" width="640" alt="A 1024x600 theme fitted to a 1280x720 screen"></p>
 
 - **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched. A spectrum decay of this remote's own, 0.5 to 0.99, lets a bar fall by at most that share of its height per frame (0.85 fast, 0.98 slowly); empty or 0 shows the bars as the player sends them.
+- **The Glass interface**, on a bundle only (the page's title then says "with glass-evo" and its version): what the player's screen shows, the Glass interface always, or the theme alone (`face` in the configuration: `follow`, `always`, `off`). The Status says whether it is shown now.
 - **This remote.** Its name, as the player's manager lists it, and the page's port. The log level of this remote (error, warn, info, verbose, trace) applies at once, over the environment's `GLASS_LOG`. "Download the configuration" saves it as a file and "Upload a configuration" applies one from this or another remote at once; folder paths in it are kept as they are.
 
 A change applies while the display runs: the session starts again in the same process with the new settings, and the window stays up when its mode has not changed. The configuration is `$XDG_CONFIG_HOME/glass-remote/config.json` (`~/.config/glass-remote/config.json`; `%APPDATA%\glass-remote\config.json` on Windows), or the file `--config` names; `--remote HOST` and `--remote discover` add to it and `--name` sets the name in it. When no player is set, or the player cannot be reached, or its theme cannot be brought, the window says so and where the page is, and tries again every five seconds.
@@ -46,7 +62,7 @@ Every other switch of `glass` applies: `--headless`, `--output`, `--fps`, `--met
 
 ### Installing on Linux
 
-The release archives hold `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same.
+The release archives hold `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which.
 
 ## The manager's Remotes tab
 
@@ -150,7 +166,7 @@ The [[Contracts]] page's channel, line for line, on the channel port. Two lines 
 {"kind":"hello","remote":{"id":"kitchen-pi","name":"Kitchen","page":"http://192.168.1.31:5583/","release":"0.7.3","screen":[1280,720]}}
 ```
 
-`page` is the remote's settings page, left out when it serves none.
+`page` is the remote's settings page, left out when it serves none. A bundle adds `"face":"glass-evo 0.1.18"`, the face it was built with (from 0.8.22); the standalone remote leaves it out.
 
 Down, when the configuration changes:
 
@@ -172,7 +188,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 | --- | --- |
 | `GET /api/remote/status` | The ports, the beacon as it is sent, the frames daemon's subscribers, the remotes on the channel, any problem the daemon or the channel reported, whether the player is headless. |
 | `GET /api/remote/settings`, `POST /api/remote/settings` | `enabled`, `framesPort`, `channelPort`, `beaconPort` (and the manager's port, read-only). A post applies at once; `GLASS.MANAGER_RM_PORTS_INVALID` or `GLASS.MANAGER_RM_PORTS_CLASH` when refused. |
-| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `assets.fonts`, `assets.icons`, `assets.webfonts` and `assets.custom` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's), the player's web fonts, the font files in the directory the meter configuration's `font.path` names, and the fonts uploaded to the player. |
+| `GET /api/remote/config` | `version`, `release`, `theme`, `meter`, `files.meter` and `files.spectrum` (the configuration texts), `face` (from 0.8.20, for a display built with a face: `owner`, `glass-evo` where its face holds the player's screen, and `theme`, the face theme the settings name as `name` and `text`, or null), `assets.fonts`, `assets.icons`, `assets.webfonts` and `assets.custom` (name, sha256, bytes): the plugin's fonts, the format icons (the plugin's own, then Volumio's), the player's web fonts, the font files in the directory the meter configuration's `font.path` names, and the fonts uploaded to the player. |
 | `GET /api/remote/asset/font/:name`, `GET /api/remote/asset/icon/:name`, `GET /api/remote/asset/webfont/:name`, `GET /api/remote/asset/custom/:name` | One of the plugin's fonts, format icons, the player's web fonts or the uploaded fonts. |
 | `GET /api/remote/track-file?uri=...&name=...` | One picture from the playing track's folder, by the track's location as the player reports it and a plain picture name; what a remote's folder layers, album records and reels are brought from. 404 otherwise, and for any folder but the playing track's. |
 | `GET /api/themes/:folder/files` | The theme's files with checksums, and its spectrum twin's under `spectrum`. |
