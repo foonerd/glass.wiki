@@ -18,6 +18,8 @@ The theme on show and the meter the player's own display shows, following both a
 
 A tap or a drag on a theme's controls acts on the player as on its own screen: play, pause, stop, next, previous, mute, shuffle, repeat, the volume bar, the progress bar, and the buttons a theme draws of its own. Whether the controls act follows the player's own setting, "Interactive controls" on the settings page and the Manager's System tab; the [[Meters-Reference]] has the theme's keys. A tap elsewhere does nothing.
 
+With [glass-evo](https://github.com/foonerd/glass-evo) on the player (0.1.14 or later, Glass 0.8.10 or later) Anymote can show more than the theme: glass-evo's face over it, as the player's own screen has it. The clock and the date stand when the player stands still, a touch brings the bar of controls and its sheet, the look and the sizes are the ones chosen for the player, and a touch on a button acts on the player. It is drawn by glass-evo's own code, compiled for the browser, so the page and the screen cannot differ. The Manager's Screen tab says what Anymote and the Face tab show: what the player's screen shows (the face while glass-evo holds the screen, the theme alone under the kiosk), the Glass interface always (a tablet on Anymote is then a Glass interface by itself, whatever the player's own screen does), or the theme alone.
+
 ## Full screen
 
 A browser only takes the whole screen on a touch or a click: no page can open full screen by itself. Three ways, by how well they fit:
