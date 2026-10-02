@@ -1,15 +1,16 @@
 # Standards
 
-Glass uses two public specifications.
+Glass uses three public specifications.
 
 - Commits: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - Versions: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+- Changelog: [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 
-The current version is the newest section of `CHANGELOG.md` in the code repository, the newest tag on its [releases page](https://github.com/foonerd/glass/releases), and what an installed Glass shows at the top of its [[Manager]]. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository; every crate and every binary share it, and the plugin's `package.json` carries the same one. Nothing is published to a crate registry.
+The current version is the newest section of `CHANGELOG.md` in the code repository, the release marked latest on its [releases page](https://github.com/foonerd/glass/releases) (a newer one there may be a test release, see Test releases on the [[Manager]] page), and what an installed Glass shows at the top of its [[Manager]]. Every cut bumps the patch number. The minor number moves only for a major functional change. The number is `workspace.package.version` in the code repository; every crate and every binary share it, and the plugin's `package.json` is given the same one when the zip is packaged. Nothing is published to a crate registry.
 
-A released version is a git tag, `v0.7.13`, on the commit that carries that number; a section in `CHANGELOG.md`; and a GitHub release with the plugin zip and the remote's archives, built by the repository's automation from that tag.
+A released version is a git tag, `v0.8.0`, on the commit that carries that number; a section in `CHANGELOG.md`; and a GitHub release, published as a pre-release and made the latest once it has been tried, with the plugin zip, the remotes' archives for Linux and Windows and the Android app signed with the project's key, its notes the changelog's section. The repository's automation builds it from that tag, which must name the workspace's version; how a release is built is on the [[Tests]] page.
 
-Once a minor line is superseded, its releases are taken down and the tags of its patch cuts are removed; the tag of the line's first cut (`v0.6.0`) and every changelog section remain, so the history is complete in the repository and the releases page shows the current line only. An installed Glass upgrades to the latest release, never to an earlier one, so nothing depends on an old release.
+Once a minor line is superseded, its releases are taken down and the tags of its patch cuts are removed; the tag of the line's first cut (`v0.6.0`) and every changelog section remain, so the history is complete in the repository and the releases page shows the current line only. An installed Glass upgrades to the latest release, or with "Offer test releases" on to the newest published, never to an earlier one, so nothing depends on an old release.
 
 ## Commits
 
@@ -21,7 +22,7 @@ Once a minor line is superseded, its releases are taken down and the tags of its
 <footer>
 ```
 
-The scope is optional. When present it names what the commit is about: a crate (`lead`, `intake`, `plot`, `expose`, `pane`, `tap`, `logline`), a binary (`glass`, `glass-serve`, `glasstap`), or a part of the plugin (`plugin`, `manager`, `remote`, `remotes`, `catalog`, `artwork`, `fonts`, `logging`, `performance`, `screensaver`, `alsa`, `transition`, `release`).
+The scope is optional. When present it names what the commit is about: a crate (`lead`, `intake`, `plot`, `expose`, `pane`, `tap`, `bank`, `controls`, `overlay`, `page`, `logline`), a binary (`glass`, `glass-serve`, `glasstap`, `glass-remote`, `glass-face`, `glass-android`), or a part of the whole (`plugin`, `manager`, `screen`, `display`, `face`, `remote`, `remotes`, `analyser`, `spectrum`, `tailor`, `catalog`, `artwork`, `fonts`, `logging`, `performance`, `screensaver`, `alsa`, `transition`, `install`, `builder`, `release`).
 
 The description is imperative, lowercase, and has no trailing period.
 
@@ -63,8 +64,9 @@ The minor number is the line's history. Each row is what that number brought; th
 | `0.5.0` | Glass is a Volumio plugin, replacing PeppyMeter Screensaver, with the audio path, the settings page, the artwork and the backups. |
 | `0.6.0` | The Glass Manager: themes, previews, the catalog, artwork, backups and status on the plugin's own port. |
 | `0.7.0` | Remote displays: the frames daemon, the channel over TCP, the beacon, and `glass --remote` on another machine. The remote's own settings page, logging, performance profiles and the frame rate governor followed as patch cuts of this line. |
+| `0.8.0` | glass-evo: the Glass interface for the player's own screen, got and chosen from the Manager, the screen handed to it and back. Test releases, and the face in the Face tab, in Anymote and on remotes, followed as patch cuts of this line. |
 | `1.0.0` | Reserved: the tap's ring, the channel, the wire to remotes and the `Scene` are frozen for the plugin and for remotes. |
 
 The patch number moves with every cut. The minor number moves only for a major functional change.
 
-`CHANGELOG.md` has one section per version. The section heading is the date of the tag, `## [0.7.13] - 2026-09-27`.
+`CHANGELOG.md` has one section per version. The section heading is the version and the date of the tag, `## [0.8.0] - 2026-10-01`.

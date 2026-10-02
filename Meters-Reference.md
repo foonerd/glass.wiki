@@ -436,7 +436,7 @@ The box's place on screen is the spectrum section's own `spectrum.x` and `spectr
 
 Indicators show what the player is doing. Each is a LED, a coloured shape with an optional glow, or a set of pictures, one per state, with an optional glow around the picture.
 
-<p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators"></p>
+<p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators: a LED with one colour per state, in state order"></p>
 
 | Indicator | States, in order | From |
 | --- | --- | --- |
@@ -484,7 +484,7 @@ playstate.icon.glow.color = 64,64,64,255,200,0,0,255,0
 | `<indicator>.icon` | One file per state, in state order. Fewer files than states: the last one stands for the rest. An empty entry is a state with no picture: `stop.png,,play.png` shows nothing while paused. |
 | `<indicator>.icon.glow`, `<indicator>.icon.glow.intensity`, `<indicator>.icon.glow.color` | A glow around the picture's edge, as for a LED. Without a colour for a state the glow is white. |
 
-<p align="center"><img src="images/icon-indicators.png" width="640" alt="Picture indicators with glow"></p>
+<p align="center"><img src="images/icon-indicators.png" width="640" alt="Picture indicators: one picture per state, in state order, with a glow"></p>
 
 ### Where infinity belongs
 
@@ -535,7 +535,7 @@ volume.fill.radius = 10
 
 `volume.slider.orientation` is `vertical` (fills from the bottom) or `horizontal` (fills from the left). Absent, a volume bar is vertical and a progress bar horizontal, whatever the box's shape, so a wide volume bar names `horizontal`, as above. `volume.fill.radius` rounds the ends of the background and the fill, in pixels; about half the bar's width gives a pill.
 
-<p align="center"><img src="images/volume-slider-procedural.png" width="560" alt="A drawn slider"></p>
+<p align="center"><img src="images/volume-slider-procedural.png" width="560" alt="A drawn volume bar: horizontal when it says so, vertical otherwise"></p>
 
 A slider from pictures moves a tip along a track:
 

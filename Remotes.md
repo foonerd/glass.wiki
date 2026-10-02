@@ -171,7 +171,7 @@ A remote talks to the address the beacon came from. A beacon with another protoc
 
 ### The channel over TCP
 
-The [[Contracts]] page's channel, line for line, on the channel port. Two lines are added. Up, once after connecting, from a remote:
+The [[Contracts]] page's channel, line for line, on the channel port; that page lists every line. The ones a remote adds or leans on are these. Up, once after connecting, from a remote:
 
 ```json
 {"kind":"hello","remote":{"id":"kitchen-pi","name":"Kitchen","page":"http://192.168.1.31:5583/","release":"0.7.3","screen":[1280,720]}}

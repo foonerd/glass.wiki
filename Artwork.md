@@ -8,11 +8,11 @@ The art the player shows for the track, a file's embedded or folder art, a strea
 
 ## Pictures from the track's folder
 
-A theme can show up to five pictures from the folder of the playing track: a back cover, a booklet page, a band logo. Name them as the theme's `folderlayer.N.files` say (`back.png`, `logo.png` by default) and put them beside the music. Files and folders only; a stream has no folder. A remote display gets the pictures from the player, through its manager, a moment after the track starts.
+A theme can show up to five pictures from the folder of the playing track: a back cover, a booklet page, a band logo. Name them as the theme's `folderlayer.N.files` say (`back.png`, `logo.png` by default) and put them beside the music. Files and folders only; a stream has no folder. A track in a cue sheet takes the pictures of the sheet's folder. The theme's `folderlayer.N.scale` says how a picture fills its box: `fit` (the default, the whole picture in proportion), `stretch`, or `cover` (the box filled, the picture's shape kept and the middle cut out). A remote display gets the pictures from the player, through its manager, a moment after the track starts.
 
 ## The artist fanart slideshow
 
-A theme with a `fanart.pos` and `fanart.dimension` offers a box for pictures of the playing artist; the slideshow runs when the Appearance tab's switch is on. Pictures are looked for in this order, and the first source that has any is used:
+A theme with a `fanart.pos` and `fanart.dimension` offers a box for pictures of the playing artist; the slideshow runs when the Appearance tab's switch is on. The theme's `fanart.scale` says how a picture fills the box: `fit` (the default), `stretch` or `cover`, as for a folder picture. Pictures are looked for in this order, and the first source that has any is used:
 
 ```mermaid
 flowchart TD
@@ -58,11 +58,11 @@ For an artist without a folder in the library (a streamed artist), the personal 
 
 ### fanart.tv
 
-With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Appearance tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
+With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz, whose first match is taken when its score is 90 or more. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Appearance tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
 
 ### The cache
 
-Pictures found are copied to `/data/plugins/user_interface/glass/fanart-cache/<artist>/` for the display. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Appearance tab drops the copies at once (the MusicBrainz lookups are kept).
+Pictures found are copied for the display to a folder per artist under `/data/plugins/user_interface/glass/fanart-cache/`, named by the artist's name in lower case with every run of characters other than `a` to `z` and the digits as one `-`, or by a short code (`u-` and sixteen hex digits) for a name that has none of those. That folder is not where you edit; put pictures in the source folders above. Changes to your own folders are noticed on the next track, or at the next timed change; pictures from fanart.tv and Volumio are kept for fourteen days. Clear fanart cache on the Appearance tab drops the copies at once (the MusicBrainz lookups are kept).
 
 ## Fonts
 
@@ -72,7 +72,7 @@ The Appearance tab also holds the fonts the meters set their text in, one choice
 - **Uploaded.** A font of your own, brought with "Upload a font": a TrueType or OpenType file (`.ttf`, `.otf`), one face per file. Uploaded fonts are kept on the player under `/data/INTERNAL/glass/fonts/`, survive plugin updates, and are listed on the tab with the styles set in them; Delete removes one, and a style set in it goes back to the built-in face.
 - **Player fonts.** The font files in the directory the meter configuration's `font.path` names, Volumio's Lato on a player.
 
-Save writes the choices into the meter configuration as `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi` (`builtin`, a file name under `font.path`, or the path of an uploaded font), and the display starts again with them. Whatever the face, a character it lacks is taken from the built-in regular face, glyph by glyph, so a Latin artist with a Japanese title is set whole. A theme's own font for a field (the [[Skin-Creation-Guide]] has the keys) is used as named, with the same fallback. Remotes bring the built-in set, the player's fonts and the uploaded fonts from their player and set their text the same way.
+Save writes the choices into the meter configuration as `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`, and the display starts again with them. For the four text styles a value is `builtin`, a file name under `font.path`, or the path of an uploaded font. `font.digi` is `builtin` or a path used as written, so the clock digits are set in the built-in face or in an uploaded font. Whatever the face, a character it lacks is taken from the built-in regular face, glyph by glyph, so a Latin artist with a Japanese title is set whole. A theme's own font for a field (the [[Skin-Creation-Guide]] has the keys) is used as named, with the same fallback. Remotes bring the built-in set, the player's fonts and the uploaded fonts from their player and set their text the same way.
 
 ## The Appearance tab
 
@@ -83,9 +83,9 @@ Save writes the choices into the meter configuration as `font.light`, `font.regu
 | Artist fanart slideshow | off | The master switch. Fanart shows only when this is on and the theme on show has a fanart box. |
 | fanart.tv key | Personal key | Whose key fanart.tv lookups use: yours, or the project's for testing. |
 | Personal fanart.tv key | empty | Your key. |
-| Fanart change interval | 0 | Seconds between pictures, counted from the last change whatever the player does; a new track moves the picture on as well. 0 changes only with the track. |
-| Fanart order | Sequential | File name order, or random. The picture stays when a random meter change keeps the artist. |
-| Fanart transition | None | How pictures change in a background box: at once, a fade out and in, or a merge of the two. An overlay box always cuts. |
+| Fanart change interval | 0 | Seconds between pictures, 0 to 3600, counted from the last change whatever the player does; a new track moves the picture on as well. 0 changes only with the track. |
+| Fanart order | Sequential | File name order, or random. The show carries on when the meter changes while the artist stays (from 0.8.26; before, every change of meter started it again), so meters rotating at random do not restart it. |
+| Fanart transition | None | How pictures change: at once, a fade out and in, or a merge of the two. |
 | Transition duration | 600 ms | The fade's or merge's length, 50 to 3000 ms. |
-| Unlimited fanart images per artist | off | Lifts the cap of thirty pictures per artist. Large sets take memory and processor time, most of all on a Raspberry Pi; leave it off unless you know the sets. Toggling it clears the cache. |
+| Unlimited fanart images per artist | off | Lifts the cap of thirty pictures per artist. Large sets take memory and processor time, most of all on a Raspberry Pi; leave it off unless you know the sets. Turning it on clears the cache. |
 | Clear fanart cache | | Drops the cached copies now. |

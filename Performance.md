@@ -41,7 +41,7 @@ xychart-beta
     line [78, 48, 76, 76, 84, 74, 52, 70]
 ```
 
-The bars are Glass, the line is the Python engine on the same meters. On power the two boards read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
+The bars are Glass, the line is the Python engine on the same meters. On power the two engines read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
 
 These figures are from the release that introduced painting by row bands; the two releases after it, which paint only the boxes that change and trim the memory, took the same meters lower still. Measured on the same board at 30 frames a second:
 
@@ -82,7 +82,7 @@ Three things keep the paint small:
 - **Composed once.** The screen picture, the background and the still parts of the face are composed once per meter into a base the frame is painted over. The base is not kept per frame; it is copied into the damaged boxes only.
 - **Turning pictures by row spans.** A record, a reel, a knob or a needle is turned by the row spans of its opaque pixels with a nearest fixed point step, so a round reel in a square picture is read as a disc and its box is its real reach, not its diagonal. Small turned pictures are cached by angle; the cache holds 16 MB and lets go of angles not shown for ten seconds, so a tonearm's drop trail does not stay.
 
-`GLASS_PROFILE` in the display's environment prints these stages, the painter count, the share of the screen painted and the memory kept and moving, once every sixty frames; the [[Logging]] page has it.
+`GLASS_PROFILE` in the display's environment prints, every sixty frames, the rate achieved, the painter count, the share of the screen painted and in how many boxes, the time in poll, step, raster (its two parts, prep and paint) and show, and the memory moving; the memory kept for the meter is printed once at the start. The [[Logging]] page has it.
 
 ## Threads and cores
 
@@ -115,10 +115,12 @@ Two notes for anyone measuring. The ondemand governor lowers the clock when a co
 | The frame loop | `glass` | Polls, steps, plans, uploads, sleeps the rest of the period. |
 | Painters | `glass` | One to one per core, painting strips. |
 | Picture decoding | `glass` | Album art, folder pictures and fanart are decoded and scaled off the frame loop, and handed over when ready, so a new track does not stall a frame. |
-| The channel | `glass` | Reads the player's state lines; the frame loop takes what arrived. |
+| Picture fetching | `glass` | The album art, the artist's fanart set and, on a remote, the pictures of the track's folder are each asked for on a thread that ends with its answer. |
 | The settings page | `glass --remote` | Serves the page and its API; a change lands as a counter the frame loop compares once a frame. |
 | Measuring | `glasstap`, inside the source's own process | Takes the peaks and RMS of every period of audio, runs the spectrum bank's FFT every 1024 samples over a window of 4096 to 16384 samples as the theme on show demands, and writes the ring; the audio thread only copies. The audio process as a whole, decoder and tap, reads 1.7 percent of a core with a legacy theme's window and 4.5 percent with a 256 band analyser's, on the Pi 5 at 44.1 kHz stereo. |
-| The frames daemon | `glass-serve` | One loop: reads the ring, merges hops, sends to subscribers, sleeps a few milliseconds. |
+| The frames daemon | `glass-serve` | One loop: reads the ring, merges hops, sends to subscribers, sleeps a few milliseconds. For browser pages, one thread that accepts them and one for each page connected. |
+
+The channel has no thread: its socket does not block, and the frame loop reads what has arrived once a frame.
 
 ## Memory
 
@@ -199,7 +201,7 @@ The analyser is recommended from a Raspberry Pi 4 class board up; it is not bloc
 
 ## Remote displays
 
-A remote costs the player nothing to draw: the daemon reads the ring and sends one datagram per hop, at most sixty a second, of about a kilobyte, half a megabit a second per remote. The remote draws with the same code and the same cost as the player would.
+A remote costs the player nothing to draw: the daemon reads the ring and sends one datagram per hop, at most sixty a second, of 46 bytes and two more for every band of every channel: about a kilobyte for the largest bank, 256 bands of two channels, and half that for 128. That is at most half a megabit a second per remote. The remote draws with the same code and the same cost as the player would.
 
 ## Profiles
 
@@ -207,28 +209,40 @@ The Manager's System tab has a Performance panel: a profile sets the frame rate,
 
 <p align="center"><img src="images/manager-performance.png" width="720" alt="The Performance panel"></p>
 
-| Profile | Frame rate | Rotation | Transitions | Auto picks it for |
+| Profile | Frame rate | Rotation quality written | Transitions | Auto picks it for |
 | --- | --- | --- | --- | --- |
-| Full | 60 | High, 15 redraws a second | on | nothing by itself; a choice for a Raspberry Pi 5, a Compute Module 5 or a PC |
-| Standard | 30 | Medium, 8 | on | Raspberry Pi 5 and 4, Compute Modules 4 and 5, a PC, any other board with four cores |
-| Light | 20 | Low, 4 | on | Raspberry Pi 3 and Compute Module 3 |
-| Minimal | 15 | Low, 4 | off | Raspberry Pi Zero 2 W and older boards; a Raspberry Pi 3 with a theme taller than 720 pixels |
+| Full | 60 | High, `rotation.fps` 15 | on | nothing by itself; a choice for a Raspberry Pi 5, a Compute Module 5 or a PC |
+| Standard | 30 | Medium, `rotation.fps` 8 | on | Raspberry Pi 5 and 4, Compute Modules 4 and 5, a PC, any other board with four cores |
+| Light | 20 | Low, `rotation.fps` 4 | on | Raspberry Pi 3 and Compute Module 3; any other board with fewer than four cores |
+| Minimal | 15 | Low, `rotation.fps` 4 | off | Raspberry Pi Zero 2 W and older boards; a Raspberry Pi 3 with a theme taller than 720 pixels |
 
-Auto reads the board from the device tree and the processor count, applies the row, and says which board it saw and which row it chose. Custom is what the settings page says: a frame rate, rotation or transition changed there by hand makes the profile Custom, and the panel shows which profile the values are, if any. The rows for the Raspberry Pi 3 and the Zero 2 W are estimates from the Pi 5 figures until one is on the bench.
+A profile writes `frame.rate`, `rotation.quality` with `rotation.fps`, and `transition.type` with `start.animation` into `[current]` of the meter configuration. The display parses the rotation quality's redraw rate and does not use it: a record or a reel turns at every frame.
+
+Auto reads the board from the device tree and the processor count, takes the theme's height from `screen.height` (720 when the key is absent), applies the row, and says which board it saw and which row it chose. Custom is what the settings page says: a frame rate, rotation or transition changed there by hand makes the profile Custom, and the panel shows which profile the values are, if any. The rows for the Raspberry Pi 3 and the Zero 2 W are estimates from the Pi 5 figures until one is on the bench.
 
 ## The governor
 
 A profile sets what the display aims for; the governor makes sure a theme the player cannot keep up with still runs smoothly. The display judges its frames in two second windows: when more than a quarter of them run a quarter or more past their period while every painter is at work, the rate steps down the ladder 60, 45, 30, 20, 15, and the display says so in the journal ("governor: 20 fps, the theme is heavy for this player") and tells the plugin, so the Status tab and the Performance panel show "lowered to" beside the set rate and a remote's page shows the rate it draws at. After two minutes at the lower rate one step up is tried; if the theme proves too heavy again the next try waits twice as long, up to half an hour. Every meter starts over at the set rate. The first three seconds after a start, and after each step, are not judged: a start turns fresh pictures, and a step changes the period the frames are measured against.
 
-<p align="center"><img src="images/status-governed.png" width="720" alt="The Status tab while the governor holds the rate at 30 frames a second"></p>
+The Status tab's Display row, while the governor holds the rate at 30 frames a second:
 
-The switch on the Performance panel, "Lower the frame rate when the display cannot keep up", is on by default; off, the set rate is exact, and so is a rate asked for on the command line with `--fps`. `GLASS_BENCH_DELAY_MS` in the display's environment adds that many milliseconds to every frame's painting, so the painters grow to their most and the governor steps down, which is how both are watched at work on a machine that would never overrun. The display must have a window, since a headless run paints nothing and so has nothing to judge:
+```text
+Display    showing · DISPLAY=:0 · opens after 60 s · lowered to 30 fps
+```
+
+The switch on the Performance panel, "Lower the frame rate when the display cannot keep up", is on by default and is kept as `frame.rate.governor` in `[current]` of the meter configuration, on unless it says `False`; off, the set rate is exact, and so is a rate asked for on the command line with `--fps`. `GLASS_BENCH_DELAY_MS` in the display's environment adds that many milliseconds to every frame's painting, so the painters grow to their most and the governor steps down, which is how both are watched at work on a machine that would never overrun. The display must have a window, since a headless run paints nothing and so has nothing to judge:
 
 ```sh
 GLASS_BENCH_DELAY_MS=30 GLASS_LOG=info glass --remote --dev
 ```
 
-With 30 milliseconds added, a remote set to 60 frames a second says "governor: 45 fps" after five seconds and "governor: 30 fps" after ten, and holds there; `GLASS_PROFILE` beside it shows the paint stage carrying the added time and the frames a second settling at the lowered rate.
+With 30 milliseconds added, a remote set to 60 frames a second says "governor: 45 fps" once the painters have grown to their most and "governor: 30 fps" five seconds after that, and holds there; `GLASS_PROFILE` beside it shows the paint stage carrying the added time and the frames a second settling at the lowered rate.
+
+## A player standing still
+
+On a screen that is the display's own (no kiosk, or glass-evo holding it) the display draws 15 frames a second from three seconds after the player last played or the screen was last touched, never faster than the rate in force, and is back at its full rate with the next note or touch. Under a kiosk and on a remote the display does not slow down for a player standing still.
+
+What reaches the window follows what changed. The theme alone is sent by the boxes that changed, none when nothing did. With a face over the theme the whole picture is sent, and where the same face stands over the same picture, drawn the same as on the frame before, the window is given nothing.
 
 ## What to turn
 
@@ -238,8 +252,8 @@ With 30 milliseconds added, a remote set to 60 frames a second says "governor: 4
 | A large spectrum on any Pi below the 5 | The frame rate to 20, or the spectrum's size in the theme. |
 | The analyser on a Pi 4 or below | The frame rate to 30; fewer `bins`; plain bars rather than rounded or outlined ones; `bgr.alpha = 1`. |
 | A Raspberry Pi Zero 2 W | Light themes at 15 frames a second; an 800x480 theme rather than a 1280x720 one. |
-| Records and reels look stepped | Rotation quality to High in the Rotation section: 15 redraws a second instead of 8. |
-| A theme fine at 30 but the fan runs | Rotation quality to Medium or Low; 25 frames a second. |
+| Records and reels look stepped | A higher frame rate: a record or a reel turns at every frame. |
+| A theme fine at 30 but the fan runs | 25 frames a second. |
 | Fanart with fades on a small player | A longer change interval, or no transition. |
 | Measuring a change | `GLASS_PROFILE=1`, the governor pinned, ten seconds per meter, the same eight meters. |
 

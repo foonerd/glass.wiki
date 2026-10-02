@@ -262,7 +262,7 @@ progress.bg.color = 40,40,40
 
 Infinity belongs on `repeat` as its fourth file; shuffle keeps two. Volume and progress each come as a number, a drawn or picture slider, a knob or an arc; the reference has every style with its drawings.
 
-<p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators"></p>
+<p align="center"><img src="images/playback-indicators.png" width="640" alt="Playback indicators: a LED with one colour per state, in state order"></p>
 
 ## Editing a theme in place from a computer
 
