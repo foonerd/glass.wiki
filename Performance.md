@@ -136,45 +136,46 @@ A heavy theme sits at 85 to 140 MB resident on a 32 bit system, a light one near
 
 ## The player with the kiosk, and with glass-evo in its place
 
-Three ways the same player can have its screen, measured alike on two players: the kiosk alone, its browser showing Volumio's playback page; the kiosk with Glass as a screensaver over it; and [glass-evo](https://github.com/foonerd/glass-evo) in the kiosk's place (see [[Screen]]). The same theme and meter on both (the looks reference theme, its waterfall meter, 30 frames a second), the same queue of tracks from its first, shuffle off. Each state settled for most of a minute, then one minute of steady play and one minute with "next" every ten seconds; every process sampled each second. The Raspberry Pi 5 has a DSI panel the display turns by 270 degrees when it draws on the screen itself; the x86 player is a virtual machine with no graphics acceleration, where glass-evo keeps an X server of its own.
+Three ways the same player can have its screen, measured alike on two players: the kiosk alone, its browser showing Volumio's playback page; the kiosk with Glass as a screensaver over it; and [glass-evo](https://github.com/foonerd/glass-evo) in the kiosk's place (see [[Screen]]). The same theme and meter on both (the looks reference theme, its waterfall meter across the whole screen, sixty frames a second, the most the display is asked for), the same queue of tracks from its first, shuffle off. Each state settled for most of a minute, then one minute of steady play, one minute with "next" every ten seconds, and forty seconds paused; every process sampled each second. The Raspberry Pi 5 has a DSI panel the display turns by 270 degrees when it draws on the screen itself; the x86 player is a virtual machine with no graphics acceleration, where glass-evo keeps an X server of its own.
 
-Memory in use, as `free` gives it:
+Memory in use while playing, as `free` gives it:
 
 | Player | The kiosk alone | The kiosk, Glass over it | glass-evo |
 | --- | --- | --- | --- |
-| Raspberry Pi 5 | 1041 MB | 1064 MB | 793 MB |
-| x86, virtual machine | 919 MB | 966 MB | 721 MB |
+| Raspberry Pi 5 | 931 MB | 981 MB | 674 MB |
+| x86, virtual machine | 939 MB | 1011 MB | 746 MB |
 
 Where it goes, as each process's proportional share:
 
 | Process | Pi 5, kiosk and Glass | Pi 5, glass-evo | x86, kiosk and Glass | x86, glass-evo |
 | --- | --- | --- | --- | --- |
-| The browser (every process of it) | 417 MB | none | 466 MB | none |
-| The X server | 46 MB | none | 41 MB | 45 MB |
-| The window manager | 8 MB | none | 9 MB | none |
-| The display (Glass, or glass-evo) | 46 MB | 64 MB | 83 MB | 114 MB |
-| The player's backend (node) | 186 MB | 186 MB | 209 MB | 208 MB |
-| mpd | 45 MB | 57 MB | 45 MB | 47 MB |
+| The browser (every process of it) | 434 MB | none | 463 MB | none |
+| The X server | 46 MB | none | 38 MB | 46 MB |
+| The window manager | 8 MB | none | 9 MB | 11 MB |
+| The display (Glass, or glass-evo) | 46 MB | 68 MB | 84 MB | 105 MB |
+| The player's backend (node) | 193 MB | 190 MB | 221 MB | 227 MB |
+| mpd | 45 MB | 57 MB | 45 MB | 46 MB |
 
-Processor, as a percentage of one core: what draws the screen, the whole player, and the player's busiest second.
+Processor, as a percentage of one core: what draws the screen, the whole player in brackets, and the player's busiest second after the comma.
 
-| Player and state | Steady: what draws | Steady: whole player | Busiest second | With "next": what draws | With "next": whole player | Busiest second |
-| --- | --- | --- | --- | --- | --- | --- |
-| Pi 5, the kiosk alone | browser 27.1 | 31.4 | 61 | browser 35.1 | 41.8 | 94 |
-| Pi 5, the kiosk, Glass over it | Glass 27.5, X 1.4, browser 0.2 | 34.5 | 41 | Glass 27.4, X 1.4, browser 1.6 | 40.6 | 79 |
-| Pi 5, glass-evo | glass-evo 34.1 | 44.7 | 52 | glass-evo 40.1 | 50.3 | 75 |
-| x86, the kiosk alone | browser 7.3 | 7.3 | 15 | browser 8.8 | 8.0 | 20 |
-| x86, the kiosk, Glass over it | Glass 14.0, X 4.6, browser 0.3 | 20.8 | 28 | Glass 13.5, X 4.5, browser 1.2 | 21.7 | 35 |
-| x86, glass-evo | glass-evo 14.7, X 4.6 | 21.9 | 31 | glass-evo 16.2, X 4.6 | 24.4 | 46 |
+| Player and state | Steady play | "Next" every ten seconds | Paused |
+| --- | --- | --- | --- |
+| Pi 5, the kiosk alone | browser 41.1 (42.9), 49 | browser 35.3 (38.3), 84 | browser 34.8 (38.2), 48 |
+| Pi 5, the kiosk, Glass over it | Glass 46.4, X 2.5, browser 0.5 (59.0), 67 | Glass 45.8, X 2.6, browser 2.1 (64.6), 103 | browser 36.6, Glass 3.3 on its way off the screen (41.5), 64 |
+| Pi 5, glass-evo | glass-evo 36.8 (47.9), 72 | glass-evo 45.9 (58.8), 101 | glass-evo 23.8 (28.7), 44 |
+| x86, the kiosk alone | browser 6.3, X 0.4 (8.3), 32 | browser 10.7, X 0.7 (12.9), 28 | browser 6.8, X 0.5 (8.5), 14 |
+| x86, the kiosk, Glass over it | Glass 27.8, X 8.1, browser 0.2 (37.5), 48 | Glass 27.3, X 8.0, browser 1.9 (37.4), 47 | browser 6.8, Glass 2.1 on its way off the screen (12.8), 40 |
+| x86, glass-evo | glass-evo 27.5, X 8.1 (37.0), 46 | glass-evo 26.9, X 7.2 (35.9), 54 | glass-evo 15.9, X 2.4 (20.6), 38 |
 
 What the numbers say:
 
-- **The saving is memory, and it is the browser.** With glass-evo in the kiosk's place the player has about 250 MB less in use on the Raspberry Pi and about 200 MB less on x86 than with the kiosk alone, and some 270 and 250 MB less than with the kiosk and Glass together. On the Pi the X server goes too; on x86 it stays, a small part of the whole.
-- **It is not a saving of processor time.** A meter drawn across the whole screen thirty times a second costs more than a browser page that mostly stands still: 34 percent of a core against 27 on the Pi, 15 with the X server's 5 against 7 on the x86 machine.
-- **A change of track** is where the browser works hardest: 35 percent on the Pi with its busiest second at 94. glass-evo rose to 40 percent with its busiest second at 75. Covered by Glass, the browser does next to nothing either way.
-- **On the Pi the same theme cost more on the screen itself than under the kiosk's X server**, 34 percent against 27.5; on x86, where both draw through X, the two were the same within a point.
+- **The saving is memory, and it is the browser.** With glass-evo in the kiosk's place the player has about 260 MB less in use on the Raspberry Pi and about 190 MB less on x86 than with the kiosk alone, and some 310 and 265 MB less than with the kiosk and Glass together. On the Pi the X server goes too; on x86 it stays, a small part of the whole.
+- **On the Pi the same theme now costs less on the screen itself than under the kiosk's X server**: 36.8 percent of a core against Glass's 46.4 with the X server's 2.5, at sixty frames a second. On x86, where both draw through X, the two are the same within a point.
+- **A player standing still is where the browser costs most for what it shows.** Paused, Volumio's playback page takes 35 percent of a core on the Pi; glass-evo with its clock and its bar takes 24, drawn fifteen times a second and sent to the screen only when something changes. On the virtual machine, which draws everything in software, the picture is the other way round: the browser's 7 against glass-evo's 16 with the X server's 2.
+- **A change of track** costs glass-evo nine points over steady play on the Pi, the cover's colours and the bar's glass made anew for each track, and nothing on x86. The busiest second is about the same with either on the Pi, a hundred percent of one core.
+- **A meter across the whole screen sixty times a second is not free.** Playing, the kiosk's page alone costs about what glass-evo costs on the Pi and far less on x86; what glass-evo gives for it is the meters as the player's interface, in a quarter of a gigabyte less. At thirty frames a second the display costs markedly less; [Glass at five frame rates](#glass-at-five-frame-rates-the-eight-meters-averaged) above has the shape of it.
 
-One run of each state on each player, on 2026-10-01 with Glass 0.8.0 and glass-evo 0.1.10; the benchmark above averages many. The x86 figures are a virtual machine's and say more about memory than about what real graphics hardware does.
+One run of each state on each player, on 2026-10-02 with Glass 0.8.2 and glass-evo 0.1.11; the benchmark above averages many. The x86 figures are a virtual machine's and say more about memory than about what real graphics hardware does. Before Glass 0.8.2 and glass-evo 0.1.11 the face cost more than this: the display made a new copy of the picture for it on every frame, a standing clock was drawn and sent sixty times a second, and the moment between two tracks was taken for the player standing still.
 
 ## The audio tap
 
