@@ -9,7 +9,8 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 | | |
 | --- | --- |
 | Player | Volumio 4 (Bookworm) on a Raspberry Pi 3, 4, 5 or Zero 2 W, or on a PC. |
-| Screen | Any screen the Touch Display plugin drives: DSI, HDMI, or a USB display. A player without a screen can still serve remote displays. |
+| Screen | Any screen the Touch Display plugin drives: DSI, HDMI, or a USB display. On a player with a screen and no kiosk at all Glass draws on the screen itself; the [[Screen]] page has it. A player without a screen can still serve remote displays. |
+| Network | The player on the internet for the install: the release comes from GitHub, and the installer brings the libraries the display needs (SDL2, EGL, OpenGL) where the player lacks them. |
 | Themes | Bundled with the plugin, and hundreds more in the [[Catalog]]. |
 
 | Device | How it runs |
@@ -51,7 +52,7 @@ If PeppyMeter Screensaver was installed, Glass takes its themes and settings ove
 
 ## First look
 
-Play something. After the screensaver timeout (sixty seconds by default) the meters appear; a touch or a click on the screen brings Volumio's interface back, and the meters return after the timeout, unless the tap lands on one of the theme's controls while they are on (Interactive controls on the settings page), when it acts on the player instead. Pausing turns the meters off; playing brings them back.
+Play something. After the screensaver timeout (sixty seconds by default) the meters appear; a touch or a click on the screen brings Volumio's interface back, and the meters return after the timeout, unless the tap lands on one of the theme's controls while they are on (Interactive controls on the settings page), when it acts on the player instead. Pausing or stopping turns the meters off after the persist time (thirty seconds by default); playing brings them back. On a player with no kiosk, or with glass-evo on the screen, the display stays on the screen and a touch outside a control does nothing: the [[Screen]] page has it.
 
 ## Choose a theme
 
@@ -60,11 +61,12 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 <p align="center"><img src="images/manager-themes.png" width="720" alt="The Manager's Themes tab"></p>
 
 - **Themes** lists what is installed, with a preview of every meter, drawn by the display itself. Put a theme on show, choose which of its meters show and how they rotate, or remove it. Car Dash on the same tab switches between a day theme and a night theme, by the clock or by the sun.
-- **Face** shows the player's meters live in the browser, following the theme and the meter the player shows; a button puts them full screen, and a tap on the theme's controls acts on the player. "Open Anymote" is Anymote, any remote, a remote from anywhere: the same face on a page of its own, `http://<player>.local:5582/anymote`, for any browser: a phone or a tablet keeps it on its home screen as a full-screen app.
+- **Face** shows the player's meters live in the browser, following the theme and the meter the player shows; a button puts them full screen, and a tap on the theme's controls acts on the player. With glass-evo installed it can carry glass-evo's clock and controls over the theme; the Screen tab says when. "Open Anymote" is Anymote, any remote, a remote from anywhere: the same face on a page of its own, `http://<player>.local:5582/anymote`, for any browser: a phone or a tablet keeps it on its home screen as a full-screen app.
 - **Catalog** installs themes from the community collection with one press, filtered by your screen's size.
 - **Appearance** turns the artist fanart slideshow on for themes that have a place for it, and sets the fonts the text is drawn in, fonts of your own uploaded there among them.
 - **Backups** keeps named snapshots of your settings, and moves them between players.
-- **System** upgrades Glass to the latest release with one press, sets a performance profile for the player, whether a theme's controls act when tapped, whether computers on the network may edit the themes, and what Glass writes to the journal.
+- **Screen** says what the display draws on and whose the screen is, sets rotation, pointer and touch on a screen Glass draws on itself, and, where glass-evo is installed, hands the screen to the Glass interface and back, sets how it looks, and says what the Face tab and Anymote show. The [[Screen]] page has it.
+- **System** upgrades Glass to the latest release with one press and offers test releases when asked, gets, updates and removes glass-evo, the Glass interface (a preview), sets a performance profile for the player, whether a theme's controls act when tapped, whether computers on the network may edit the themes, and what Glass writes to the journal.
 - **Remotes** serves the meters to other screens on the network.
 - **Status** shows what plays, what is measured, the display's state, and the rest of the player at a glance: theme folders, fonts, the network share, Car Dash, the controls, the performance profile.
 
@@ -74,7 +76,7 @@ The settings page holds what operates the display: the screensaver timeout, the 
 
 ## A second screen: remote displays
 
-Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC, and on an Android phone or tablet. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network.
+Glass runs as a remote display on any Linux or Windows machine with a screen, a Raspberry Pi on the wall, a laptop, a PC, and on an Android phone or tablet. It shows the player's meters with the player's theme, or with a theme of its own, fed over the network. A remote comes in two flavours: the standalone from Glass's releases, described here, and the bundle from glass-evo's releases, the same display with the Glass interface in it, a clock, a date and a bar of controls; it is installed the same way, and the [[Remotes]] page has both.
 
 Nothing to install on a phone, a tablet or a laptop at hand: [[Anymote]], any remote, a remote from anywhere, is the same face in the browser, `http://<player>.local:5582/anymote`, with the controls.
 
@@ -84,7 +86,7 @@ Open the Manager's Remotes tab and turn "Serve remote displays" on. The three po
 
 ### On the second machine
 
-1. Download the release archive for its processor from the [releases page](https://github.com/foonerd/glass/releases): `glass-<version>-x64.tar.gz` for a PC, `armv8` for a 64 bit Raspberry Pi OS, `armv7` for a 32 bit one.
+1. Download the release archive for its processor from the [releases page](https://github.com/foonerd/glass/releases): `glass-<version>-x64.tar.gz` for a PC, `armv8` for a 64 bit Raspberry Pi OS, `armv7` for a 32 bit one, `arm` for an ARMv6 board.
 2. Unpack it and run the installer as the user who will run the display:
 
 ```sh
@@ -122,8 +124,11 @@ Open that page in any browser on the network, or start "Glass Remote Settings".
 2. **Theme.** Follow the player, its theme and meter selection as the player has them, changing when the player's change, and by default the very meter the player shows at each moment; or an own theme from the player's installed themes, with the remote's own choice of meters and rotation; or a theme from a folder on the remote's own machine, or a share mounted there.
 3. **Display.** Full screen with the theme fitted to the screen, a window, or a frameless window at a fixed place; the screen to open on, on a machine with several; a frame rate of the remote's own if wanted. On the keyboard, Escape leaves full screen so this page can be used on the same machine, F takes the screen back, Q quits.
 4. **Levels.** A gain for this remote's needles and bars, when the theme reads quiet or loud on the second screen, and a spectrum decay of the remote's own when the bars should fall more slowly.
-5. **This remote.** Its name, the page's port, its log level, and the configuration as a file to download, or to upload from another remote.
-6. Press Apply. Every change applies while the display runs.
+5. **The Glass interface**, on a bundle only: whether this remote shows glass-evo's clock and controls where the player's screen shows them, always, or never.
+6. **This remote.** Its name, the page's port, its log level, and the configuration as a file to download, or to upload from another remote.
+7. Press Apply. Every change applies while the display runs.
+
+The Status panel at the top of the page says what the remote is doing: the player, the channel, the frames it receives, the theme and the meter on show.
 
 The player's Remotes tab lists the remote with a link back to its settings page. The [[Remotes]] page has the details, the wire and the API.
 
@@ -133,6 +138,7 @@ The player's Remotes tab lists the remote with a link back to its settings page.
 | --- | --- |
 | [[Settings]] | Every setting on the plugin's page. |
 | [[Manager]] | The manager's tabs and its API. |
+| [[Screen]] | The player's screen, and glass-evo, the Glass interface in the kiosk's place. |
 | [[Themes]] | What a theme is made of, and how to make one. |
 | [[Meters-Reference]] | Every key of `meters.txt`. |
 | [[Spectrum]] | Placing a spectrum, the analyser's looks and palettes, the stereo bank behind them. |

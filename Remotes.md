@@ -17,17 +17,17 @@ A player with no screen of its own, a headless box in a rack, sets its display t
 A remote comes in two flavours. Both are the same display with the same settings page, configuration and menu entries, and one is installed in the other's place whenever wanted: the settings stay.
 
 - **Standalone**, from [Glass's releases](https://github.com/foonerd/glass/releases): the player's theme and nothing over it.
-- **Bundle**, from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases): the same display with the Glass interface in it, a clock and the date when the player stands still and a bar of controls (previous, play or pause, next, volume, and more), in the player's look. It shows them where the player's own screen shows them, which is when glass-evo holds that screen; the remote's settings page can have them always, or never. The controls need a touch screen or a mouse on the remote; the clock needs neither. The player needs Glass 0.8.20 or later.
+- **Bundle**, from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases): the same display with the Glass interface in it, a clock and the date when the player stands still and a bar of controls (previous, play or pause, next, volume, and more), in the player's look. It shows them where the player's own screen shows them, which is when glass-evo holds that screen; the remote's settings page can have them always, or never. The controls need a touch screen or a mouse on the remote; the clock needs neither. The player needs Glass 0.8.20 or later. The glass-evo wiki's [On a remote display](https://github.com/foonerd/glass-evo/wiki/On-a-Remote-Display) page has the bundle in full.
 
 | | Standalone | Bundle |
 | --- | --- | --- |
-| Linux (x64, armv8, armv7) | yes | yes, from glass-evo 0.1.18 |
+| Linux (x64, armv8, armv7, and arm for ARMv6) | yes | yes, from glass-evo 0.1.18 |
 | Windows (10 or later, 64 bit) | yes | yes, from glass-evo 0.1.19 |
 | Android (7 or later) | yes | yes, from glass-evo 0.1.20 |
 
 On Android both flavours are the one app, **Glass Remote**, under the one key: one installs over the other and the settings stay. Android itself refuses an app built on an older Glass than the one installed, so change flavour to one built on the same Glass or a newer one, or uninstall first.
 
-For a device with nothing installed, [[Anymote]] shows the Glass interface in any browser.
+For a device with nothing installed, [[Anymote]] can show the Glass interface in any browser: the player's Screen tab says when ([[Screen]], "The Face tab and Anymote show").
 
 ## Running a remote
 
@@ -36,13 +36,13 @@ glass --remote                         # as the remote's settings say; a first s
 glass --remote living-room.local       # add this player and show it
 glass --remote discover                # listen ten seconds for players' beacons and add the first
 glass --remote --settings              # the settings page in a browser, of the remote already running or of this one
-glass --remote --dev                   # a movable window at the theme's exact size, titled with the meter on show; nothing saved
+glass --remote --dev                   # a movable window at the theme's exact size, titled with the meter on show; the window's mode is not kept
 glass --remote 192.168.1.20 --manager-port 5590 --name Kitchen --cache /var/lib/glass-remote --config /etc/glass-remote.json
 ```
 
 A remote is set up on a page of its own, served by the same `glass` process on port 5583 (`page_port` in its configuration) at `http://<remote>:5583/`, and reachable from any browser on the network; the manager's Remotes tab links to it.
 
-<p align="center"><img src="images/remote-page.png" width="720" alt="The remote's settings page"></p>
+<p align="center"><img src="images/remote-page.png" width="720" alt="The remote's settings page, the standalone remote"></p>
 
 The page holds:
 
@@ -53,22 +53,52 @@ The page holds:
 <p align="center"><img src="images/remote-fitted.png" width="640" alt="A 1024x600 theme fitted to a 1280x720 screen"></p>
 
 - **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched. A spectrum decay of this remote's own, 0.5 to 0.99, lets a bar fall by at most that share of its height per frame (0.85 fast, 0.98 slowly); empty or 0 shows the bars as the player sends them.
-- **The Glass interface**, on a bundle only (the page's title then says "with glass-evo" and its version): what the player's screen shows, the Glass interface always, or the theme alone (`face` in the configuration: `follow`, `always`, `off`). The Status says whether it is shown now.
+- **The Glass interface**, on a bundle only (the line under the page's title then ends "with glass-evo" and its version). "This remote shows": what the player's screen shows (the face when glass-evo holds the player's own screen, the theme alone when the kiosk does; as installed), the Glass interface always (the face whoever holds the player's screen), or the theme alone (`face` in the configuration: `follow`, `always`, `off`). The Status panel says whether it is shown now, "Glass interface: shown" or "not shown", and the remote's log says why.
+
+<p align="center"><img src="images/remote-page-bundle.png" width="720" alt="The settings page of a bundle: the Glass interface panel, and the Status row that says whether it is shown"></p>
+
 - **This remote.** Its name, as the player's manager lists it, and the page's port. The log level of this remote (error, warn, info, verbose, trace) applies at once, over the environment's `GLASS_LOG`. "Download the configuration" saves it as a file and "Upload a configuration" applies one from this or another remote at once; folder paths in it are kept as they are.
 
 A change applies while the display runs: the session starts again in the same process with the new settings, and the window stays up when its mode has not changed. The configuration is `$XDG_CONFIG_HOME/glass-remote/config.json` (`~/.config/glass-remote/config.json`; `%APPDATA%\glass-remote\config.json` on Windows), or the file `--config` names; `--remote HOST` and `--remote discover` add to it and `--name` sets the name in it. When no player is set, or the player cannot be reached, or its theme cannot be brought, the window says so and where the page is, and tries again every five seconds.
 
-On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, with the theme, meter and rotation as the page says, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`, `customfonts/`; a style set in an uploaded font is pointed at the copy under `customfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is and where its page is, and draws. A tap on one of the theme's controls acts on the player through the channel, when the controls are on (the player's "Interactive controls" setting, which the remote follows); any other touch on a remote plays or pauses the player. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`. Starting a second remote on a machine where one runs opens nothing: it says where the running one's page is, and with `--settings` opens it.
+On start the remote reads the player's configuration and theme from the manager into `<cache>/<player>/` (`config/meter.txt` and `config/spectrum.txt` pointed into that home, with the theme, meter and rotation as the page says, `templates/<theme>/`, `templates_spectrum/<theme>/`, `fonts/`, `format-icons/`, `webfonts/`, `customfonts/`, and on a bundle `faces/<name>/face.txt`, the player's look where it is a face theme; a style set in an uploaded font is pointed at the copy under `customfonts/`), each file kept with its checksum so a later start brings only what changed. It then subscribes to the frames, connects to the channel, says who it is and where its page is, and draws. A tap on one of the theme's controls acts on the player through the channel, when the controls are on (the player's "Interactive controls" setting, which the remote follows); any other touch on a standalone remote plays or pauses the player. On a bundle showing the Glass interface a touch on the picture brings its bar or sends it away and does not play or pause, as on the player's own screen. `--cache` defaults to `$XDG_CACHE_HOME/glass-remote` or `~/.cache/glass-remote`. Starting a second remote on a machine where one runs opens nothing: it says where the running one's page is, and with `--settings` opens it.
 
 Every other switch of `glass` applies: `--headless`, `--output`, `--fps`, `--meter`, `--theme` (a theme the remote has in its home).
 
-### Installing on Linux
+## Installing a remote
 
-The release archives hold `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which.
+The standalone remote is installed from [Glass's releases](https://github.com/foonerd/glass/releases) as below. The bundle is installed the same way from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases), with `glass-evo-<version>` in the place of `glass-<version>` in every file name: the installers are the same ones.
+
+### On Linux
+
+The release carries one archive per processor, `glass-<version>-<arch>.tar.gz`: `x64` for a PC, `armv8` for a 64-bit Raspberry Pi OS, `armv7` for a 32-bit one, `arm` for an ARMv6 board. Each holds `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which.
+
+### On Windows
+
+The release carries `glass-<version>-windows-x64.zip` with `glass.exe`, the `SDL2.dll` it loads and `remote\windows\install.ps1`. Unpack it and run the installer in a PowerShell window as the user who will run the display:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File glass-<version>-windows-x64\remote\windows\install.ps1
+```
+
+It puts `glass.exe` and `SDL2.dll` under the user's programs folder (`%LOCALAPPDATA%\Programs\Glass Remote`) and two entries in the Start menu, **Glass Remote** and **Glass Remote Settings**; `-Startup` also starts the display with the session, and `-Check` only says where the files would come from and which flavour they are. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which. Nothing needs administrator rights and nothing else needs installing; Windows 10 or later, 64 bit, is what the binary runs on. `uninstall.ps1` takes it out again, `-Purge` also the configuration (`%APPDATA%\glass-remote`) and the cache (`%LOCALAPPDATA%\glass-remote`). The binary also runs straight from the unpacked folder, `glass.exe --remote`, with every switch of the Linux one.
+
+The Windows binary is the same display, cross-compiled with MinGW-w64 against the SDL project's MinGW package (`scripts/ship-windows.sh`; the builder image of `scripts/builder/Dockerfile` for a machine without MinGW). It is a remote only: the tap, the ring and the player's side are not in it. It is a windowed program: no console opens behind the meters when a Start menu entry starts it; started from a PowerShell or cmd window, it writes its lines to that window (the prompt comes back at once, since Windows does not wait for a windowed program), and `glass.exe --help` answers there. The executable carries the remote's icon and a version block, so Explorer, the taskbar and the file's Properties show what it is.
+
+Two things Windows itself does on a first start:
+
+- **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
+- **The signature.** From 0.7.22 the binary and the installer scripts are signed through Azure Artifact Signing, under Microsoft's public root and timestamped, so SmartScreen does not ask and Smart App Control lets the program run; the file's Properties show the signature on the Digital Signatures tab. A build made by hand from the source is not signed: SmartScreen then warns about a program it has not seen, "More info" and "Run anyway" let it run, and Smart App Control, where it is on, refuses it.
+
+### On Android
+
+The release carries `glass-<version>-android.apk`. Download it on the phone or tablet, open it, and allow the install when Android asks about apps from this source; the app is not in the Play Store. Open **Glass Remote**. The first start shows the settings page's address on the screen, the device's own address on its network; open that page in the phone's own browser at `http://127.0.0.1:5583/`, or from any machine on the network at the address shown, and add the player. The app runs landscape with the theme fitted to the screen, keeps the screen on while it shows, and holds a Wi-Fi multicast lock so the players' announcements reach it; it asks for no permission beyond the network. Its configuration and what it brings from players live in the app's own storage, removed with the app. Its lines go to the system log under the tag `glass`, read with `adb logcat -s glass`. Android 7 or later; 64 bit arm, 32 bit arm and x86_64 devices.
+
+The app is SDL's Android activity around the same display: the display is built as a library, `libmain.so`, that the activity loads and enters, and it runs as a remote with the settings above. `scripts/ship-android.sh` builds it, `scripts/android/Dockerfile` is the image with the Android SDK, NDK and emulator for a machine without them, and the release workflow builds and signs it. Every version carries the project's signing key, so an update installs over the previous one.
 
 ## The manager's Remotes tab
 
-Lists the remotes connected to the channel (name, address, release, screen, since when, and a link to each one's settings page) and those receiving frames (with the count sent), the ports, and whether the frames daemon runs.
+Turns the serving of remotes on, sets the three ports, and lists the remotes connected to the channel (name, address, release, screen, since when, and a link to each one's settings page) and those receiving frames (with the count sent), and whether the frames daemon runs.
 
 <p align="center"><img src="images/manager-remotes.png" width="720" alt="The Remotes tab"></p>
 
@@ -90,28 +120,7 @@ sequenceDiagram
     Note over R: draws. A config line with another version starts the session again, a showing line switches the meter
 ```
 
-### Installing on Windows
-
-The release carries `glass-<version>-windows-x64.zip` with `glass.exe`, the `SDL2.dll` it loads and `remote\windows\install.ps1`. Unpack it and run the installer in a PowerShell window as the user who will run the display:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File glass-<version>-windows-x64\remote\windows\install.ps1
-```
-
-It puts `glass.exe` and `SDL2.dll` under the user's programs folder (`%LOCALAPPDATA%\Programs\Glass Remote`) and two entries in the Start menu, **Glass Remote** and **Glass Remote Settings**; `-Startup` also starts the display with the session. Nothing needs administrator rights and nothing else needs installing; Windows 10 or later, 64 bit, is what the binary runs on. `uninstall.ps1` takes it out again, `-Purge` also the configuration (`%APPDATA%\glass-remote`) and the cache (`%LOCALAPPDATA%\glass-remote`). The binary also runs straight from the unpacked folder, `glass.exe --remote`, with every switch of the Linux one.
-
-The Windows binary is the same display, cross-compiled with MinGW-w64 against the SDL project's MinGW package (`scripts/ship-windows.sh`; the builder image of `scripts/builder/Dockerfile` for a machine without MinGW). It is a remote only: the tap, the ring and the player's side are not in it. It is a windowed program: no console opens behind the meters when a Start menu entry starts it; started from a PowerShell or cmd window, it writes its lines to that window (the prompt comes back at once, since Windows does not wait for a windowed program), and `glass.exe --help` answers there. The executable carries the remote's icon and a version block, so Explorer, the taskbar and the file's Properties show what it is.
-
-Two things Windows itself does on a first start:
-
-- **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
-- **The signature.** From 0.7.22 the binary and the installer scripts are signed through Azure Artifact Signing, under Microsoft's public root and timestamped, so SmartScreen does not ask and Smart App Control lets the program run; the file's Properties show the signature on the Digital Signatures tab. A build made by hand from the source is not signed: SmartScreen then warns about a program it has not seen, "More info" and "Run anyway" let it run, and Smart App Control, where it is on, refuses it.
-
-### Installing on Android
-
-The release carries `glass-<version>-android.apk`. Download it on the phone or tablet, open it, and allow the install when Android asks about apps from this source; the app is not in the Play Store. Open **Glass Remote**. The first start shows the settings page's address on the screen, the device's own address on its network; open that page in the phone's own browser at `http://127.0.0.1:5583/`, or from any machine on the network at the address shown, and add the player. The app runs landscape with the theme fitted to the screen, keeps the screen on while it shows, and holds a Wi-Fi multicast lock so the players' announcements reach it; it asks for no permission beyond the network. Its configuration and what it brings from players live in the app's own storage, removed with the app. Its lines go to the system log under the tag `glass`, read with `adb logcat -s glass`. Android 7 or later; 64 bit arm, 32 bit arm and x86_64 devices.
-
-The app is SDL's Android activity around the same display: the display is built as a library, `libmain.so`, that the activity loads and enters, and it runs as a remote with the settings above. `scripts/ship-android.sh` builds it, `scripts/android/Dockerfile` is the image with the Android SDK, NDK and emulator for a machine without them, and the release workflow builds and signs it. Every version carries the project's signing key, so an update installs over the previous one.
+The configuration's version covers the theme, the meter configuration, whose the player's screen is and the look chosen for glass-evo, so a remote starts its session again when any of them changes: a bundle following the player's screen puts its face on, or takes it off, within a few seconds of the screen changing hands.
 
 ## The wire, protocol 2
 
@@ -202,7 +211,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 
 ## The remote's page API
 
-The page's routes, on the remote's own port, answer JSON: `GET /api/state` (the configuration, the status: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the page's address), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/config/export` (the configuration as a file), `POST /api/config/import` (a configuration, checked and applied at once), `POST /api/window` (`mode`: `fullscreen`, `windowed` or `frameless`, applied to the open window at once, for the run), `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the player's installed themes with their meters, from its manager), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
+The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`config`, the configuration; `status`: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the rate in force, the page's address, and `face_shown`; `release` and `protocol`; `face`, the face a bundle was built with, null on the standalone; `configPath` and `cache`), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/config/export` (the configuration as a file), `POST /api/config/import` (a configuration, checked and applied at once), `POST /api/window` (`mode`: `fullscreen`, `windowed` or `frameless`, applied to the open window at once, for the run), `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the installed themes of the player on show with their meters, from its manager; `?id=` for another of the remote's players), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
 
 ## Artwork on a remote
 

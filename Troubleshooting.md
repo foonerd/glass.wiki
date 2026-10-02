@@ -4,7 +4,7 @@ Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wro
 
 <p align="center"><img src="images/status-find-a-problem.png" width="720" alt="Find a problem on the Status tab: the findings for a symptom"></p>
 
-The sheet below it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last thing the display said before it left. The System tab's Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
+The sheet below it says whether the display is up, which theme is on show, whether what plays is measured, which displays and remotes are connected, and the last problems Glass wrote to the journal. The System tab's Logging panel shows the last three hundred lines Glass wrote and downloads a thousand as a file for a report; set the level to Info or Verbose there first, reproduce, then download. Most questions end there. The [[Logging]] page has the levels and what each line means.
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
@@ -39,7 +39,7 @@ Before 0.7.66 the install brought PeppyMeter Screensaver's themes and the four b
 | Is music playing? | The meters appear while the player plays, after the screensaver timeout. |
 | The timeout | The Display section of the [[Settings]] page. Set the Touch Display plugin's own screensaver longer than Glass's, or off. |
 | The display output | Display :0 for the player's own screen. "No screen of its own" opens no window on purpose. |
-| The Status tab's display line | "left (why)" says why the display last stopped; a display that died at once names the reason in the log. |
+| The Status tab | The Display row says "showing" or "not showing" and after how long the display opens. The Recent problems row has the last warnings and errors Glass wrote, a display that died among them; Find a problem, "The display dies at once or keeps restarting", reads them for you. |
 
 ## The meters show but do not move
 
@@ -63,8 +63,7 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 
 | Line | Meaning |
 | --- | --- |
-| `the shipped binary for this machine is missing or is the wrong CPU` | The plugin zip did not match the player, or a library it needs is missing. Install the zip from the releases page for your player; SDL2 is part of Volumio. |
-| `could not open the window` | No X display at the number chosen, or the Touch Display plugin is not running. |
+| `the shipped binary for this machine is missing or is the wrong CPU` | The binary for this player's processor did not start: it is missing from the plugin, or a library it needs is. Install Glass again from the releases page (one zip holds every processor); the installer brings SDL2, EGL and OpenGL where they are missing, and says so when it could not. |
 | `Authorization required, but no authorization protocol specified` and `x11 not available` | On a player whose image runs its own kiosk (x86, and the products with a built-in screen) the X server runs as root and admits only root. Glass's install admits the player's own user; before 0.7.98 that took effect only when the kiosk next started, so nothing showed until then. Upgrade from the System tab, or restart the player once. |
 | `no screen to draw on: no X server, no Wayland and no KMS/DRM device` | Since 0.7.98. The player has nothing the display can open: no kiosk's X server is up and the kernel drives no screen (a graphics card with no kernel driver of its own, or no screen at all). Before 0.7.98 the display ran there and showed nothing. A player with no screen of its own is set so on the [[Settings]] page. |
 | `SDL error: EGL not initialized`, at every start, on a player without the Touch Display plugin | Before 0.8.16 the installer did not bring the two libraries the display needs to draw on a screen of its own, EGL and OpenGL; a player with a kiosk has them through its X server. Upgrade Glass from the Manager's System tab (the upgrade installs them), or run `sudo apt-get install -y libegl1 libgl1` on the player; the display comes up at its next start. |
@@ -100,18 +99,17 @@ Fixed in 0.7.96. A letter drawn as a grey block with a faint shape in it, the w 
 | The arm off the record | `tonearm.pivot.image` and the three angles; 0 points right and negative angles turn clockwise. |
 | Text cut and not scrolling | `playinfo.<field>.maxwidth`; the Scrolling section's mode and speeds. |
 | The ticker missing | `playinfo.ticker = True` and `playinfo.ticker.pos`. |
-| The window off the screen | The Display section's Meter position, or a theme drawn for a larger screen. |
+| The window off the screen | The Display section's Meter position, which may be negative (from 0.8.11) to move a theme up or left past the screen's edge, or a theme drawn for a larger screen: "Fit to screen" scales it. |
 
 The [[Meters-Reference]] has every key.
 
 ## Processor time
 
-Glass repaints only what changed, so a still theme is nearly free. What costs is what moves: a large spectrum, records and reels at a high rotation rate, a fanart slideshow with fades.
+Glass repaints only what changed, so a still theme is nearly free. What costs is what moves: a large spectrum, records and reels, a fanart slideshow with fades.
 
 | Lever | Where |
 | --- | --- |
-| Frame rate | The Frame rate section: 30 for needles, 20 on a Raspberry Pi 3 with a spectrum, 15 on a Zero 2 W. |
-| Rotation quality | The Rotation section: Medium redraws turning pictures 8 times a second. |
+| Frame rate | The Frame rate section: 30 for needles, 20 on a Raspberry Pi 3 with a spectrum, 15 on a Zero 2 W. A record or a reel is turned at every frame, so the frame rate is its lever too. |
 | The spectrum's size | The theme's `spectrum.size`; fewer or narrower bars in the spectrum theme. |
 | The analyser's look | Fewer `bins`, plain bars rather than rounded or outlined ones, `bgr.alpha = 1`, and 30 frames a second; the [[Performance]] page has what each look costs. |
 | The theme's size | An 800x480 theme on a small screen instead of a 1280x720 one scaled. |
@@ -129,6 +127,9 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 | The remote does not follow a theme change | The remote is set to a theme of its own; or its channel is down, which the Remotes tab shows. Since 0.7.5 a remote hears the configuration on every connection. |
 | The remote's settings page does not open | It is served on port 5583 of the remote's machine, not the player's; the first screen names the address. |
 | The page opens but every button says the remote did not answer | The remote has stopped (Q quits it; before 0.7.36 Escape did too) or its page moved: start it again and reload the page. From 0.7.36 Escape leaves full screen and keeps the remote running, so the page can be used on the same machine. |
+| A bundle shows the theme alone, no clock and no controls | Its settings page's "The Glass interface" is at "what the player's screen shows" and the kiosk holds the player's screen, or the player's Glass is older than 0.8.20 and does not say whose its screen is. The page's Status says "Glass interface: shown" or "not shown", and the remote's log says why. "The Glass interface always" shows it whatever the player's screen does. |
+| A touch on a bundle no longer plays or pauses | As it is meant where the Glass interface shows: a touch on the picture brings the bar of controls, and play or pause is a button on it, as on the player's own screen. The standalone remote, and a bundle set to the theme alone, play or pause on a touch. |
+| Android will not install the other flavour | Android refuses an app built on an older Glass than the one installed. Install a flavour built on the same Glass or a newer one (the app's version names it), or uninstall **Glass Remote** first; its settings go with it. |
 | The remote lists no themes from its own folder | The folder holds theme folders, or a `templates` folder with `templates_spectrum` beside it; a share must be mounted first, or named by its UNC path on Windows. "Read the folder" says what it found. |
 
 ## Controls and Car Dash
@@ -151,6 +152,8 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 | Symptom | Look at |
 | --- | --- |
+| The Face tab or Anymote shows the theme, where Volumio's interface or Now Playing is on the player's screen | As it is meant. The pages are Glass's picture, the theme and its meters, not a copy of the player's screen: a kiosk's own pages never appear in them. "The Face tab and Anymote show" on the Screen tab only says whether glass-evo's clock and controls lie over the theme; the [[Screen]] page has each choice. |
+| The Face tab and Anymote show no clock and no controls with glass-evo installed | "The Face tab and Anymote show" on the Screen tab is at "the theme alone", or at "what the player's screen shows" while the kiosk owns the screen: choose "the Glass interface, always", or hand the screen to glass-evo. The line under the choice says what the pages carry now. Where the row is not on the tab, glass-evo is older than 0.1.14: update it on the System tab. |
 | The face shows the theme but no title, time, volume or play state until something is tapped or the track changes | The state the player holds reaches a page only on a push from the player in releases before 0.7.43; from 0.7.43 a new page gets the state the plugin holds at once. Upgrade. |
 | Anymote does not open full screen by itself | No browser lets a page take the screen without a touch or a click. Keep it as an app on a phone or a tablet, launch a computer's browser in kiosk mode, or press the button; the [[Anymote]] page has the three. |
 | Anymote goes dark on a phone after a while | The phone's screen timeout: a page over plain HTTP may not keep the screen awake. Set the timeout longer in the phone's display settings while Anymote is the display. |
@@ -159,24 +162,25 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## The screen without a kiosk
 
-- **The Screen tab shows no rotation, pointer or touch controls.** The kiosk holds the screen, running or on its way: the Touch Display plugin is running or starting, or the kiosk unit is running or enabled at boot. That is as it should be: the kiosk is the player's interface, and Glass runs as a screensaver over it. The controls apply only on a player with no kiosk at all, and the tab says which it is.
+- **The Screen tab shows no rotation, pointer or touch controls.** The kiosk holds the screen, running or on its way: the Touch Display plugin or the Display Configuration plugin is running or starting, the kiosk unit is running or enabled at boot, or an X server of the kiosk's is up; or no panel is connected. That is as it should be: the kiosk is the player's interface, and Glass runs as a screensaver over it. The controls apply only on a player with no kiosk at all, and the tab says which it is.
 - **The picture is portrait and cropped.** With no kiosk the display draws in the panel's own orientation, and many panels are portrait by nature; X turned them for you before. Set the rotation on the Manager's Screen tab to the angle the Touch Display plugin used, which the tab suggests, and touch turns with it.
 - **Save on the Screen tab answers "bad request".** 0.7.89 only, fixed in 0.7.90: the face size of an unset key was read wrongly and every save of rotation or pointer was refused. Upgrade from the System tab.
 - **The theme is turned on its side under the kiosk.** Fixed in 0.7.89. With a rotation kept for a panel the display draws on itself, the display applied the same turn under X too, on top of the turn the X server makes; since 0.7.89 the rotation applies only where the display draws on the screen itself.
 - **The kiosk did not come back after turning its plugin on.** Before 0.7.83 the display could hold the screen while the kiosk's X server tried to start. Since 0.7.83 the display steps aside within two seconds and starts the kiosk again if it failed in between.
 - **Touches land in the wrong place, or on the wrong side.** The panel's touch frame is not the picture's. On the Screen tab, under Touch, try the swap and mirror switches first; if the touches are off in a way those do not fix, calibrate on the screen: five targets, one touch each, and the display keeps the map.
-- **The screen showed the console when the player stopped.** Fixed in 0.7.79: with the display drawing through KMS/DRM the screen is Glass's alone, so the display stays on it, black after the countdown, and comes back by itself if it is ever gone.
-- **Nothing shows after choosing KMS/DRM.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first thirty frames, so it can be looked at from a terminal; `GLASS_GRAB_AFTER=240` waits that many frames instead.
+- **The screen showed the console when the player stopped.** Fixed in 0.7.79: with the display drawing through KMS/DRM the screen is Glass's alone, so the display stays on it, the theme standing still once the player has stopped, and comes back by itself if it is ever gone.
+- **Nothing shows on a screen with no kiosk.** The display logs "renderer ... on kmsdrm" when it opened the screen; `GLASS_GRAB=/tmp/shown.png` in the display's environment writes the picture as shown, after its first thirty frames, so it can be looked at from a terminal; `GLASS_GRAB_AFTER=240` waits that many frames instead.
 
 ## glass-evo on the screen
 
 - **The kiosk is back and glass-evo is gone from the screen.** The screen went back by itself, and the Screen tab says why: glass-evo could not start (the reason follows in brackets), its component was gone, or Glass was turned off. Fix the cause, then hand the screen over again.
 - **"This player has no screen glass-evo can draw on by itself."** The player has neither a screen the kernel drives nor an X server installed. The kiosk stays the interface there.
-- **The pointer on x86 is a cross.** Before 0.8.0's own X server set an arrow, the server's default showed. Give the screen back and hand it over again.
 - **On x86 the theme is cut off or stands small under glass-evo, and "fit the theme to the screen" does nothing.** 0.8.0 only, fixed in 0.8.1: the X server brought up for glass-evo ran no window manager, so the window kept the theme's size. Upgrade, then give the screen back and hand it over again.
 - **The clock flashes and the bar comes up at every change of track.** glass-evo before 0.1.11 took the moment the player says "stop" between two tracks for the player standing still. Update glass-evo on the System tab.
 - **The clock cannot be made to fill the screen, or stops growing as its size goes up.** Before glass-evo 0.1.13 the face kept a margin and its glass's room about the clock whatever size was asked for, and never let it be taller than half the picture. From glass-evo 0.1.13 with Glass 0.8.8 a size you set is the size you get: the controls reach four times the look's own size, the clock fills the width at the size that takes, and past it runs over the screen's edges, which the likeness shows before you save. (Glass 0.8.4 to 0.8.7 showed the old limit in the likeness; before 0.8.4 the likeness ran over while the screen did not.)
 - **glass-evo is "older than this Glass works with".** Update it on the System tab; where no newer release is out yet, the tab says so.
+- **glass-evo will not be removed.** It owns the screen: give the screen back to the kiosk first, on the Screen tab, then remove it on the System tab.
+- **glass-evo keeps dying and the screen went back.** After three failed starts in a row the screen returns to the kiosk. Installing glass-evo again, or putting the kept version back, starts the count afresh; hand the screen over again after it.
 - **Find a problem says the kiosk service has failed, with glass-evo on the screen and nothing wrong.** Before 0.8.18, on a player whose image runs its own kiosk (x86): handing the screen to glass-evo left the kiosk's unit standing as failed, and the diagnosis took that for the cause. Upgrade Glass; the finding goes at once, and the unit's state at the next take or restart.
 
 ## Upgrades
@@ -187,9 +191,15 @@ The System tab upgrades Glass to the latest release and goes back to the kept ve
 sudo systemctl restart volumio
 ```
 
+| Symptom | Look at |
+| --- | --- |
+| A release is marked "test release" | **Offer test releases** is on, on the System tab: the player is then offered Glass and glass-evo as soon as they are published, while they are still being tried on the project's own players. Turn it off to be offered only what is released to everyone; going back to the kept version works as ever. |
+| The download fails | A download whose connection breaks is tried again after 2, 4 and 8 seconds before the job fails (from 0.8.13). Check that the player reaches GitHub, then **Check now** and upgrade again. |
+| The upgrade is refused, or installs glass-evo first | Glass and glass-evo each name the least of the other they work with. An upgrade of Glass that needs a later glass-evo installs that first; a glass-evo that needs a later Glass is not installed until Glass is upgraded. |
+
 ## Starting over
 
-Restore a backup from the Backups tab, or remove the plugin and install it again. Themes stay when "Do not delete themes" is on; the theme trees and backups are under `/data/INTERNAL/glass/`.
+Restore a backup from the Backups tab, or remove the plugin and install it again. The themes and the backups are under `/data/INTERNAL/glass/`: they stay through an uninstall when "Do not delete themes" is on, and are removed with that folder when it is off, so download a backup from the Backups tab first.
 
 ## Reporting a problem
 

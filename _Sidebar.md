@@ -5,6 +5,7 @@
 - [[Settings]]
 - [[Manager]]
 - [[Manager-API]]
+- [[Screen]]
 - [[Artwork]]
 - [[Catalog]]
 - [[Backups]]
@@ -18,7 +19,6 @@ Themes
 
 - [[Themes]]
 - [[Tailor]]
-- [[Screen]]
 - [[Skin-Creation-Guide]]
 - [[Meters-Reference]]
 - [[Spectrum]]
@@ -29,3 +29,7 @@ Developers
 - [[Contracts]]
 - [[Tests]]
 - [[Standards]]
+
+The Glass interface
+
+- [glass-evo wiki](https://github.com/foonerd/glass-evo/wiki)
