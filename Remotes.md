@@ -22,7 +22,7 @@ A remote comes in two flavours. Both are the same display with the same settings
 | | Standalone | Bundle |
 | --- | --- | --- |
 | Linux (x64, armv8, armv7) | yes | yes, from glass-evo 0.1.18 |
-| Windows | yes | not yet |
+| Windows (10 or later, 64 bit) | yes | yes, from glass-evo 0.1.19 |
 | Android | yes | not yet |
 
 Where the bundle is not built yet, [[Anymote]] shows the Glass interface in any browser.
