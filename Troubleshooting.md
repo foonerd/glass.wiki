@@ -177,6 +177,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **The clock flashes and the bar comes up at every change of track.** glass-evo before 0.1.11 took the moment the player says "stop" between two tracks for the player standing still. Update glass-evo on the System tab.
 - **The clock cannot be made to fill the screen, or stops growing as its size goes up.** Before glass-evo 0.1.13 the face kept a margin and its glass's room about the clock whatever size was asked for, and never let it be taller than half the picture. From glass-evo 0.1.13 with Glass 0.8.8 a size you set is the size you get: the controls reach four times the look's own size, the clock fills the width at the size that takes, and past it runs over the screen's edges, which the likeness shows before you save. (Glass 0.8.4 to 0.8.7 showed the old limit in the likeness; before 0.8.4 the likeness ran over while the screen did not.)
 - **glass-evo is "older than this Glass works with".** Update it on the System tab; where no newer release is out yet, the tab says so.
+- **Find a problem says the kiosk service has failed, with glass-evo on the screen and nothing wrong.** Before 0.8.18, on a player whose image runs its own kiosk (x86): handing the screen to glass-evo left the kiosk's unit standing as failed, and the diagnosis took that for the cause. Upgrade Glass; the finding goes at once, and the unit's state at the next take or restart.
 
 ## Upgrades
 
