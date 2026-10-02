@@ -23,9 +23,11 @@ A remote comes in two flavours. Both are the same display with the same settings
 | --- | --- | --- |
 | Linux (x64, armv8, armv7) | yes | yes, from glass-evo 0.1.18 |
 | Windows (10 or later, 64 bit) | yes | yes, from glass-evo 0.1.19 |
-| Android | yes | not yet |
+| Android (7 or later) | yes | yes, from glass-evo 0.1.20 |
 
-Where the bundle is not built yet, [[Anymote]] shows the Glass interface in any browser.
+On Android both flavours are the one app, **Glass Remote**, under the one key: one installs over the other and the settings stay. Android itself refuses an app built on an older Glass than the one installed, so change flavour to one built on the same Glass or a newer one, or uninstall first.
+
+For a device with nothing installed, [[Anymote]] shows the Glass interface in any browser.
 
 ## Running a remote
 
