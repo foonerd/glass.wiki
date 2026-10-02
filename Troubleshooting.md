@@ -76,7 +76,12 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 | Album art missing | The theme's `albumart.pos` and `albumart.dimension`; whether the player's own interface shows art for the track. |
 | A folder picture missing | The file's name and case in the track's folder, and the theme's `folderlayer.N.files`. A stream has no folder. |
 | No fanart | The Appearance tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
+| The fanart starts again whenever the meter changes | Before 0.8.26 every change of meter, by a timer or with the title, started the artist's pictures anew. Upgrade Glass, and glass-evo to 0.1.21 where it holds the screen: the show carries on while the artist stays. |
 | The display slow or the player short of memory with fanart | The Appearance tab's unlimited switch: leave it off, and clear the fanart cache. |
+
+## The theme previews show a clock and buttons
+
+Fixed in 0.8.25. On a player whose screen glass-evo held, the previews on the Themes tab were rendered with glass-evo's clock, date and bar of controls over the theme. Upgrade Glass, then press **Render missing previews** on the Themes tab: the previews made by an earlier version are rendered again, the theme alone.
 
 ## The theme previews are missing after an upgrade
 
@@ -174,6 +179,8 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 ## glass-evo on the screen
 
 - **The kiosk is back and glass-evo is gone from the screen.** The screen went back by itself, and the Screen tab says why: glass-evo could not start (the reason follows in brackets), its component was gone, or Glass was turned off. Fix the cause, then hand the screen over again.
+- **The screen went black for a minute or more after "Use glass-evo on the screen", then the kiosk came back.** glass-evo could not start on this screen, and before 0.8.27 its three tries stood the screensaver's delay apart. From 0.8.27 the kiosk has the screen back in about ten seconds.
+- **The reason reads "SDL error: Can't load EGL/GL library on window creation".** The display could not open the screen itself: a graphics library is not on the player, or the graphics driver refused the screen. From 0.8.28 the reason on the Screen tab goes on to say which: what Mesa reported, and a library the player lacks by name, with the line that installs it (`sudo apt-get install -y libegl1 libgl1`). Upgrade Glass, hand the screen over once more, and read the reason again; **Make a report** on the Status tab carries the log with it.
 - **"This player has no screen glass-evo can draw on by itself."** The player has neither a screen the kernel drives nor an X server installed. The kiosk stays the interface there.
 - **On x86 the theme is cut off or stands small under glass-evo, and "fit the theme to the screen" does nothing.** 0.8.0 only, fixed in 0.8.1: the X server brought up for glass-evo ran no window manager, so the window kept the theme's size. Upgrade, then give the screen back and hand it over again.
 - **The clock flashes and the bar comes up at every change of track.** glass-evo before 0.1.11 took the moment the player says "stop" between two tracks for the player standing still. Update glass-evo on the System tab.

@@ -8,7 +8,7 @@ The page is served by the player's manager:
 http://<player>.local:5582/anymote
 ```
 
-<p align="center"><img src="images/anymote.png" width="720" alt="Anymote in a browser window"></p>
+<p align="center"><img src="images/anymote.png" width="720" alt="Anymote in a browser window: the theme alone, while music plays"></p>
 
 `5582` is the manager's port, the settings page sets another. On a network where `.local` names do not resolve, the player's address serves instead; the Manager's Status tab shows both forms once "Reveal addresses" is pressed. The Manager's Face tab is the same face inside the manager, with an "Open Anymote" button.
 
@@ -23,6 +23,8 @@ Anymote is Glass's picture, not a copy of the player's screen: what a kiosk show
 ## With glass-evo: the Glass interface in a browser
 
 With [glass-evo](https://github.com/foonerd/glass-evo/wiki) on the player (0.1.14 or later, Glass 0.8.10 or later) Anymote and the Face tab can show more than the theme: glass-evo's face over it, as the player's own screen has it once the screen is handed to glass-evo. While the player stands still the clock and the date stand, with the bar of controls under them; while it plays a touch brings the bar, which leaves again by itself, and More opens its sheet with repeat, random and mute. The look and the sizes are the ones chosen for the player, a touch on a button acts on the player, and the clock tells the time of the device the browser runs on. It is drawn by glass-evo's own code, compiled for the browser, so the page and the screen cannot differ.
+
+<p align="center"><img src="images/anymote-glass-evo.png" width="720" alt="Anymote with the Glass interface over the theme: the player stands still, so the date, a flip clock and the bar of controls show"></p>
 
 Whether the pages carry the face is a setting on the Manager's Screen tab, **The Face tab and Anymote show**:
 

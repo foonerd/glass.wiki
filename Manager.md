@@ -42,7 +42,7 @@ Each theme's card offers:
 
 Tailor and Package run as jobs the tab follows, the package counting the meters shown with the seconds to go, and the theme's card says which job runs on it.
 
-A theme's previews are drawn by the display itself: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/` until the theme's meters file or the plugin's version changes.
+A theme's previews are drawn by Glass's own display, the theme alone, with no face over it: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/`. When the theme's meters file or the plugin's version changes they are out of date: the pictures stay as they are until **Render missing previews**, or the theme's **Details**, renders them again.
 
 Under the themes, **Theme settings** has the edition tag rules and "Do not delete themes", the same two settings as the settings page ([[Settings]] has both), and **Car Dash** puts a day theme and a night theme on show, at two times by the player's own clock or at sunrise and sunset (the [[Themes]] page has it).
 
@@ -50,7 +50,7 @@ A theme zip sent from the browser installs the way a catalog theme does, in any 
 
 ### Face
 
-<p align="center"><img src="images/manager-face.png" width="720" alt="The Face tab"></p>
+<p align="center"><img src="images/manager-face.png" width="720" alt="The Face tab, here carrying the Glass interface: the theme with glass-evo's date, a flip clock and the bar of controls, the player standing still"></p>
 
 The player's meters live in the browser: the theme on show and the meter the player shows, drawn by the display's own engine compiled for the browser, with the levels as they play. It follows the player's screen when the music stops: the persist countdown, then a banner that says the player is stopped or paused and the display has left, until it plays again.
 

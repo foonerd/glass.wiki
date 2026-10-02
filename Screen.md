@@ -75,7 +75,7 @@ When the screen is Glass's, the display never leaves it:
 - **After a stop or a pause** it stays: the persist time passes as it is set on the settings page, with its countdown where that is chosen, and then the theme stands still on the screen, its meters at rest, until the player plays again. The console never shows.
 - **A touch outside a control does nothing**, where under a kiosk it would end the screensaver.
 - **A player standing still is drawn fifteen times a second** (from 0.8.2): three seconds after the player last played or the screen was last touched the display slows down, and it is back at its full rate with the next touch or the next note.
-- **The display is started with the plugin** and started again whenever it is found gone. A display that dies as it starts is tried again after a wait that doubles each time, up to a minute (from 0.8.17), so a screen it cannot open does not fill the player's log.
+- **The display is started with the plugin** and started again whenever it is found gone. A display that dies as it starts is tried again after a wait that doubles each time, from a second up to a minute (from 0.8.17; counted from a second on a screen of its own from 0.8.27), so a screen it cannot open does not fill the player's log. From 0.8.28 the tries after the first ask the graphics libraries for their own words, and the log names what would not load.
 - **It steps aside** the moment a kiosk wants the screen.
 
 Drawing on the screen itself needs three libraries: SDL2, EGL and OpenGL. A player with a kiosk has them through its X server; a player without one may not. The plugin's installer brings what is missing (from 0.8.16), which needs the player on the internet when Glass is installed, and says so when it could not.
@@ -102,7 +102,7 @@ The owner's lines and "The Face tab and Anymote show" are there wherever the com
 - **What is turned off, and recorded.** The plugins that bring a kiosk, where they are installed and on: Now Playing, Touch Display and Display Configuration, each through the player's own plugin manager. Then the units behind the kiosk: `volumio-kiosk` and `getty@tty1`, the console that would show through an empty screen. Every change is recorded with what it was before, the tab lists what the take turned off, and giving the screen back restores each, in reverse order, where it is still as the take left it.
 - **How the screen is held.** On a Raspberry Pi glass-evo draws on the screen itself, with no X server at all. On x86 the picture may reach the screen through X alone, the graphics card having no kernel driver, so there the kiosk and its browser are stopped and a plain X server is brought up in their place, with glass-evo as its only client; the way back stops it before the kiosk starts its own. The Screen tab says which it is.
 - **No take where there is nothing to draw on.** A player with neither a screen the kernel drives nor an X server is told so, and nothing is turned off.
-- **The screen goes back by itself.** While glass-evo owns the screen the kiosk is off, so the screen returns to the kiosk without being asked where glass-evo cannot hold it: it failed to start three times in a row, its component is gone, or Glass was turned off or removed. An upgrade of Glass keeps the screen. The Screen tab says why it went back.
+- **The screen goes back by itself.** While glass-evo owns the screen the kiosk is off, so the screen returns to the kiosk without being asked where glass-evo cannot hold it: it failed to start three times in a row (about ten seconds from 0.8.27; before, three times the screensaver's delay), its component is gone, or Glass was turned off or removed. An upgrade of Glass keeps the screen. The Screen tab says why it went back.
 - **glass-evo is not removed while it owns the screen.** The System tab's Remove says so: give the screen back first.
 
 While glass-evo holds the screen the display behaves as on [a screen with no kiosk](#a-screen-with-no-kiosk): it never leaves, and when the player stands still the theme stands with glass-evo's clock, date and bar over it. A clock that says the same and a bar nobody touches are not sent to the screen again at all.
@@ -128,6 +128,8 @@ The setting decides one thing: whether glass-evo's face, its clock, its date and
 - **the theme alone** keeps the face out of the browser, also while glass-evo owns the player's screen.
 
 The line under the choice says which of the two the pages carry now. The choice is saved as it is made; an open page follows a change of it at once, and a change of the screen's owner within a few seconds.
+
+<p align="center"><img src="images/anymote-glass-evo.png" width="720" alt="Anymote carrying the face: the theme with glass-evo's date, clock and bar of controls over it, the player standing still"></p>
 
 With the face, a page shows what glass-evo shows on a screen: while the player stands still, the clock and the date with the bar of controls under them; while it plays, the theme alone until a touch or a click brings the bar, which leaves again by itself. The look and the sizes are the ones chosen for the player, a touch on a button acts on the player, and the clock tells the time of the device the browser runs on. It is drawn by glass-evo's own code, compiled for the browser.
 
