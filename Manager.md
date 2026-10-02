@@ -1,73 +1,187 @@
 # The Glass Manager
 
-The manager is a web application the plugin serves on its own port, 5582 unless the settings page says otherwise. It holds everything that manages the display rather than operates it. The settings page opens it in the same window (inside Volumio's iframe page, with its title bar and way back, which is how it is used on the player's own display) or in a tab of its own, and any browser on the network reaches it at `http://<player>.local:5582/`. Like Volumio's own interface it has no login: it is for the network the player is on.
+The Manager is a web application the plugin serves on its own port, 5582 unless the settings page says otherwise. It holds everything that manages the display rather than operates it. The settings page opens it in the same window (inside Volumio's iframe page, with its title bar and way back, which is how it is used on the player's own display) or in a tab of its own, and any browser on the network reaches it at `http://<player>.local:5582/`. Like Volumio's own interface it has no login: it is for the network the player is on.
 
-Volumio's interface opens every `openUrl` button in a new tab; the "open here" button therefore uses the interface's `oauth` button type, the one it navigates in place, with the iframe page as its performer URL (the two query parameters it appends are ignored). Inside Volumio's page the manager's inputs take the kiosk's on-screen keyboard through the `volumio-input-focus` and `volumio-keystroke` messages, as the radio plugin's page does.
+A tab can be named in the address, `http://<player>.local:5582/#catalog`; otherwise the page opens on the tab last looked at in this browser.
 
-The port and the address are set on the settings page (`managerPort`, `managerHost` in the plugin's configuration). A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. The address is the name the buttons and the status page use: empty is the player's name with `.local`, which mDNS resolves on most networks, or an IP address or host name where `.local` names do not resolve.
+Volumio's interface opens every `openUrl` button in a new tab; the "open here" button therefore uses the interface's `oauth` button type, the one it navigates in place, with the iframe page as its performer URL (the two query parameters it appends are ignored). Inside Volumio's page the Manager's inputs take the kiosk's on-screen keyboard through the `volumio-input-focus` and `volumio-keystroke` messages.
 
-The page is `plugin/manager/manage.html`, one file with no framework. It reads the plugin's strings in the interface language through the API, so the manager speaks the languages the plugin does.
+The port and the address are set on the settings page (`managerPort`, `managerHost` in the plugin's configuration). A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. The address is the name the buttons and the status page use: empty is the player's name with `.local`, or an IP address or host name where `.local` names do not resolve.
+
+The page is `plugin/manager/manage.html`, with no framework; it brings two scripts of the Manager's own, `face-page.js` (the Face tab, shared with Anymote) and `lookmodel.js` (the Screen tab's look panel). It reads the plugin's strings in the interface language through the API, so the Manager speaks the languages the plugin does.
+
+## The tabs
+
+| Tab | What it is for | More |
+| --- | --- | --- |
+| Themes | The themes on the player: put one on show, choose its meters, cut it to another size, package it, remove it; the edition tag rules; Car Dash. | [[Themes]], [[Tailor]] |
+| Face | The player's meters live in the browser. | [[Anymote]] |
+| Catalog | Themes from the community collection, installed at a press. | [[Catalog]] |
+| Appearance | Where the theme sits on the screen, artist fanart, fonts. | [[Artwork]] |
+| Backups | Named snapshots of the settings. | [[Backups]] |
+| Screen | Whose the screen is, how it looks under glass-evo, what the browser views show, rotation, pointer, touch. | [[Screen]] |
+| System | Releases of Glass and of glass-evo, the performance profile, interactive controls, the network share, logging. | [[Performance]], [[Logging]] |
+| Remotes | Serving remote displays, and the remotes connected. | [[Remotes]] |
+| Status | Find a problem, make a report, and the system sheet. | [[Troubleshooting]] |
+
+Installs, uploads, removals and upgrades run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
+
+### Themes
 
 <p align="center"><img src="images/manager-themes.png" width="720" alt="The Themes tab"></p>
 
-## What it manages
+Every folder under the meter templates, with the meters it holds and whether a spectrum twin stands beside it. The toolbar has a search over folder and meter names, **Upload a theme zip**, **Render missing previews** and **Refresh**.
 
-- **Themes.** Every folder under the meter templates, with the meters it holds and whether a spectrum twin stands beside it. Each theme's card offers Tailor, a copy of the theme cut to another screen size and installed beside it, the theme on show's size offered first and a switch to stretch to the screen's shape instead of keeping the theme's (the [[Tailor]] page has what the cutter does, with pictures), and Package, the theme's catalogue zip with a preview of every meter, handed to the browser when the job is done and kept behind a Download link in the job's row; both run as jobs the tab follows, the package counting the meters shown with the seconds to go, and the theme's card says which job runs on it. A theme's previews are drawn by the display itself: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/` until the theme's meters file or the plugin's version changes. A theme can be put on show, given its meter rotation (all meters at random, a list, or one, moving on a timer or with the title), or removed; the last theme stays, and removing the one on show moves the display to another first. Car Dash, on the same tab, puts a day theme on show from one time and a night theme from another, by the player's own clock (the [[Themes]] page has it).
-- **Face.** The player's meters live in the browser: the theme on show and the meter the player shows, drawn by the display's own engine compiled for the browser, with the levels as they play. It follows the player's screen when the music stops: the persist countdown, then a banner that says the player is stopped or paused and the display has left, until it plays again. With glass-evo 0.1.14 or later, from Glass 0.8.10, it shows glass-evo's face over the theme where the Screen tab's choice calls for it, the clock, the date and the controls as on the player's screen (the [[Anymote]] page has the whole of it), and the banner is left out. The tab brings the configuration, the theme, the fonts and the icons as a remote display does, keeps them in the browser by checksum so a second visit fetches only what changed, and takes the frames and the player's state from the manager as one event stream; it follows the player's theme and meter as they change, and a button puts it full screen. A tap or a drag on the theme's controls acts on the player as on its own screen, through the manager, when the controls are on (the [[Meters-Reference]] has the keys; the setting is the System tab's). "Open Anymote" opens Anymote, any remote, a remote from anywhere: the same face on a page of its own, `/anymote` on the manager's port, for any browser: it fills the window, one tap takes the screen, and a phone or a tablet keeps it on its home screen as a full-screen app; the [[Anymote]] page has the ways to full screen and the kiosk lines. The [[Contracts]] page has the module's contract under "The browser face".
+Each theme's card offers:
+
+- **Show this theme**: puts it on show.
+- **Details**: its meters with their previews, the meter rotation (all meters at random, a list, or one, moving on a timer or with the title), and **Render previews again**.
+- **Tailor**: a copy of the theme cut to another screen size and installed beside it, the size of the theme on show offered first, with a switch to stretch to the screen's shape instead of keeping the theme's. The [[Tailor]] page has what the cutter does, with pictures.
+- **Package**: the theme's zip for the collection, with a preview of its meters tiled in one picture (the first nine where it has more), handed to the browser when the job is done and kept behind a Download link in the job's row.
+- **Remove theme**: the last theme stays, and removing the one on show moves the display to another first.
+
+Tailor and Package run as jobs the tab follows, the package counting the meters shown with the seconds to go, and the theme's card says which job runs on it.
+
+A theme's previews are drawn by the display itself: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/` until the theme's meters file or the plugin's version changes.
+
+Under the themes, **Theme settings** has the edition tag rules and "Do not delete themes", the same two settings as the settings page ([[Settings]] has both), and **Car Dash** puts a day theme and a night theme on show, at two times by the player's own clock or at sunrise and sunset (the [[Themes]] page has it).
+
+A theme zip sent from the browser installs the way a catalog theme does, in any of the layouts the catalog holds: one folder, files at the zip root, a `templates/` prefix, a bundle of folders, or meter and spectrum twins.
+
+### Face
+
 <p align="center"><img src="images/manager-face.png" width="720" alt="The Face tab"></p>
 
-- **Catalog.** The index that glass_templates publishes (`catalog/index.json`), fetched with its ETag and kept on the player. Entries are browsed by size, kind and state; the size filter starts at the theme on show. An install downloads the zip, checks its size and SHA-256 against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or spectrum tree through a staging directory that replaces the folder in one rename, records the checksum in `catalog/installed.json`, and draws the previews. A changed zip shows as an update; a folder that exists without a record shows as present.
-- **Uploads.** A theme zip sent from the browser installs the same way, in any of the layouts the catalog holds: one folder, files at the zip root, a `templates/` prefix, a bundle of folders, or meter and spectrum twins.
-- **Appearance.** A Display section first: whether the theme is fitted to the screen, and whether it sits centred or at a position of your own, the same choices as the plugin's settings page, the display starting again with the change. Then the artist fanart settings and the clearing of the fanart cache, and the fonts: the face each text style is set in, built in, uploaded here or one of the player's own, and the upload of fonts of your own. The [[Artwork]] page has where the pictures come from, how to bring your own, and the fonts.
-- **Remotes.** Whether this player serves remote displays (off until turned on here), the three ports, pre-filled and applied at once with a port something else holds reported, the frames daemon's state, and the remotes connected: name, address, release, screen, since when, whether frames reach them, and a link to each remote's own settings page, opened in this window. The [[Remotes]] page has the wire and the client.
-- **Screen.** What the display draws on and whose the screen is, the rotation and pointer suggested from what the player has, and the settings the display reads: what draws its window (X, Wayland, or the screen itself through KMS/DRM with no X server), the rotation for a panel that is portrait by nature, and the pointer. The [[Screen]] page has the detail.
-- **Backups.** The settings backups: create, restore, delete, download as a zip, and upload a zip as a backup (checked the way a restore checks it, and named by its manifest or by the file, with a number when the name is taken). Settings move from one player to another this way. The [[Backups]] page has the detail.
+The player's meters live in the browser: the theme on show and the meter the player shows, drawn by the display's own engine compiled for the browser, with the levels as they play. It follows the player's screen when the music stops: the persist countdown, then a banner that says the player is stopped or paused and the display has left, until it plays again.
 
-<p align="center"><img src="images/manager-backups.png" width="720" alt="The Backups tab"></p>
+With glass-evo 0.1.14 or later, from Glass 0.8.10, the tab can show glass-evo's face over the theme, the clock, the date and the controls as on the player's screen, and the banner is then left out. Whether it does is the Screen tab's choice, "The Face tab and Anymote show" (below, and on the [[Screen]] page).
 
-- **Catalog, in short.** The [[Catalog]] page has the tab, its filters and what an install checks.
+The tab brings the configuration, the theme, the fonts and the icons as a remote display does, keeps them in the browser by checksum so a second visit fetches only what changed, and takes the frames and the player's state from the Manager as one event stream; it follows the player's theme and meter as they change, and a button puts it full screen. A tap or a drag on the theme's controls acts on the player as on its own screen, through the Manager, when the controls are on (the [[Meters-Reference]] has the keys; the setting is the System tab's).
+
+**Open Anymote** opens the same face on a page of its own, `/anymote` on the Manager's port, for any browser: it fills the window, one tap takes the screen, and a phone or a tablet keeps it on its home screen as a full-screen app. The [[Anymote]] page has the ways to full screen and the kiosk lines; the [[Contracts]] page has the module's contract under "The browser face".
+
+### Catalog
 
 <p align="center"><img src="images/manager-catalog.png" width="720" alt="The Catalog tab"></p>
 
-- **System.** What acts on the player: Glass releases (below); the performance profile that sets the frame rate, the rotation quality and the transitions together (Full, Standard, Light, Minimal, or Auto for the board; the [[Performance]] page has the rows) and the governor's switch (the display lowers its rate when it cannot keep up with a theme, and the panel and the Status tab say "lowered to" while it does); the interactive controls setting, whether a theme's indicators and buttons act when tapped, as the theme says, on for every theme, or off for every theme (the [[Meters-Reference]] has the theme keys); the network share switch, whether computers on the network may edit the theme folders through Volumio's Internal Storage share (the [[Skin-Creation-Guide]] has the workflow); and the logging settings, the level of what Glass writes to the player's journal, errors only to trace, the targets at the fine levels, the last three hundred lines on the tab and the last thousand as a file (the [[Logging]] page has the levels and targets). While PeppyMeter Screensaver's own folder still holds themes, a panel says how many and how much space, and wipes its two theme trees behind a confirmation; Glass copied them once at its first install and reads its own folder, so they only take space, and nothing else of that folder is touched.
+The index that glass_templates publishes (`catalog/index.json`), fetched with its ETag and kept on the player. Entries are browsed by size, kind and state; the size filter starts at the size last chosen in this browser, else at the size of the theme on show. An install downloads the zip, checks its size and SHA-256 against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or spectrum tree through a staging directory that replaces the folder in one rename, records the checksum in `catalog/installed.json`, and draws the previews. A changed zip shows as an update; a folder that exists without a record shows as present. The [[Catalog]] page has the tab, its filters and what an install checks.
+
+### Appearance
+
+A Display section first: whether the theme is fitted to the screen, and whether it sits centred or at a position of your own (which may be negative, from 0.8.11), the same choices as the plugin's settings page, the display starting again with the change. Then the artist fanart settings and the clearing of the fanart cache, and the fonts: the face each text style is set in, built in, uploaded here or one of the player's own, and the upload of fonts of your own. The [[Artwork]] page has where the pictures come from, how to bring your own, and the fonts.
+
+### Backups
+
+<p align="center"><img src="images/manager-backups.png" width="720" alt="The Backups tab"></p>
+
+The settings backups: create, restore, delete, download as a zip, and upload a zip as a backup (checked the way a restore checks it, and named by the file, without `glass-backup-` and `.zip`, with a number when the name is taken). Settings move from one player to another this way. The [[Backups]] page has the detail.
+
+### Screen
+
+<p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab"></p>
+
+What the display draws on now and whose the screen is, with a button to the screen's facts on the Status tab.
+
+With glass-evo installed (the System tab gets it):
+
+- **Who owns the screen**, the kiosk or glass-evo, with the button that hands it over, **Use glass-evo on the screen**, or back, **Give the screen back to the kiosk**; each asks first.
+- **Face size**: Normal, Large (for a hand at arm's length) or Car (for a glance while driving), kept as chosen.
+- **The Face tab and Anymote show**: what the browser views carry, kept as chosen, and followed at once by a page that is open. The line under it says what the pages carry now.
+
+| Choice | While glass-evo owns the player's screen | While the kiosk owns it |
+| --- | --- | --- |
+| what the player's screen shows (as a player starts) | the theme with glass-evo's clock and controls over it | the theme alone |
+| the Glass interface, always | the theme with the clock and controls | the theme with the clock and controls |
+| the theme alone | the theme alone | the theme alone |
+
+  The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone.
+- **How the screen looks**: a row of looks to choose from, a likeness of the player's screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons, with **Save** and **Put everything back**. The glass-evo wiki's Face-Themes page has it.
+
+On a screen that is Glass's own, with no kiosk on it: the **rotation** and the **pointer**, with what the player's hardware suggests beside them, and **Touch**, the mapping from the panel to the picture (as the panel reports, swapped or mirrored, or calibrated) with **Calibrate on the screen**.
+
+The [[Screen]] page has the detail.
+
+### System
 
 <p align="center"><img src="images/manager-system.png" width="720" alt="The System tab"></p>
 
-- **Status.** Find a problem, a guided diagnosis: pick what is wrong from nine symptoms and the Manager runs the checks it can run itself over what it knows, the sheet, the screen's facts, the release state and Glass's lines in the journal, and lists likely causes first, with a button to the tab where each is set; the [[Troubleshooting]] page has the checks in words. Under the findings, Make a report: Glass logs in full while the problem is reproduced, the player's system log goes to Volumio's log server through Volumio's own submitter, and the report, your words, the log's link, the findings and the sheet, is opened as a GitHub issue or copied for the forum; the log level goes back by itself. Then the system sheet: a picture of the player in sections, Player, Screen, Audio, Themes, Network and remotes, Face and Anymote, Housekeeping, laid out so a screenshot or its text answers a support question in one go. "Copy as text" puts the whole sheet on the clipboard for a forum post, with a diagnosis's findings when one was run. The player's addresses, and the manager's and Anymote's links in their address form, stay hidden until "Reveal addresses" is pressed, so a screenshot carries none unless the poster chose to; the copied text follows the same switch. The rows: the plugin's version and binary, whether the display is up, the theme on show, its rotation and the meter on show at the moment, Volumio's version, the board and the backend's uptime, the player's memory (all of it, in use, available, and swap in use) and the other plugins installed, each with its version, whether it is on and whether it puts itself in the audio path (both from 0.8.2), the build the plugin zip carries, the addresses when revealed with the manager's and Anymote's links, the screen's size beside the theme's with the mouse setting and since when the display has been up, what the display draws on and through which renderer and whose the screen is, the kiosk service, the X server and the kiosk's plugins, the screen's rotation and pointer, the touch mapping and its calibration, the panels with their native sizes, the touch panels, mice and keyboards with their event nodes, the backlights, whether the tap heads the ALSA chain and what the player is set to play through, the format of what plays, the theme folders with how many themes and spectrum twins each holds, the face each text style is set in and how many fonts were uploaded, whether the themes are editable over the network share, Car Dash's period and next switch, the interactive controls setting, the Face tab's pages and whether frames flow to them, the artist fanart settings with the artists cached, the performance profile with its rate, the governor and the board, the player's state as the channel saw it last and whether what plays is measured (a live ring under `/dev/shm` while the player reports play; none means the source plays below the tap and is heard but not measured), the displays connected to the channel, whether remote displays are served and on which ports and how many receive frames, each ring with its stream and whether it is live, the catalog, the free space in the player's internal storage, the manager's own address, the logging level, the last upgrade, the newest backup, and the last three warnings or errors Glass wrote to the journal.
+What acts on the player:
 
-- **Upgrades.** The System tab shows the installed version and the latest release on GitHub (checked a minute after the manager starts, once a day after, and on demand; a newer release is announced in the page's header on every tab). When the release is newer, one press upgrades: the plugin zip is downloaded and checked against the digest the release carries (a download whose connection breaks is made again from its first byte, after 2, 4 and 8 seconds, before a failure is reported; the same holds for the glass-evo component and for a theme pack from the catalog), a settings backup named `before-<version>` is written (these automatic backups are kept to the newest five; named backups are never touched), the installed plugin is kept as a zip under `/data/INTERNAL/glass/upgrade/`, the meter and spectrum configurations are snapshotted, the player's own plugin manager replaces the plugin and runs its install script (the settings in `/data/configuration` stay), the configurations go back, and the player's backend restarts so the new code loads. Music keeps playing through the restart. The page follows the job, waits for the new version to answer, and reloads. The kept version can be put back the same way, from the same tab.
+- **Glass releases** and **glass-evo**, each with its installed version, the latest release, and the way back; "Offer test releases" (all three below).
+- **Performance**: the profile that sets the frame rate, the rotation quality and the transitions together (Full, Standard, Light, Minimal, Auto for the board, or Custom, which keeps what the settings page says; the [[Performance]] page has the rows), and the governor's switch: the display lowers its rate when it cannot keep up with a theme, and the panel and the Status tab say "lowered to" while it does.
+- **Interactive controls**: whether a theme's indicators and buttons act when tapped, as the theme says, on for every theme, or off for every theme (the [[Meters-Reference]] has the theme keys).
+- **Themes over the network**: whether computers on the network may edit the theme folders through Volumio's Internal Storage share (the [[Skin-Creation-Guide]] has the workflow).
+- **Logging**: the level of what Glass writes to the player's journal, errors only to trace, the targets at the fine levels, the last three hundred lines on the tab and the last thousand as a file (the [[Logging]] page has the levels and targets).
 
-- **glass-evo.** Under Glass's own release, from 0.8.0, the System tab has [glass-evo](https://github.com/foonerd/glass-evo), the Glass interface for the player's own screen, as a preview: **Get** it, **Update** it, **Go back** to the version before, **Remove** it. The release is read from GitHub, its zip checked against the release's checksum, this player's binary checked against the component's own list, and the version in place kept for going back. Getting it changes nothing on the screen: the screen is handed over on the [[Screen]] tab. Glass and glass-evo each name the least of the other they work with; a version outside that is not installed, and an upgrade of Glass that needs a newer glass-evo installs that first. It is removed only while the kiosk owns the screen.
+While PeppyMeter Screensaver's own folder still holds themes, a panel says how many and how much space, and wipes its two theme trees behind a confirmation; Glass copied them once at its first install and reads its own folder, so they only take space, and nothing else of that folder is touched.
 
-- **Test releases.** From 0.8.5 a release of Glass or of glass-evo is first published as a pre-release, tried on the project's own players, and then made the latest; until then no player is offered it. "Offer test releases" on the System tab is for a player that wants a release as soon as it is published: with it on, the Manager offers the newest of the repository's last ten releases, a pre-release among them, marked "test release" beside its version; with it off, as every player has it until someone turns it on, it asks for the latest as before. It holds for Glass and glass-evo alike, the choice is looked up the moment it is made, and going back to the kept version works as ever. The status sheet says which releases a player is offered.
+### Remotes
 
-<p align="center"><img src="images/manager-system-glass-evo.png" width="720" alt="glass-evo on the System tab"></p>
+Whether this player serves remote displays (off until turned on here), the three ports, pre-filled and applied at once with a port something else holds reported, the frames daemon's state, and the remotes connected: name, address, release, screen, since when, whether frames reach them, and a link to each remote's own settings page, opened in this window. The [[Remotes]] page has the wire, the client and its two flavours.
+
+### Status
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
-Installs, uploads, removals and upgrades run one at a time. Jobs are followed on the page while they download, check and unpack, and a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete.
+**Find a problem**, a guided diagnosis: pick what is wrong from nine symptoms and the Manager runs the checks it can run itself over what it knows, the sheet, the screen's facts, the release state and Glass's lines in the journal, and lists likely causes first, with a button to the tab where each is set; the [[Troubleshooting]] page has the checks in words.
+
+Under the findings, **Make a report**: Glass logs in full while the problem is reproduced, the player's system log goes to Volumio's log server through Volumio's own submitter, and the report, your words, the log's link, the findings and the sheet, is opened as a GitHub issue or copied for the forum; the log level goes back by itself.
+
+Then the system sheet: a picture of the player in sections, Player, Screen, Audio, Themes, Network and remotes, Face and Anymote, Housekeeping, laid out so a screenshot or its text answers a support question in one go. **Copy as text** puts the whole sheet on the clipboard for a forum post, with a diagnosis's findings when one was run. The player's addresses, and the Manager's and Anymote's links in their address form, stay hidden until **Reveal addresses** is pressed, so a screenshot carries none unless the poster chose to; the copied text follows the same switch.
+
+The rows: the plugin's version and binary, whether the display is up, the theme on show, its rotation and the meter on show at the moment, Volumio's version, the board and the backend's uptime, the player's memory (all of it, in use, available, and swap in use) and the other plugins installed, each with its version, whether it is on and whether it puts itself in the audio path (both from 0.8.2), the build the plugin zip carries, the addresses when revealed with the manager's and Anymote's links, the screen's size beside the theme's with the mouse setting and since when the display has been up, what the display draws on and through which renderer and whose the screen is, the kiosk service, the X server and the kiosk's plugins, the screen's rotation and pointer, the touch mapping and its calibration, the panels with their native sizes, the touch panels, mice and keyboards with their event nodes, the backlights, whether the tap heads the ALSA chain and what the player is set to play through, the format of what plays, the theme folders with how many themes and spectrum twins each holds, the face each text style is set in and how many fonts were uploaded, whether the themes are editable over the network share, Car Dash's period and next switch, the interactive controls setting, the Face tab's pages and whether frames flow to them, the artist fanart settings with the artists cached, the performance profile with its rate, the governor and the board, the player's state as the channel saw it last and whether what plays is measured (a live ring under `/dev/shm` while the player reports play; none means the source plays below the tap and is heard but not measured), the displays connected to the channel, whether remote displays are served and on which ports and how many receive frames, each ring with its stream and whether it is live, the catalog, the free space in the player's internal storage, the manager's own address, the logging level, the last upgrade, the newest backup, and the last three warnings or errors Glass wrote to the journal. Where glass-evo is on the player the Screen section also says who owns the screen, the component's version, what the last take changed and the face size; Housekeeping says which releases the player is offered; and a row says whether PeppyMeter Screensaver is still enabled.
+
+## Upgrades
+
+The System tab shows the installed version and the latest release on GitHub (checked a minute after the Manager starts, once a day after, and on demand; a newer release is announced in the page's header on every tab). When the release is newer, a press and a confirmation upgrade:
+
+1. The plugin zip is downloaded and checked against the digest the release carries. A download whose connection breaks is made again from its first byte, after 2, 4 and 8 seconds, before a failure is reported; the same holds for the glass-evo component and for a theme from the catalog.
+2. A settings backup is written, named `before-<version>` after the version being installed, with the date and time behind it when that name is taken. These automatic backups are kept to the newest five; backups with a name of your own are never touched, unless the name has that form.
+3. The meter and spectrum configurations are snapshotted, and the installed plugin is kept as a zip under `/data/INTERNAL/glass/upgrade/`.
+4. The player's own plugin manager replaces the plugin and runs its install script (the settings in `/data/configuration` stay), the configurations go back, and the player's backend restarts so the new code loads.
+
+The page follows the job, waits for the new version to answer, and reloads. The kept version can be put back the same way, from the same tab.
+
+### glass-evo
+
+<p align="center"><img src="images/manager-system-glass-evo.png" width="720" alt="glass-evo on the System tab"></p>
+
+Under Glass's own release, from 0.8.0, the System tab has [glass-evo](https://github.com/foonerd/glass-evo), the Glass interface for the player's own screen, as a preview: **Get** it, **Update** it, **Go back** to the version before, **Remove** it. The release is read from GitHub, its zip checked against the release's checksum, this player's binary and the module for a browser checked against the component's own list, and the version in place kept for going back. Getting it changes nothing on the screen: the screen is handed over on the Screen tab. Glass and glass-evo each name the least of the other they work with; a version outside that is not installed, and an upgrade of Glass that needs a newer glass-evo installs that first and puts it back when the upgrade does not go in. It is removed only while the kiosk owns the screen.
+
+### Test releases
+
+A release of Glass or of glass-evo is first published as a pre-release, tried on the project's own players, and then made the latest; until then no player is offered it. "Offer test releases" on the System tab, from 0.8.5, is for a player that wants a release as soon as it is published: with it on, the Manager offers the newest of the repository's last ten releases, a pre-release among them, marked "test release" beside its version; with it off, as every player has it until someone turns it on, it asks for the latest as before. It holds for Glass and glass-evo alike, the choice is looked up the moment it is made, and going back to the kept version works as ever. The status sheet says which releases a player is offered.
 
 ## Files on the player
 
 ```text
 /data/INTERNAL/glass/
+  templates/              the meter themes
+  templates_spectrum/     the spectrum themes
+  backups/<name>/         the settings backups
+  fonts/                  fonts uploaded to the player
+  faces/                  face themes of the user's own
   catalog/index.json      the index as last fetched, with its ETag
   catalog/installed.json  what was installed from the catalog, by name and checksum
   catalog/thumbs/         catalog thumbnails as they were looked at
-  catalog/downloads/      zips while they install (empty otherwise)
+  catalog/downloads/      zips and staging folders while a theme installs, uploads, is cut or
+                          packaged; a packaged theme's zip stays for its Download link
   previews/<theme>/       <meter>.png and <meter>.thumb.png, with a stamp
   upgrade/latest.json     the latest release as last checked
   upgrade/state.json      the kept version and the last upgrade's outcome
   upgrade/previous-<v>.zip  the plugin as it was before the last upgrade
   upgrade/config/         the meter and spectrum configurations across an upgrade
-  evo/                    glass-evo, when got: manifest.json, bin/<arch>/glass-evo, themes/, face.txt
+  evo/                    glass-evo, when got: manifest.json, bin/<arch>/glass-evo,
+                          face/glass-evo-face.wasm, themes/, face.txt
   evo.prev/               the glass-evo before the last update, for going back
   evo-state/latest.json   the latest glass-evo release as last checked
-  faces/                  face themes of the user's own
   screen-owner.json       who owns the screen, and what the last take changed
+  .preserve               there while "Do not delete themes" is on
 ```
 
-Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the manager belong to the player's user.
+Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the Manager belong to the player's user.
+
+An uninstall of the plugin removes the whole of `/data/INTERNAL/glass` unless "Do not delete themes" is on.
 
 ## The API
 
@@ -75,4 +189,4 @@ Every tab works through routes under `/api`, and so can anything else on the net
 
 ## Theme zips
 
-A zip holds one or more units: a directory with `meters.txt` (installed under `templates/`) or `spectrum.txt` (under `templates_spectrum/`). The unit's folder is the directory's name, or the zip's name when the directory is the zip root or a plain `templates/` or `templates_spectrum/` container. Everything under the unit's directory lands under its folder with paths kept. Entries that leave their directory, symbolic links, directories and `.DS_Store` files are left out; an encrypted or damaged zip is refused. The same rule generates the catalog's index, so the two always agree.
+A zip holds one or more units: a directory with `meters.txt` (installed under `templates/`) or `spectrum.txt` (under `templates_spectrum/`). The unit's folder is the directory's name, or the zip's name when the directory is the zip root or a plain `templates/` or `templates_spectrum/` container. Everything under the unit's directory lands under its folder with paths kept. From an uploaded zip, entries that leave their directory, symbolic links, directories and `.DS_Store` files are left out; a catalog zip with such an entry is refused whole. An encrypted or damaged zip is refused. The same rule generates the catalog's index, so the two always agree.
