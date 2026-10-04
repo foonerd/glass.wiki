@@ -113,7 +113,7 @@ What the page can ask for is narrow on purpose. Its two routes take nothing from
 
 On Windows the release's zip takes the archive's place, the display that runs is renamed to `glass.prev.exe` (a running program can be renamed there, not written over), the new one takes its name and is started while the old one leaves; `glass.failed.exe` is the one given up; `SDL2.dll` stays as installed. Tried under Wine, not yet on a Windows machine.
 
-A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. An Android remote is upgraded by installing the new release over the old one; the panel is not shown there.
+A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. On Android (from 0.8.61) the panel says when a later release is out and links its package: opening it hands it to Android's own installer, which asks, checks the package's signature against the installed app's, and installs it over the app with the settings kept. The app installs nothing by itself. Not yet tried on a device.
 
 ## The manager's Remotes tab
 
