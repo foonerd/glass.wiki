@@ -171,6 +171,7 @@ A face implements `Overlay`:
 | `pointer(kind, x, y, view) -> bool` | A pointer event in picture pixels (`PointerKind`: down, move, up), offered before the theme's controls. `true` when taken, and the theme's controls and the touch rules then do not see it. |
 | `commands() -> Vec<Command>` | The commands for the player the face wants sent, taken every frame and sent the way the theme's own buttons send theirs. |
 | `name() -> Option<String>` | What the face is called and its version, as a remote says it on its settings page and in its `hello`. None unless the face says. |
+| `origin() -> Option<Origin>` | Where the display built with this face is released (from 0.8.53): an `Origin` of `repository` (`owner/name` on GitHub), `asset` (what its archives are called before the version), `binary` (its name inside an archive) and `version`. A remote display upgrades itself from there. None unless the face says, and a display whose face says none is offered no upgrade. |
 
 `Cover` is the answer of `covers`:
 

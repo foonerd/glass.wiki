@@ -21,7 +21,7 @@ A remote comes in two flavours. Both are the same display with the same settings
 
 | | Standalone | Bundle |
 | --- | --- | --- |
-| Linux (x64, armv8, armv7, and arm for ARMv6) | yes | yes, from glass-evo 0.1.18 |
+| Linux (x64, armv8, armv7) | yes | yes, from glass-evo 0.1.18 |
 | Windows (10 or later, 64 bit) | yes | yes, from glass-evo 0.1.19 |
 | Android (7 or later) | yes | yes, from glass-evo 0.1.20 |
 
@@ -71,7 +71,7 @@ The standalone remote is installed from [Glass's releases](https://github.com/fo
 
 ### On Linux
 
-The release carries one archive per processor, `glass-<version>-<arch>.tar.gz`: `x64` for a PC, `armv8` for a 64-bit Raspberry Pi OS, `armv7` for a 32-bit one, `arm` for an ARMv6 board. Each holds `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which.
+The release carries one archive per processor, `glass-<version>-<arch>.tar.gz`: `x64` for a PC, `armv8` for a 64-bit Raspberry Pi OS, `armv7` for a 32-bit one (`arm` holds the same 32-bit build under the name Volumio gives that architecture; there is no build for an ARMv6 board). Each holds `remote/linux/install.sh`: run from the unpacked archive as the user who will run the display, it puts `glass` in `~/.local/bin` and two entries in the applications menu, **Glass Remote** (the display) and **Glass Remote Settings** (the page in a browser, starting the display when it is not running), with an icon; `--service` adds a user service that starts the display with the session and keeps it running (`sudo loginctl enable-linger $USER` for a screen that must come up before anyone logs in). SDL2 is the one library needed (`libsdl2-2.0-0`). `uninstall.sh` removes it all; `--purge` also the configuration and the cache. `remote/README.md` in the repository says the same. The installer installs whichever flavour its archive holds, Glass's or glass-evo's, and says which.
 
 ### On Windows
 
@@ -95,6 +95,23 @@ Two things Windows itself does on a first start:
 The release carries `glass-<version>-android.apk`. Download it on the phone or tablet, open it, and allow the install when Android asks about apps from this source; the app is not in the Play Store. Open **Glass Remote**. The first start shows the settings page's address on the screen, the device's own address on its network; open that page in the phone's own browser at `http://127.0.0.1:5583/`, or from any machine on the network at the address shown, and add the player. The app runs landscape with the theme fitted to the screen, keeps the screen on while it shows, and holds a Wi-Fi multicast lock so the players' announcements reach it; it asks for no permission beyond the network. Its configuration and what it brings from players live in the app's own storage, removed with the app. Its lines go to the system log under the tag `glass`, read with `adb logcat -s glass`. Android 7 or later; 64 bit arm, 32 bit arm and x86_64 devices.
 
 The app is SDL's Android activity around the same display: the display is built as a library, `libmain.so`, that the activity loads and enters, and it runs as a remote with the settings above. `scripts/ship-android.sh` builds it, `scripts/android/Dockerfile` is the image with the Android SDK, NDK and emulator for a machine without them, and the release workflow builds and signs it. Every version carries the project's signing key, so an update installs over the previous one.
+
+## Upgrading a remote
+
+From 0.8.53 a remote on Linux brings itself up to date from its own settings page. The **Version** panel says what the remote is, Glass or the display built with the Glass interface and the Glass it is built on, and looks at the latest release of exactly that on GitHub: when **Look for a later release** is pressed, a minute after every start, and once a day. Where a later release is there, **Upgrade to** it:
+
+1. fetches the archive for the machine and checks it against the size and the checksum the release states;
+2. takes the display's binary out of it and tries it: it must start on this machine and say the release's version;
+3. puts it in place of the one that runs, the one before kept beside it as `glass.prev`;
+4. starts the display again as the new version: the user service starts it where `install.sh --service` set that up, and a display started any other way replaces itself.
+
+The settings, the players and the cache stay as they are. A remote is offered the latest release only, never a test release, and the standalone and the bundle each follow their own releases: an upgrade never changes the flavour.
+
+A new version that cannot hold on does not stay. Until a start has lived a minute the upgrade is on trial, and the third start that finds it so puts the version before back and runs it; the one given up is kept as `glass.failed`. To go back by hand: stop the display, `mv ~/.local/bin/glass.prev ~/.local/bin/glass`, start it.
+
+What the page can ask for is narrow on purpose. Its two routes take nothing from the request: the repository, the archive's name and the file inside it are fixed by what the display is, and the address must be the release's own on GitHub. Anyone who reaches the page on the network can start an upgrade, to the latest release and to nothing else.
+
+A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. Windows and Android remotes are upgraded by installing the new release over the old one, as before; the panel is not shown there.
 
 ## The manager's Remotes tab
 
@@ -211,7 +228,7 @@ and the plugin passes that line down to every remote, and to a remote that conne
 
 ## The remote's page API
 
-The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`config`, the configuration; `status`: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the rate in force, the page's address, and `face_shown`; `release` and `protocol`; `face`, the face a bundle was built with, null on the standalone; `configPath` and `cache`), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `DELETE /api/player/:id`, `GET /api/config/export` (the configuration as a file), `POST /api/config/import` (a configuration, checked and applied at once), `POST /api/window` (`mode`: `fullscreen`, `windowed` or `frameless`, applied to the open window at once, for the run), `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the installed themes of the player on show with their meters, from its manager; `?id=` for another of the remote's players), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
+The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`config`, the configuration; `status`: phase, player, channel, frames a second, theme, meter, screen, what the last sync brought, the rate in force, the page's address, and `face_shown`; `release` and `protocol`; `face`, the face a bundle was built with, null on the standalone; from 0.8.53 `product` (`name`, `repository`, `asset`, `binary`, `version`: what the remote is a release of, null where it is offered no upgrade) and `upgrade` (`phase`: `idle`, `checking`, `downloading`, `installing` or `restarting`; `latest`, the release last seen with its `version`, `bytes` and `sha256`; `available`; `checked_at`; `done`, the bytes fetched; `error`); `configPath` and `cache`), `POST /api/config` (the whole configuration, checked and kept, applied at once), `POST /api/player` (`host`, `manager_port`, `name`: added and put on show, the manager asked for its name and ports), `POST /api/active` (`id`), `POST /api/upgrade/check` and `POST /api/upgrade/install` (from 0.8.53; neither takes a body, both answer 202 at once and `upgrade` in the state says how it goes; 400 `no-upgrade` on a display offered none, 400 `up-to-date` where no later release is known, 409 `busy`), `DELETE /api/player/:id`, `GET /api/config/export` (the configuration as a file), `POST /api/config/import` (a configuration, checked and applied at once), `POST /api/window` (`mode`: `fullscreen`, `windowed` or `frameless`, applied to the open window at once, for the run), `GET /api/discover?seconds=` (the beacons heard), `GET /api/player/themes` (the installed themes of the player on show with their meters, from its manager; `?id=` for another of the remote's players), `GET /api/local/themes?dir=` (the themes under a folder on the remote's machine, the configuration's folder when `dir` is left out: `folder`, `meters`, `spectrum`, `width`, `height`, with the `templates` and `spectrum` folders resolved; `not-a-folder` when it cannot be read). The status carries `monitors`, the screens the window's system reports, once the window has opened.
 
 ## Artwork on a remote
 

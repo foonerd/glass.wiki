@@ -86,7 +86,7 @@ Open the Manager's Remotes tab and turn "Serve remote displays" on. The three po
 
 ### On the second machine
 
-1. Download the release archive for its processor from the [releases page](https://github.com/foonerd/glass/releases): `glass-<version>-x64.tar.gz` for a PC, `armv8` for a 64 bit Raspberry Pi OS, `armv7` for a 32 bit one, `arm` for an ARMv6 board.
+1. Download the release archive for its processor from the [releases page](https://github.com/foonerd/glass/releases): `glass-<version>-x64.tar.gz` for a PC, `armv8` for a 64 bit Raspberry Pi OS, `armv7` for a 32 bit one.
 2. Unpack it and run the installer as the user who will run the display:
 
 ```sh
