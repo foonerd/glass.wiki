@@ -35,7 +35,7 @@ What does not travel with it: the theme the backup names must be installed on th
 
 ## Automatic backups
 
-Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. These are kept to the newest five. Backups you make are never touched, whatever their name: from 0.8.41 a backup says in its manifest whether an upgrade wrote it. One made by hand before 0.8.41 under a name of that form, `before-1.2.3`, still counts as an automatic one.
+Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. The way back to the stable release (from 0.8.52, on the System tab) writes one named `before-stable` the same way: restoring it brings the settings back as they were before that act. These are kept to the newest five. Backups you make are never touched, whatever their name: from 0.8.41 a backup says in its manifest whether an upgrade wrote it. One made by hand before 0.8.41 under a name of that form, `before-1.2.3`, still counts as an automatic one.
 
 The Status tab names the newest backup.
 

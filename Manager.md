@@ -108,6 +108,7 @@ The [[Screen]] page has the detail.
 What acts on the player:
 
 - **Glass releases** and **glass-evo**, each with its installed version, the latest release, and the way back; "Offer test releases" (all three below).
+- **Back to the stable release**: the latest release that is not a test release in place, of both, and the settings back to its defaults, after asking what is kept ([below](#back-to-the-stable-release)).
 - **Performance**: the profile that sets the frame rate, the rotation quality and the transitions together (Full, Standard, Light, Minimal, Auto for the board, or Custom, which keeps what the settings page says; the [[Performance]] page has the rows), and the governor's switch: the display lowers its rate when it cannot keep up with a theme, and the panel and the Status tab say "lowered to" while it does.
 - **Interactive controls**: whether a theme's indicators and buttons act when tapped, as the theme says, on for every theme, or off for every theme (the [[Meters-Reference]] has the theme keys).
 - **Themes over the network**: whether computers on the network may edit the theme folders through Volumio's Internal Storage share (the [[Skin-Creation-Guide]] has the workflow).
@@ -151,6 +152,36 @@ Under Glass's own release, from 0.8.0, the System tab has [glass-evo](https://gi
 ### Test releases
 
 A release of Glass or of glass-evo is first published as a pre-release, tried on the project's own players, and then made the latest; until then no player is offered it. "Offer test releases" on the System tab, from 0.8.5, is for a player that wants a release as soon as it is published: with it on, the Manager offers the newest of the repository's last ten releases, a pre-release among them, marked "test release" beside its version; with it off, as every player has it until someone turns it on, it asks for the latest as before. It holds for Glass and glass-evo alike, the choice is looked up the moment it is made, and going back to the kept version works as ever. The status sheet says which releases a player is offered.
+
+### Back to the stable release
+
+From 0.8.52 the System tab has one act that brings a player back to a known state: the latest release that is not a test release, of Glass and of glass-evo where it is installed, and the settings as that release comes with them. It is the way out for a player that took a test release, and the state to bring a player to before asking for help.
+
+It asks first, part by part, what is kept. Each question is answered yes or no, and each comes with a suggested answer; a question is asked only where it means something on the player.
+
+| Question | What it covers | Suggested |
+| --- | --- | --- |
+| Keep the screen's set-up? | Rotation, touch mapping and calibration, the pointer, the picture's position, the display's output. | yes |
+| Keep the network set-up? | Remote displays served or not and their ports, the Manager's address and port, the themes on the network share. | yes |
+| Keep glass-evo on the player's screen? | Asked where glass-evo holds the screen. No gives the screen back to the kiosk. | no |
+| Keep the theme on show? | The theme and meter on show, the random choice, the rules by tag, the fonts, the fanart show. | no |
+| Keep glass-evo's look? | Asked where glass-evo is installed: the look, the adjustments, the size, what the Face tab and Anymote show. | no |
+| Keep when the display shows and what a touch does? | The delay, the persist time, what a touch does, the interactive controls, Car Dash. | no |
+| Keep the performance and logging settings? | The profile, the frame rate and governor, rotation, spools and scrolling, the start animation, the log level. | no |
+| Keep taking test releases? | Asked where the player takes them. No turns that off. | no |
+
+Never touched, whatever is answered: the installed themes, fonts, looks and backups, the fanart key, and whether an uninstall leaves the themes.
+
+After the last question the whole is said once: the versions each of the two goes from and to (a player already on the stable release keeps it), what is kept and what goes back to the defaults. Nothing has happened until **Go back to the stable release** is pressed. Then, in this order:
+
+1. The stable Glass is downloaded and checked against its release's digest. Nothing is changed before it is there.
+2. A settings backup named `before-stable` is written (with the date and time behind it when that name is taken). Without it nothing is changed.
+3. glass-evo, where installed, is stepped to its stable release, the version in place kept for going back.
+4. The screen is given back to the kiosk, unless glass-evo was kept on it.
+5. The settings are written: the defaults of the stable release itself, read from its zip, with the kept parts laid over them. A setting a later release wrote and the stable one does not know goes.
+6. Glass is replaced through the player's plugin manager, as an upgrade is, and the backend restarts. On a player that already runs the stable release only the backend restarts, on the new settings.
+
+A step that fails puts the settings back from the backup and glass-evo back to the version before, and the job says what failed. To undo the act afterwards, restore `before-stable` on the Backups tab, and upgrade again from the System tab with "Offer test releases" on if a test release is wanted back.
 
 ## Files on the player
 
