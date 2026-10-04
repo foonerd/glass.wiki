@@ -115,7 +115,7 @@ A remote and its player still read one protocol: after a player's upgrade that c
 
 ## The manager's Remotes tab
 
-Turns the serving of remotes on, sets the three ports, and lists the remotes connected to the channel (name, address, release, screen, since when, and a link to each one's settings page) and those receiving frames (with the count sent), and whether the frames daemon runs.
+Turns the serving of remotes on, sets the three ports, and lists the remotes connected to the channel (name, address, what the remote is, the standalone at its Glass or the bundle by its face's name and version, its screen, since when, and a link to each one's settings page; from 0.8.58 a remote for which a later release of what it is has come out is marked, with how it is brought up to date: the Manager only says so, a remote upgrades itself) and those receiving frames (with the count sent), and whether the frames daemon runs.
 
 <p align="center"><img src="images/manager-remotes.png" width="720" alt="The Remotes tab"></p>
 

@@ -283,7 +283,7 @@ A skin can show pictures from the playing track's folder in up to five boxes, `f
 
 ## Format icons
 
-Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both.
+Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both. A track of a cue sheet, for which the player names no type, takes `cue.png` (from 0.8.56).
 
 ## A look for glass-evo's face
 

@@ -140,7 +140,7 @@ The third value of a text position, `playinfo.title.pos = 830,205,bold`, picks t
 
 ## Format icons
 
-A theme may bring its own icons for formats and services under `format-icons/` in its folder: `flac.png`, `wav.png`, `tidal.svg`. A PNG is drawn as it is; an SVG is tinted with `playinfo.type.color`. Anything the theme does not bring comes from the plugin's own icons and Volumio's.
+A theme may bring its own icons for formats and services under `format-icons/` in its folder: `flac.png`, `wav.png`, `tidal.svg`. A track of a cue sheet, for which the player names no type, takes `cue.png` (from 0.8.56). A PNG is drawn as it is; an SVG is tinted with `playinfo.type.color`. Anything the theme does not bring comes from the plugin's own icons and Volumio's.
 
 ## A look for the face
 
