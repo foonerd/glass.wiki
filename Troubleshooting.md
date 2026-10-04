@@ -208,7 +208,7 @@ sudo systemctl restart volumio
 
 | Symptom | Look at |
 | --- | --- |
-| Something went wrong after a test release, or a setting nobody remembers changing | **Back to the stable release** on the System tab (from 0.8.52) puts the latest stable release of Glass and glass-evo in place and the settings back to its defaults, after asking what to keep; a backup named `before-stable` holds the settings as they were. The [[Manager]] page has it. |
+| Something went wrong after a test release, or a setting nobody remembers changing | **Back to the stable release** on the System tab (from 0.8.52) puts the latest stable release of Glass and glass-evo in place and the settings back to its defaults, after asking what to keep; a backup named `before-stable` holds the settings as they were. Where the Manager itself does not come up, `get-glass.sh --stable` does the same from a shell (from 0.8.62). The [[Manager]] page has both. |
 | A release is marked "test release" | **Offer test releases** is on, on the System tab: the player is then offered Glass and glass-evo as soon as they are published, while they are still being tried on the project's own players. Turn it off to be offered only what is released to everyone; going back to the kept version works as ever. |
 | The download fails | A download whose connection breaks is tried again after 2, 4 and 8 seconds before the job fails (from 0.8.13). Check that the player reaches GitHub, then **Check now** and upgrade again. |
 | The upgrade is refused, or installs glass-evo first | Glass and glass-evo each name the least of the other they work with. An upgrade of Glass that needs a later glass-evo installs that first; a glass-evo that needs a later Glass is not installed until Glass is upgraded. |

@@ -183,6 +183,14 @@ After the last question the whole is said once: the versions each of the two goe
 
 A step that fails puts the settings back from the backup and glass-evo back to the version before, and the job says what failed. To undo the act afterwards, restore `before-stable` on the Backups tab, and upgrade again from the System tab with "Offer test releases" on if a test release is wanted back.
 
+Where the Manager itself does not come up, the same act is run from a shell, from 0.8.62, as the volumio user on the player:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | sh -s -- --stable
+```
+
+It asks nothing and takes the suggested answers: the latest stable Glass in place, the settings as that release's own plan makes them with the screen's and the network's set-up kept and test releases off, after a backup named `before-stable`. It leaves glass-evo and whose the screen is as they are; the Manager, once it is back, has both.
+
 ## Files on the player
 
 ```text
