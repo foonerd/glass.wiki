@@ -27,6 +27,7 @@ Both trees survive an uninstall when "Do not delete themes" is on (the Themes ta
   reel_right.png
   fonts/                fonts the theme brings for its time fields
   format-icons/         the theme's own format icons
+  face.txt              a look for glass-evo's face while this theme is on show
 ```
 
 The folder's name starts with the screen size the theme is drawn for, `1280x720_`, `800x480_`, `1920x1080_`, then a name. The [[Manager]] lists themes by that size, and the [[Catalog]] filters on it.
@@ -140,6 +141,10 @@ The third value of a text position, `playinfo.title.pos = 830,205,bold`, picks t
 ## Format icons
 
 A theme may bring its own icons for formats and services under `format-icons/` in its folder: `flac.png`, `wav.png`, `tidal.svg`. A PNG is drawn as it is; an SVG is tinted with `playinfo.type.color`. Anything the theme does not bring comes from the plugin's own icons and Volumio's.
+
+## A look for the face
+
+Where glass-evo holds the screen, its face draws a bar of controls, a clock and a date over the theme, in the look chosen on the Manager's Screen tab. A theme may bring a look of its own for them: a `face.txt` in its folder, written as a face theme is (the glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page has every key). While the theme is on show its keys lie over the chosen look, and what the user adjusted in the Manager lies over both. The file is optional; it travels with the folder to remotes and to the browser views, and a theme cut to another size or packaged keeps it. It is drawn from glass-evo 0.1.26; Glass's own display has no face and passes it over.
 
 ## Artwork layers
 

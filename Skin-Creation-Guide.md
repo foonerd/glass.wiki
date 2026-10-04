@@ -28,6 +28,7 @@ This guide takes a theme from an empty folder to a finished skin on the screen: 
   preview.png           optional: the thumbnail the catalog shows
   fonts/                optional: fonts the skin brings for its time fields
   format-icons/         optional: the skin's own format icons
+  face.txt              optional: a look for glass-evo's face while this skin is on show
 ```
 
 The folder's name is the screen size, an underscore, and a name: `1280x720_MyDeck`, `800x480_SimpleMeter`, `1920x1080_CassetteDeck`. The Manager lists skins by that size and the Catalog filters on it. Keep to letters, digits, spaces, dots, underscores, brackets, plus and hyphens.
@@ -283,6 +284,10 @@ A skin can show pictures from the playing track's folder in up to five boxes, `f
 ## Format icons
 
 Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both.
+
+## A look for glass-evo's face
+
+On a player whose screen glass-evo holds, a bar of controls, a clock and a date are drawn over the skin. A `face.txt` in the skin's folder sets how they look while the skin is on show: their colours, how solid their backgrounds are, the clock's face, the sizes. Write only what the skin needs, such as a tint and an ink that suit its background; everything else stays as the user has it, and what the user adjusted in the Manager stands over the skin's word. The keys are on the glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page. From glass-evo 0.1.26.
 
 ## Testing the skin
 

@@ -192,6 +192,7 @@ A face implements `Overlay`:
 | `ours` | Whether the picture is the display's to keep: a screen that is the display's own, a remote built with a face, a page with a face. |
 | `scale` | How large the face draws, from `face.size` in `[current]`: 1 for `normal` (default), 1.4 for `large`, 2 for `car`. |
 | `settings` | Every `face.<name>` key of `[current]` by its name without the prefix, as written. The display reads none of them but the size; their meaning is the face's. |
+| `theme_dir` | The folder of the theme on show, empty where there is none (from 0.8.50). What a theme brings for a face lies there beside its `meters.txt`, read as the display reads the theme's own files: the file system on a player and a remote, the page's table in a browser. |
 
 `Wall` is the time of day broken down: `epoch_s` (seconds since 1970 in universal time), `year`, `month` (1 to 12), `day` (1 to 31), `hour`, `minute`, `second`, `weekday` (0 for Sunday to 6 for Saturday), `yearday` (0 for the first of January), `offset_minutes` (minutes east of universal time) and `zone` (the zone's short name where it is known, else empty). `Wall::now()` reads the system: its local time and zone on a player, its local time on Windows, where the zone's name is not read, and universal time where the system's zone is not read. `Wall::at(epoch_ms, offset_minutes, zone)` reckons it from a moment and a zone, which is how a browser's pipeline makes it from the page's clock and the `zone` export.
 
