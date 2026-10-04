@@ -158,7 +158,7 @@ folderlayer.2.border = 2
 | `folderlayer.N.zorder` | `background` (over album art, the record and the reels, behind the needles or bars) or `overlay` (above everything but the foreground picture). Default `overlay`. |
 | `folderlayer.N.border` | A border in `font.color` around the box, in pixels. `0` or absent for none. |
 
-The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `folderlayer.pos`, `folderlayer.dimension`, `folderlayer.scale`, `folderlayer.zorder` and `folderlayer.border`, is read as one more layer. PNG, JPEG, GIF and WebP pictures are read. Streams and web radio have no folder, so nothing is shown for them; a remote display gets the picture from the player.
+The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `folderlayer.pos`, `folderlayer.dimension`, `folderlayer.scale`, `folderlayer.zorder` and `folderlayer.border`, is read as one more layer. PNG, JPEG, GIF and WebP pictures are read. Streams and web radio have no folder, so nothing is shown for them; a remote display gets the picture from the player. From 0.8.60, where the track's folder has none of a layer's names, the same names are looked for in the theme's own folder and the first found there stands in: a skin that brings `CoverSamp.jpg` and lists it last (`folderlayer.files = back.png, Back.png, back.jpg, CoverSamp.jpg`) shows the album's back cover where there is one and its own sample where there is none.
 
 ## Artist fanart
 

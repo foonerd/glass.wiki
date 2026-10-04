@@ -98,7 +98,7 @@ The app is SDL's Android activity around the same display: the display is built 
 
 ## Upgrading a remote
 
-From 0.8.53 a remote on Linux brings itself up to date from its own settings page. The **Version** panel says what the remote is, Glass or the display built with the Glass interface and the Glass it is built on, and looks at the latest release of exactly that on GitHub: when **Look for a later release** is pressed, a minute after every start, and once a day. Where a later release is there, **Upgrade to** it:
+A remote on Linux (from 0.8.54) and on Windows (from 0.8.59) brings itself up to date from its own settings page. The **Version** panel says what the remote is, Glass or the display built with the Glass interface and the Glass it is built on, and looks at the latest release of exactly that on GitHub: when **Look for a later release** is pressed, a minute after every start, and once a day. Where a later release is there, **Upgrade to** it:
 
 1. fetches the archive for the machine and checks it against the size and the checksum the release states;
 2. takes the display's binary out of it and tries it: it must start on this machine and say the release's version;
@@ -111,7 +111,9 @@ A new version that cannot hold on does not stay. Until a start has lived a minut
 
 What the page can ask for is narrow on purpose. Its two routes take nothing from the request: the repository, the archive's name and the file inside it are fixed by what the display is, and the address must be the release's own on GitHub. Anyone who reaches the page on the network can start an upgrade, to the latest release and to nothing else.
 
-A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. Windows and Android remotes are upgraded by installing the new release over the old one, as before; the panel is not shown there.
+On Windows the release's zip takes the archive's place, the display that runs is renamed to `glass.prev.exe` (a running program can be renamed there, not written over), the new one takes its name and is started while the old one leaves; `glass.failed.exe` is the one given up; `SDL2.dll` stays as installed. Tried under Wine, not yet on a Windows machine.
+
+A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. An Android remote is upgraded by installing the new release over the old one; the panel is not shown there.
 
 ## The manager's Remotes tab
 
