@@ -66,7 +66,7 @@ Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`;
 | `playinfo.title.pos` | Title | `bold` |
 | `playinfo.artist.pos` | Artist, or `Artist - Album` when the meter has no album line | `light` |
 | `playinfo.album.pos` | Album on its own line | `light` |
-| `playinfo.samplerate.pos` | `samplerate bitdepth` as the player reports them, or the bitrate when it sends neither | `light` |
+| `playinfo.samplerate.pos` | `samplerate bitdepth` as the player reports them, or the bitrate when it sends neither. Aligned in its box (`playinfo.samplerate.maxwidth`, or one measured by `-44.1 kHz 24 bit-` where the meter sets `playinfo.maxwidth` and the line no width) by `playinfo.samplerate.align`, else as the meter's texts are; never scrolls | `light` |
 | `volume.value.pos` | The volume as a number, 0 to 100 | `light` |
 | `time.remaining.pos` | `mm:ss` left in the track, red in the last ten seconds, absent when the source has no length | `digi` |
 | `time.elapsed.pos` | `mm:ss` played | `digi` |

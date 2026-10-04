@@ -309,6 +309,7 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. 0 points right, negative turns clockwise. |
 | Album art turning or cut round when it should not | `albumart.rotation = True` cuts the art round where no mask shapes it, and turns it with a speed above 0. |
 | Text cut and not scrolling | The sample rate line is clipped at its `maxwidth` and does not scroll; every other field scrolls inside its box. |
+| The sample rate will not sit under the format icon | Give the line a box, `playinfo.samplerate.maxwidth`, as wide as the icon's and the same `x`, and centre it: a meter with `playinfo.center = True` centres it by itself, and `playinfo.samplerate.align = center` does it for the line alone (from 0.8.33). `playinfo.type.align` is the icon's own and does not move the line. |
 | Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. |
 | The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, pictures larger than their boxes. |
 
