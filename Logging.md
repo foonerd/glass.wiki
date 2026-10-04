@@ -53,6 +53,7 @@ journalctl -u volumio --since "1 hour ago" | grep -i glass
 | `glass: glass-serve:` | The frames daemon. |
 | `glass: channel:`, `glass: remotes:` | The channel: served, a display connected or left, a remote by its name, a command. Serving remotes: the ports, the daemon started again. |
 | `glass: screen:`, `glass: screen owner:` | The screen by fact: free and the display staying up, the kiosk wanting it and the display stepping aside, the pointer and the rotation as resolved. Whose the screen is: glass-evo taking it, the kiosk getting it back, each step and why. |
+| `glass: graphics:` | The graphics check (from 0.8.37), when it is first made and when its answer changes: whether drawing on the screen itself works, with the reason; what the kiosk's X server says of itself; Mesa's version, or its parts where they differ. A warning where drawing does not work. |
 | `glass: touch:` | The touch mapping set, and a calibration: asked for with its targets, kept with its matrix and worst error, refused or failed with the reason. |
 | `glass: views:` | What the Face tab and Anymote show, when it is changed. |
 | `glass: upgrade:`, `glass: performance:`, `glass: logging:` | An upgrade's steps, a profile applied, the level changed. |
