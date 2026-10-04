@@ -90,11 +90,11 @@ With glass-evo installed (the System tab gets it):
 
 | Choice | While glass-evo owns the player's screen | While the kiosk owns it |
 | --- | --- | --- |
-| what the player's screen shows (as a player starts) | the theme with glass-evo's clock and controls over it | the theme alone |
+| the Glass interface while glass-evo holds the player's screen (as a player starts) | the theme with glass-evo's clock and controls over it | the theme alone |
 | the Glass interface, always | the theme with the clock and controls | the theme with the clock and controls |
 | the theme alone | the theme alone | the theme alone |
 
-  Under a kiosk the first and the third choice show the same; they differ once the screen is handed to glass-evo. The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone. The [[Screen]] page has it [in full](Screen#the-face-tab-and-anymote-show).
+  Before 0.8.36 the first choice read "what the player's screen shows". Under a kiosk the first and the third choice show the same; they differ once the screen is handed to glass-evo. The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone. The [[Screen]] page has it [in full](Screen#the-face-tab-and-anymote-show).
 - **How the screen looks**: a row of looks to choose from, a likeness of the player's screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons, with **Save** and **Put everything back**. The glass-evo wiki's Face-Themes page has it.
 
 On a screen that is Glass's own, with no kiosk on it: the **rotation** and the **pointer**, with what the player's hardware suggests beside them, and **Touch**, the mapping from the panel to the picture (as the panel reports, swapped or mirrored, or calibrated) with **Calibrate on the screen**.
@@ -181,7 +181,7 @@ A release of Glass or of glass-evo is first published as a pre-release, tried on
 
 Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the Manager belong to the player's user.
 
-An uninstall of the plugin removes the whole of `/data/INTERNAL/glass` unless "Do not delete themes" is on.
+An uninstall of the plugin removes `/data/INTERNAL/glass` unless "Do not delete themes" is on, all but the settings backups in `backups/`, which stay through an uninstall always (from 0.8.39; before, they went with the rest).
 
 ## The API
 

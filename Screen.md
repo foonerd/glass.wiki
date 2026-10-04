@@ -78,7 +78,11 @@ When the screen is Glass's, the display never leaves it:
 - **The display is started with the plugin** and started again whenever it is found gone. A display that dies as it starts is tried again after a wait that doubles each time, from a second up to a minute (from 0.8.17; counted from a second on a screen of its own from 0.8.27), so a screen it cannot open does not fill the player's log. From 0.8.28 the tries after the first ask the graphics libraries for their own words, and the log names what would not load.
 - **It steps aside** the moment a kiosk wants the screen.
 
+The card the screen is on is told to SDL by the display (from 0.8.46): the card of the connected connector, the first by name where two screens are connected, the same at every start. Left to itself SDL found the card or not by the order the system listed its cards in, which changes from one boot to the next, and a Raspberry Pi with its panel on DSI ended with "kmsdrm not available" after one boot and drew after another. `SDL_KMSDRM_DEVICE_INDEX` in the display's environment names another card.
+
 Drawing on the screen itself needs three libraries: SDL2, EGL and OpenGL. A player with a kiosk has them through its X server; a player without one may not. The plugin's installer brings what is missing (from 0.8.16), which needs the player on the internet when Glass is installed, and says so when it could not.
+
+Whether those libraries work on this player's screen is said on the status sheet, in the Screen section's **Graphics** row (from 0.8.37): whether drawing on the screen itself works and who renders, the GPU or the processor in software, the screen's kernel driver and connector, what the kiosk's X server says of itself, and Mesa's version. `glass --probe-graphics` on the player prints the same as one line, step by step. A screen with a KMS driver of any kind is drawn on, DSI, HDMI, DPI, an SPI panel or a USB display, by the GPU where Mesa pairs the screen's driver with it and in software where it does not; a screen with a framebuffer driver only is not, and stays the kiosk's.
 
 `GLASS_GRAB=/path.png` in the display's environment writes the picture as shown, after the first frames, so a screen can be checked from a terminal.
 
@@ -95,6 +99,8 @@ With glass-evo installed the tab shows four more things:
 - **The Face tab and Anymote show**: whether the browser views carry glass-evo's face. It has [a section of its own](#the-face-tab-and-anymote-show) below.
 - **How the screen looks**: a row of looks to choose from, a likeness of the screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons. The clock has a face (from 0.8.12 with glass-evo 0.1.15): in type, in 7 or 16 segments, a flip clock, or a dial with hands (Station, Numbers, Roman numerals, Marks only), each with its own colours behind "More"; the likeness shows it drawn by glass-evo itself. A size set here for the clock or the date is drawn as set (from glass-evo 0.1.13), from half to four times the look's own: a clock can fill the screen and run over its edges. The buttons go from half to two and a half times, and their bar never takes more than a third of the screen. The glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page describes the looks and how to make one.
 
+<p align="center"><img src="images/screen-take-held-back.png" width="720" alt="The Screen tab where a take is held back: the reason the graphics check found, and the button to try anyway"></p>
+
 The owner's lines and "The Face tab and Anymote show" are there wherever the component is. Face size and the look are shown where glass-evo has a binary for this player and the screen is its own or one it could hold. Where it could hold none, the tab says "This player has no screen glass-evo can draw on by itself" and offers no take.
 
 ### What a take does
@@ -102,6 +108,7 @@ The owner's lines and "The Face tab and Anymote show" are there wherever the com
 - **What is turned off, and recorded.** The plugins that bring a kiosk, where they are installed and on: Now Playing, Touch Display and Display Configuration, each through the player's own plugin manager. Then the units behind the kiosk: `volumio-kiosk` and `getty@tty1`, the console that would show through an empty screen. Every change is recorded with what it was before, the tab lists what the take turned off, and giving the screen back restores each, in reverse order, where it is still as the take left it.
 - **How the screen is held.** On a Raspberry Pi glass-evo draws on the screen itself, with no X server at all. On x86 the picture may reach the screen through X alone, the graphics card having no kernel driver, so there the kiosk and its browser are stopped and a plain X server is brought up in their place, with glass-evo as its only client; the way back stops it before the kiosk starts its own. The Screen tab says which it is.
 - **No take where there is nothing to draw on.** A player with neither a screen the kernel drives nor an X server is told so, and nothing is turned off.
+- **No take where the graphics do not work** (from 0.8.37). Where glass-evo would draw on the screen itself, the Manager asks first whether the player's graphics can: the display tries the steps without drawing, while the kiosk still has the screen. When they cannot, nothing is turned off and the tab says what was found, in the system's own words; **Try glass-evo on the screen anyway** is there for a check that should ever be wrong, and a failed try gives the screen back as below.
 - **The screen goes back by itself.** While glass-evo owns the screen the kiosk is off, so the screen returns to the kiosk without being asked where glass-evo cannot hold it: it failed to start three times in a row (about ten seconds from 0.8.27; before, three times the screensaver's delay), its component is gone, or Glass was turned off or removed. An upgrade of Glass keeps the screen. The Screen tab says why it went back.
 - **glass-evo is not removed while it owns the screen.** The System tab's Remove says so: give the screen back first.
 
@@ -119,11 +126,11 @@ The setting decides one thing: whether glass-evo's face, its clock, its date and
 
 | Choice | While glass-evo owns the player's screen | While the kiosk owns it |
 | --- | --- | --- |
-| **what the player's screen shows** (as it comes) | the theme with the face over it | the theme alone |
+| **the Glass interface while glass-evo holds the player's screen** (as it comes) | the theme with the face over it | the theme alone |
 | **the Glass interface, always** | the theme with the face over it | the theme with the face over it |
 | **the theme alone** | the theme alone | the theme alone |
 
-- **what the player's screen shows** follows the owner of the player's screen, as the tab names it above. Once the screen is handed to glass-evo, the pages carry the face as the screen does. While the kiosk owns the screen, Glass's display there is the theme with no face, so the pages show the theme alone. On a player whose screen stays with the kiosk, this choice and "the theme alone" therefore show the same thing; they differ from the moment the screen is handed to glass-evo.
+- **the Glass interface while glass-evo holds the player's screen** (before 0.8.36 it read "what the player's screen shows") follows the owner of the player's screen, as the tab names it above. Once the screen is handed to glass-evo, the pages carry the face as the screen does. While the kiosk owns the screen, Glass's display there is the theme with no face, so the pages show the theme alone. On a player whose screen stays with the kiosk, this choice and "the theme alone" therefore show the same thing; they differ from the moment the screen is handed to glass-evo.
 - **the Glass interface, always** puts the face in the browser whoever owns the player's screen. A phone or a tablet on Anymote is then a Glass interface by itself, with the player's own screen left to the kiosk.
 - **the theme alone** keeps the face out of the browser, also while glass-evo owns the player's screen.
 

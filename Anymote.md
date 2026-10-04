@@ -30,7 +30,7 @@ Whether the pages carry the face is a setting on the Manager's Screen tab, **The
 
 | Choice | While glass-evo owns the player's screen | While the kiosk owns it |
 | --- | --- | --- |
-| **what the player's screen shows** (as it comes) | the theme with the face over it | the theme alone |
+| **the Glass interface while glass-evo holds the player's screen** (as it comes) | the theme with the face over it | the theme alone |
 | **the Glass interface, always** | the theme with the face over it | the theme with the face over it |
 | **the theme alone** | the theme alone | the theme alone |
 

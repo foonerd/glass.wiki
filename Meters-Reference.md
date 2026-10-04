@@ -374,7 +374,7 @@ playinfo.samplerate.color = 180,180,180
 | `icon` | required | required, a real width and height, or nothing is drawn |
 | `both` | required | required; the icon at the left, the text at the right, a small gap between, the text clipped |
 
-Icons are looked for in this order: `format-icons/<key>.png` in the theme folder (drawn as authored), `format-icons/<key>.svg` in the theme folder (tinted with `playinfo.type.color`), the plugin's own `format-icons/<key>.svg`, Volumio's stock icons, then the text label. `<key>` is the format or service in lower case: `flac`, `mp3`, `dsd`, `tidal`, `spotify`, `radio` (web radio), `dab`, `fm`, `upnp`.
+Icons are looked for in this order: `format-icons/<key>.png` in the theme folder (drawn as authored), `format-icons/<key>.svg` in the theme folder (tinted with `playinfo.type.color`), the plugin's own `format-icons/<key>.svg`, Volumio's stock icons, then the text label. `<key>` is the format or service in lower case: `flac`, `mp3`, `dsd`, `tidal`, `spotify`, `radio` (web radio), `dab`, `fm`, `upnp`. In the theme's folder an icon may also be named as the player names the type, where that differs from the key (from 0.8.47): `webradio.png` is found as `radio.png` is, the key's file first.
 
 ## Times
 

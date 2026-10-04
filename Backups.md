@@ -2,7 +2,7 @@
 
 The Backups tab of the [[Manager]] keeps named snapshots of the settings: every setting of the settings page and of the Manager, and the two configuration files the display reads. A backup moves as a zip from one player to another.
 
-Backups live in the player's internal storage and stay through every upgrade. Through an uninstall of the plugin they stay only with "Do not delete themes" on (the [[Settings]] page and the Themes tab have the switch), which keeps the whole of `/data/INTERNAL/glass`; with it off, the uninstall removes that folder and the backups with it. Download a backup to keep it off the player.
+Backups live in the player's internal storage and stay through every upgrade. They stay through an uninstall of the plugin too (from 0.8.39; before, only with "Do not delete themes" on): a backup is what a player is put back from after one. Download a backup to keep it off the player as well.
 
 <p align="center"><img src="images/manager-backups.png" width="720" alt="The Backups tab"></p>
 
@@ -35,7 +35,7 @@ What does not travel with it: the theme the backup names must be installed on th
 
 ## Automatic backups
 
-Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. These are kept to the newest five. Backups with a name of your own are never touched, unless the name has that form: a backup named `before-1.2.3` by hand counts as an automatic one.
+Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. These are kept to the newest five. Backups you make are never touched, whatever their name: from 0.8.41 a backup says in its manifest whether an upgrade wrote it. One made by hand before 0.8.41 under a name of that form, `before-1.2.3`, still counts as an automatic one.
 
 The Status tab names the newest backup.
 
@@ -45,4 +45,4 @@ The Status tab names the newest backup.
 /data/INTERNAL/glass/backups/<name>/
 ```
 
-An uninstall removes the directory with the rest of `/data/INTERNAL/glass` unless "Do not delete themes" is on. A backup directory copied to the same place on another player appears in that player's list.
+An uninstall leaves the directory in place (from 0.8.39), whatever "Do not delete themes" says of the themes beside it. A backup directory copied to the same place on another player appears in that player's list.
