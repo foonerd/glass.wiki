@@ -74,6 +74,7 @@ The log names the reason, prefixed `glass:` or `glass-launcher:`:
 | Symptom | Look at |
 | --- | --- |
 | Album art missing | The theme's `albumart.pos` and `albumart.dimension`; whether the player's own interface shows art for the track. |
+| Album art missing when playing from a Lyrion (Squeezebox) server, while Volumio's own page shows it | Before 0.8.31. The Squeezelite plugin hands the server's covers on without saying they are pictures, and Glass took only what was called an image; covers that came by a plain address, a radio station's for one, showed. Upgrade Glass, and glass-evo to 0.1.22 where it holds the screen: a cover is known by its content. |
 | A folder picture missing | The file's name and case in the track's folder, and the theme's `folderlayer.N.files`. A stream has no folder. |
 | No fanart | The Appearance tab's switch, and whether the theme has a `fanart.pos`; the [[Artwork]] page has where pictures come from. |
 | The fanart starts again whenever the meter changes | Before 0.8.26 every change of meter, by a timer or with the title, started the artist's pictures anew. Upgrade Glass, and glass-evo to 0.1.21 where it holds the screen: the show carries on while the artist stays. |

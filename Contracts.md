@@ -102,7 +102,7 @@ Speed comes from the player's `[current] scrolling.mode`: `default` is 40 pixels
 
 ## Album art
 
-The player reports the art location in its state. A location that starts with `/` is a path the player serves on `localhost:3000`; anything else is fetched as given. The answer must carry an image content type. `intake` fetches in the background with a three second limit and keeps the bytes under the temp directory, keyed by the location; a picture fetched earlier for the same location is reused.
+The player reports the art location in its state. A location that starts with `/` is a path the player serves on `localhost:3000`; anything else is fetched as given. The answer must be a picture: one the server calls an image in its `Content-Type`, or, from 0.8.31, one that begins as a JPEG, a PNG, a GIF or a WebP whatever the server calls it or without a word (the Squeezelite plugin's proxy passes a Lyrion server's covers on with no `Content-Type`). The Manager's route for the browser views tells a picture the same way and passes it on under its own type. `intake` fetches in the background with a three second limit and keeps the bytes under the temp directory, keyed by the location; a picture fetched earlier for the same location is reused.
 
 The meter places the picture with `albumart.pos` as `x,y` and `albumart.dimension` as `w,h`. Both are required. The picture is decoded by content and stretched to `w` by `h`, drawn over the meter face and under the meter foreground. `albumart.mask` names a picture in the theme folder; it is stretched to the box and its white is cut away, its black kept. `albumart.border` is a width in pixels drawn inside the box in `font.color`.
 

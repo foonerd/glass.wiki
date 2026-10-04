@@ -4,7 +4,7 @@ A theme can show three kinds of picture besides its own: the album art of what p
 
 ## Album art
 
-The art the player shows for the track, a file's embedded or folder art, a stream's or a service's own. A theme places it with `albumart.pos` and `albumart.dimension`, and may cut it with a mask, frame it with a border, or turn it as a record's label. Nothing to set: it is there whenever the player has it.
+The art the player shows for the track, a file's embedded or folder art, a stream's or a service's own. A theme places it with `albumart.pos` and `albumart.dimension`, and may cut it with a mask, frame it with a border, or turn it as a record's label. Nothing to set: it is there whenever the player has it. Whatever plays through the player counts: its own library, a stream, a service, and a player driven from elsewhere, a Lyrion (Squeezebox) server through the Squeezelite plugin, UPnP or AirPlay, where the cover is the one the player's own page shows. A cover is known by its content (JPEG, PNG, GIF or WebP), not by what the server that hands it over calls it (from 0.8.31).
 
 ## Pictures from the track's folder
 
