@@ -520,7 +520,28 @@ volume.font.size = 32
 
 Without `volume.style` the volume is `numeric`; `volume.dim` is 100,20, `volume.color` white and `volume.font.size` 24 unless set. A knob's picture is `volume_knob.png` unless `volume.knob.image` names another, and a knob whose picture is not in the theme folder is drawn as the arc; a knob and an arc both sweep from 225 to -45 unless their angles say otherwise; an arc's stroke is 6 pixels unless `volume.arc.width` says, and the track behind it is drawn only when `volume.bg.color` is set.
 
-Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a number beside the gauge, in `light` (unless said), `regular`, `bold` or `digi`, with `volume.value.fontsize` (absent, the style's size), `volume.value.color` (absent, `font.color`), `volume.value.maxwidth`, a box the number is aligned in as the meter aligns its texts (`playinfo.align`; without a box the number starts at its position), and `volume.value.font`, a font file of its own found as a time field's is. The number needs neither `config.extend` nor a volume gauge.
+Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a number, beside the gauge or on its own: it needs neither `config.extend` nor a volume gauge. Every other key is optional:
+
+| Key | Meaning | Absent |
+| --- | --- | --- |
+| the style in `pos` | `light`, `regular`, `bold`, `italic` (from 0.8.65) or `digi` | `light` |
+| `volume.value.fontsize` | The size. | the style's size |
+| `volume.value.color` | `r,g,b`. | `font.color` |
+| `volume.value.font` | A font file of its own, found as a time field's is. | the style's font |
+| `volume.value.maxwidth` | A box the number is aligned in. | no box: the number starts at its position |
+| `volume.value.align` | `left`, `center` or `right` in that box (from 0.8.65). | as the meter aligns its texts (`playinfo.align`) |
+| `volume.value.format` | Words around the number, `{}` where it goes: `VOL {} %` shows "VOL 45 %" (from 0.8.65). A pattern with no `{}` is none. | the number alone |
+| `volume.value.mute` | What stands in the number's place while the player is muted, such as `MUTE` (from 0.8.65). | the number shows as ever |
+
+```ini
+volume.value.pos = 581,371,bold
+volume.value.fontsize = 48
+volume.value.color = 171,171,171
+volume.value.maxwidth = 116
+volume.value.align = right
+volume.value.format = VOL {} %
+volume.value.mute = MUTE
+```
 
 A drawn slider needs no pictures:
 
