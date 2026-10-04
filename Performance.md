@@ -43,9 +43,9 @@ xychart-beta
 
 The bars are Glass, the line is the Python engine on the same meters. On power the two engines read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
 
-These figures are from the release that introduced painting by row bands; the two releases after it, which paint only the boxes that change and trim the memory, took the same meters lower still. Measured on the same board at 30 frames a second:
+The chart was measured on Glass 0.4.24, the release that introduced painting by row bands. The releases after it took the same meters lower: the table below is two releases on, 0.4.26 against 0.4.27, which paints only the boxes that change, so its first column already stands below the chart's bars for the same meters. Measured on the same board at 30 frames a second:
 
-| Meter | Before | After | Painted per frame | Boxes | Raster, ms | Upload, ms |
+| Meter | 0.4.26 | 0.4.27 | Painted per frame | Boxes | Raster, ms | Upload, ms |
 | --- | --- | --- | --- | --- | --- | --- |
 | Thorens turntable | 37 percent | 30 percent | 45 percent of the screen | 3.3 | 8.2 | 1.2 |
 | Streamer CD | 25 percent | 18 percent | 27 percent | 3.0 | 5.1 | 0.9 |
@@ -54,7 +54,7 @@ These figures are from the release that introduced painting by row bands; the tw
 | Pioneer PLX-500 | 40 percent | 29 percent | 42 percent | 3.2 | 8.7 | 1.0 |
 | Thorens at 60 frames a second | 52 percent | 49 percent | 45 percent | 1.6 | 7.0 | 1.0 |
 
-A needle meter costs a few percent of one core. The reels' 71 percent is inherent: every pixel of a turning reel changes every frame. A spectrum of sixty bars of the previous engine's kind adds about a fifth of a core; the analyser's looks are measured under [The analyser](#the-analyser) below.
+A needle meter costs a few percent of one core. The reels' 71 percent is inherent where every frame is drawn: every pixel of a turning reel changes with it. These figures were taken so. From 0.8.57 the rotation quality sets how often a turning picture is drawn anew (Low 4, Medium 8, High 15 times a second, or the custom number), and between two of those moments it stands and is not painted, which is the lever for a small board. A spectrum of sixty bars of the previous engine's kind adds about a fifth of a core; the analyser's looks are measured under [The analyser](#the-analyser) below.
 
 ## How a frame is made
 
