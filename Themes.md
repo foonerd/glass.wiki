@@ -136,7 +136,7 @@ The Manager draws a preview of every meter with the display itself, so a theme n
 
 ## Fonts and styles
 
-The third value of a text position, `playinfo.title.pos = 830,205,bold`, picks the style: `light`, `regular`, `bold` or `italic`. Each style has its size in the theme (`font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic`) and the digital font its own (`font.size.digi`). The font files come from the display's configuration and serve every theme, chosen per style on the Manager's Appearance tab (built in, uploaded, or the player's own; the [[Artwork]] page has the fonts); a theme brings its own font for a time field with `time.<field>.font`. Italic is a true italic face for Latin, Cyrillic and Greek, upright for scripts without one.
+The third value of a text position, `playinfo.title.pos = 830,205,bold`, picks the style: `light`, `regular`, `bold` or `italic`. Each style has its size in the theme (`font.size.light`, `font.size.regular`, `font.size.bold`, `font.size.italic`) and the digital font its own (`font.size.digi`). The font files come from the display's configuration and serve every theme, chosen per style on the Manager's Appearance tab (built in, uploaded, or the player's own; the [[Artwork]] page has the fonts); a theme brings its own font for a time field with `time.<field>.font`, and from 0.8.70 for a text field with `playinfo.<field>.font` and its size with `playinfo.<field>.fontsize` (`playinfo.title.font = fonts/MyTitle.ttf`; title, artist, album, sample rate, ticker and the next track's three). Italic is a true italic face for Latin, Cyrillic and Greek, upright for scripts without one.
 
 ## Format icons
 
