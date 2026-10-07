@@ -283,7 +283,7 @@ A skin can show pictures from the playing track's folder in up to five boxes, `f
 
 ## Format icons
 
-Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both. A track of a cue sheet, for which the player names no type, takes `cue.png` (from 0.8.56). A radio's icon can follow its signal and whether it comes in mono: `fm_3.png` for FM at 3 of 5, `fm_mono.png` for a mono station, `dab_5.png`, and so on (from 0.8.66; the [[Themes]] page has the names tried and their order).
+Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both. A track of a cue sheet, for which the player names no type, takes `cue.png` (from 0.8.56). A radio's icon can follow its signal and whether it comes in mono or stereo: `fm_3.png` for FM at 3 of 5, `fm_mono.png` for a mono station, `fm_stereo_4.png`, `dab_5.png`, and so on (from 0.8.66, stereo from 0.8.69; the [[Themes]] page has the names tried and their order).
 
 ## A look for glass-evo's face
 
