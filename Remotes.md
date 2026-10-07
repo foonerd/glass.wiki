@@ -234,7 +234,7 @@ The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`con
 
 ## Artwork on a remote
 
-Album art comes from the player as it does on the player's own screen, and so does the artist fanart slideshow. Pictures a theme takes from the playing track's folder, folder layers and a record or reel picture from the album, are brought from the player's manager into the remote's cache home, under `track/`, once per track folder and off the frame loop, so they appear a moment after the track starts and a track change costs no frame.
+Album art comes from the player as it does on the player's own screen, and so does the artist fanart slideshow. Pictures a theme takes from the playing track's folder, folder layers and a record or reel picture from the album, are brought from the player's manager into the remote's cache home, under `track/`, once per track folder and off the frame loop, so they appear a moment after the track starts and a track change costs no frame. From 0.8.87 with glass-evo 0.1.52 a bundle also brings the picture when nothing plays, where the player's look names one, to `backgrounds/` under its home beside the faces, and shows it behind the clock as the player's screen does; a change of picture on the player reaches the remote with the configuration.
 
 ## What is not there yet
 

@@ -18,7 +18,7 @@ The theme on show and the meter the player's own display shows, following both a
 
 A tap or a drag on a theme's controls acts on the player as on its own screen: play, pause, stop, next, previous, mute, shuffle, repeat, the volume bar, the progress bar, and the buttons a theme draws of its own. Whether the controls act follows the player's own setting, "Interactive controls" on the settings page and the Manager's System tab; the [[Meters-Reference]] has the theme's keys. A tap elsewhere does nothing.
 
-Anymote is Glass's picture, not a copy of the player's screen: what a kiosk shows on that screen, Volumio's interface or the Now Playing plugin's screen, does not appear here.
+Anymote is Glass's picture, not a copy of the player's screen: what a kiosk shows on that screen, Volumio's interface or the Now Playing plugin's screen, does not appear here. From 0.8.87 with glass-evo 0.1.52, when nothing plays and the look names a picture of your own, Anymote shows it behind the clock as the player's screen does, fetched from the player once and kept while the page is open.
 
 ## With glass-evo: the Glass interface in a browser
 
