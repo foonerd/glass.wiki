@@ -275,6 +275,8 @@ playinfo.align = left
 | --- | --- |
 | `playinfo.<field>.pos` | `x,y` or `x,y,style`. The style is `light`, `regular`, `bold`, `italic` or `digi` (the digital font); it picks the font and its size from `font.size.<style>`. Without a style the title is `bold`, the artist and the album `light`, and the next track's fields `regular`. |
 | `playinfo.<field>.color` | Absent, `font.color`. |
+| `playinfo.<field>.font` | A font file of the field's own (from 0.8.70): an absolute path, a file in the theme folder (`fonts/MyTitle.ttf`), or a file under the display's `font.path`. Absent or not found, the font of the field's style. |
+| `playinfo.<field>.fontsize` | The field's own size in pixels (from 0.8.70). Absent, `font.size.<style>`. |
 | `playinfo.<field>.maxwidth` | The box width in pixels. Longer text scrolls inside it. Absent, `playinfo.maxwidth`; absent too, 60 percent of the screen's width when the texts are centred, else the width from the position to 20 pixels short of the screen's right edge. |
 | `playinfo.align` | `left` (default), `center` or `right`, when the text fits its box. `playinfo.center = True` and `playinfo.text.center = True` are the older ways of saying `center`. The position is always the box's left edge: a centred field is centred inside its box, so a title meant to sit in the middle of a column takes the column's left edge as its position and the column's width as its `maxwidth`. |
 | `playinfo.maxwidth` | Older themes' one width for every field; read when a field has none of its own. |
@@ -700,7 +702,7 @@ button.nextmeter.action = meter.next
 | `toggle` (also `playpause`, `play.pause`) | Play or pause. |
 | `play`, `pause`, `stop` | As named. |
 | `next`, `previous` (also `prev`) | The next or the previous track. |
-| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. |
+| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. Pressed on the player's screen, the Manager's Face tab and every remote that follows the player move with it; from 0.8.71, pressed in the Face tab, the player's screen moves too and the other views with it. |
 | `mute` | Mute or unmute. |
 | `random` (also `shuffle`) | Random on or off. |
 | `repeat` | Off, all, single, round again. |
