@@ -153,7 +153,7 @@ While glass-evo holds the screen the display behaves as on [a screen with no kio
 
 Glass and glass-evo each name the least of the other they work with: Glass 0.8.24 works with glass-evo 0.1.13 or later, and the Manager keeps to it on every install and upgrade. The status sheet's Screen section names the owner and what the last take changed.
 
-glass-evo is a preview: verified on a Raspberry Pi 5 with a DSI screen and the Touch Display plugin, and on an x86 player; other screens are untried. The way back is on this tab, from any browser.
+glass-evo's first full release is 0.2.0, with Glass 0.9.0: verified on a Raspberry Pi 5 with a DSI screen and the Touch Display plugin, and on an x86 player; other screens are untried. The way back is on this tab, from any browser.
 
 ## The Face tab and Anymote show
 
