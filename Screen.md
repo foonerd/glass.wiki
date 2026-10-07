@@ -88,7 +88,7 @@ Whether those libraries work on this player's screen is said on the status sheet
 
 ## With glass-evo
 
-[glass-evo](https://github.com/foonerd/glass-evo) is the Glass interface for the player's own screen: Glass's display with a face over it, a bar of controls, a clock and a date, in the kiosk's place. It is a preview, got on the Manager's System tab (from 0.8.0), and nothing changes on the screen until the screen is handed to it here. On a player without it nothing of this section shows, and the kiosk stays the interface.
+[glass-evo](https://github.com/foonerd/glass-evo) is the Glass interface for the player's own screen: Glass's display with a face over it, a bar of controls, a clock, a date and a forecast, in the kiosk's place. It is got on the Manager's System tab (from 0.8.0; its first full release 0.2.0 with Glass 0.9.0), and nothing changes on the screen until the screen is handed to it here. On a player without it nothing of this section shows, and the kiosk stays the interface.
 
 <p align="center"><img src="images/manager-screen.png" width="720" alt="The Screen tab with glass-evo on the screen: the owner, the face size, what the Face tab and Anymote show, rotation and pointer"></p>
 
