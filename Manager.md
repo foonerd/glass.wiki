@@ -191,6 +191,10 @@ An extra, from 0.9.18, for a player that cannot reach GitHub's files or reaches 
 
 Before anything is touched, each file is looked up by the version it says it is and held to that release's digest: a file that is not the release as published, or whose release cannot be looked up, is refused and nothing is installed. The lookup is a few kilobytes from GitHub's API, which is what works where the files do not. A Glass zip then goes in as the online upgrade does, the settings backed up, the installed plugin kept for going back, the backend restarted. Glass and glass-evo are a pair: a Glass that needs a newer glass-evo than the one installed takes the glass-evo zip given with it, and is refused without one, by the least version it needs; a glass-evo zip is held to the Glass installed as any release is. Any version but the one installed can be given, an older one included, so a given release is a way back.
 
+### Signed releases
+
+From 0.9.21 every release of Glass and of glass-evo carries `SHA256SUMS`, every asset's digest, and `SHA256SUMS.sig`, that file's signature made in the release workflow with the project's key (Ed25519). The Manager carries the public key and holds a release to its signature before installing it, whether the zip came from GitHub or from a file: the signature is checked, and the zip's digest is held to the line the signed sums give it. A release whose signature does not verify, or whose sums name another digest, is refused and nothing is installed. A release published before signing carries neither file and installs as it always did, on the digest GitHub states, so going back to an older release keeps working. A remote display holds its own upgrade to the same signature, see [[Remotes]]. To check a release by hand, download the three files and run `sha256sum -c SHA256SUMS --ignore-missing` and `openssl pkeyutl -verify -pubin -inkey release-signing.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig` with the public key from the repository's `keys` folder.
+
 Where the Manager itself does not come up, the same act is run from a shell, from 0.8.62, as the volumio user on the player:
 
 ```sh

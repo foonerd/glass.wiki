@@ -119,6 +119,10 @@ On Windows the release's zip takes the archive's place, the display that runs is
 
 A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. On Android (from 0.8.61) the panel says when a later release is out and links its package: opening it hands it to Android's own installer, which asks, checks the package's signature against the installed app's, and installs it over the app with the settings kept. The app installs nothing by itself. Not yet tried on a device.
 
+### Signed releases
+
+From 0.9.21 a release carries signed sums, see the Manager page's "Signed releases", and a remote holds its upgrade to them: the archive's digest as the release states it, then the signature over the sums with the project's public key the remote carries, then the archive's digest against the signed line for it. An archive that fails any of the three is not installed and the page says which. A release published before signing installs as before. The bundle does the same from glass-evo 0.2.18, with the same key.
+
 ## What is blocked: the Connection panel
 
 From 0.9.10 the remote's page has a **Connection** panel, so a remote that shows nothing can say why without guessing. **Check now** tries each path to the player from the remote's side and judges the frames path from both ends:
