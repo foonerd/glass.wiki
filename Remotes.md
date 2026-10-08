@@ -132,9 +132,23 @@ From 0.9.10 the remote's page has a **Connection** panel, so a remote that shows
 | The player's beacon, UDP 5579 | not tried | used only to find players on the network; a player added by name needs it not |
 | This page, TCP 5583 | not tried | reached from another device only where a firewall here allows it in |
 
+From 0.9.13 each row carries a sticker, green for a part that works, orange for a part that fails, grey for one not tested or only informative, and the panel's own sticker says connected, problem, or no connection in red when nothing answers.
+
 The frames come in on one fixed port from 0.9.10, 5585 unless the remote's configuration says another (`frames_port`; 0 lets the system choose, as before), so a firewall rule can name it; a port in use falls back to one the system chooses, and the panel shows the one in use. Under the rows the panel prints the **firewall rules for this remote** in the terms every firewall takes, Bitdefender, Windows Defender Firewall, ufw and the rest: the program's full path, the direction, the protocol and the port, for the frames in, the beacon in (optional), this page in (optional), and the Manager, the channel and the web out. The ports are the player's own as its Remotes tab sets them, read from the player, never assumed.
 
 <p align="center"><img src="images/remote-connection.png" width="720" alt="The Connection panel: each path tried, the frames path judged from both ends, the firewall rules"></p>
+
+## Assets and prerequisites
+
+From 0.9.11 the page has an **Assets** panel: every file the theme on show names, each brought here as the player offered it, failed (offered, and the fetch failed, with the reason), missing (the theme names it and the player does not have it, so the player's own screen lacks it too), or elsewhere (a path on the player, not a theme file); with the count of files the player offered and how many are here. A file that cannot be brought no longer stops the sync: the display shows with what came, the Status row says how many failed, and the file is tried again at the next sync. The theme's own text is the one file without which nothing is shown. The **Prerequisites** panel says what this machine has for the display to run: the program and how it was started (by hand or under the user service, with the version before kept beside it, or an upgrade on trial), what draws the frames and whether in software, the screens, the fonts brought, and the folders the remote keeps things in, with the free space.
+
+## Reporting from a remote
+
+From 0.9.13 the page has a **Report** panel, the remote's side of [[Troubleshooting]]'s "Reporting a problem". Say in a line what you did and what you saw and press **Make a report**: the report holds this remote's Status, Connection with the firewall rules, Assets, Prerequisites and Version panels as text, the player's side as far as the remote can read it from the player's Manager (Glass and glass-evo versions, who owns the screen, the theme on show, remote displays served and on which ports, the player's state, its recent problems), and this remote's last log lines. **Copy for the forum** puts it on the clipboard, cut to a post's size with a word on the file when it is longer; **Open a GitHub issue** opens one at the repository of what the remote is, Glass for the standalone and glass-evo for the bundle, with the report in it and on the clipboard; **Download the report** saves the whole as a text file, named by the remote and the minute, with the player's sheet under it as its Manager answered it. Addresses and host names stay hidden in all three unless **Reveal addresses** is pressed. The player's own report, made on its Status tab, is the other half: a problem seen from a remote is best posted with both.
+
+<p align="center"><img src="images/remote-report.png" width="720" alt="The Report panel on a remote's page: the report made, with its buttons"></p>
+
+The bundle behind it is `GET /api/support` on the remote's port, JSON: the remote (name, release, protocol, face, product, page), the player (name, host, address, release, its Manager's status sheet whole, or the reason it did not answer), the configuration, the status, the connection, the assets, the prerequisites, the upgrade state, and the last log lines with their times.
 
 ## The manager's Remotes tab
 
