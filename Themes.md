@@ -86,6 +86,12 @@ A theme that only means to show still album art leaves `albumart.rotation` out: 
 
 The [[Skin-Creation-Guide]] takes a theme from an empty folder to the screen: the pictures and how to draw them, coordinates and angles, and a meter, a turntable and a cassette theme step by step, with indicators, texts, a spectrum and artwork added.
 
+## Files a theme names
+
+From 0.9.14 the Manager reads every file a theme's text calls for and looks for each where the display looks. The pictures of every kind count: `bgr.filename`, `fgr.filename`, `indicator.filename`, `bar.filename`, `reflection.filename`, `screen.bgr`, `albumart.mask`, `vinyl.filename`, `reel.<side>.filename`, `tonearm.filename`, `button.<name>.image`, `<name>.head.image`, `<name>.knob.image`, `<name>.slider.tip`, `<name>.slider.track`, `<name>.icon` and `<name>.marker.<n>.image`, each looked for in the theme folder; and every `<field>.font`, looked for at its own path, in the theme folder, then under the display's font path. A record's, a reel's or the tonearm's list of pictures (`vinyl.filename = disc.png,vinyl_disc.png`) names the track's own pictures first and the theme's file last, and only the last is looked for.
+
+A theme card on the Themes tab carries a red count of the files the theme names and does not have. **Details** lists every file with a sticker: **found**; **missing** in red, the theme names it and it is not there, so the display draws without it and the theme has a hole; **optional** in grey, not there, and the display has a fallback it documents, a field's own font falling back to its style's font and a knob's picture to the arc; **elsewhere**, a path outside the theme that is there. Missing files come first. The Status tab's sheet carries the same for the theme on show, and Find a problem names its missing files as a cause and its optional ones as a note. A remote display says the same of the theme it shows on its Assets panel, see [[Remotes]].
+
 ## Looking at a theme without the player
 
 `glass` reviews a theme from the command line on the player, or on any machine with the theme in a Glass home:
@@ -160,7 +166,7 @@ Glass repaints only the boxes that change, so a large still background is free a
 
 | What you see | What to look at |
 | --- | --- |
-| A picture missing | The file name's case, and that the file sits in the theme folder. |
+| A picture missing | The theme's **Details** on the Themes tab list every file the theme names, the missing ones in red and first; then the file name's case, and that the file sits in the theme folder. |
 | A record or reel turning about the wrong point | `vinyl.center` and `reel.<side>.center` are screen coordinates, not points inside the picture. |
 | The needle pointing the wrong way | `start.angle` and `stop.angle`, and how the needle is drawn in its picture. |
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. |
