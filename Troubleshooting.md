@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wrong and runs the checks the Manager can run itself: is the player playing, is the display on the screen and did it die, does the audio tap head the sound path and is what plays measured, are the controls on and is there a panel to touch, whose is the screen and is it turned as the panel suggests, are remote displays served and receiving, did the display lower its frame rate. It lists the likely causes first, then what is worth knowing, then what it checked and found right, each with a button to the tab where it is set; most of this page is those checks in words. When that does not settle it, **Make a report** under the findings captures the problem and builds the report to post; [Reporting a problem](#reporting-a-problem) has the steps.
+Start at the [[Manager]]'s Status tab. **Find a problem** there asks what is wrong and runs the checks the Manager can run itself: is the player playing, is the display on the screen and did it die, does the audio tap head the sound path and is what plays measured, are the controls on and is there a panel to touch, whose is the screen and is it turned as the panel suggests, are remote displays served and receiving, did the display lower its frame rate, and from 0.9.7 glass-evo's own: is it installed and does it work with this Glass, does it hold the screen with a display started after its install and with its own binary, which module do the views and the look panel draw with, are the look and the picture chosen there, is a place set and its reading fresh, when does the clock come after a stop. It lists the likely causes first, then what is worth knowing, then what it checked and found right, each with a button to the tab where it is set; most of this page is those checks in words. When that does not settle it, **Make a report** under the findings captures the problem and builds the report to post; [Reporting a problem](#reporting-a-problem) has the steps.
 
 <p align="center"><img src="images/status-find-a-problem.png" width="720" alt="Find a problem on the Status tab: the findings for a symptom"></p>
 
@@ -197,6 +197,30 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **glass-evo will not be removed.** It owns the screen: give the screen back to the kiosk first, on the Screen tab, then remove it on the System tab.
 - **glass-evo keeps dying and the screen went back.** After three failed starts in a row the screen returns to the kiosk. Installing glass-evo again, or putting the kept version back, starts the count afresh; hand the screen over again after it.
 - **Find a problem says the kiosk service has failed, with glass-evo on the screen and nothing wrong.** Before 0.8.18, on a player whose image runs its own kiosk (x86): handing the screen to glass-evo left the kiosk's unit standing as failed, and the diagnosis took that for the cause. Upgrade Glass; the finding goes at once, and the unit's state at the next take or restart.
+
+## The face, the look panel and the forecast
+
+From 0.9.7 Find a problem has three symptoms of glass-evo's own: the clock, the date, the forecast or the picture wrong or missing on the screen; the look panel's likeness and the screen disagreeing; the forecast missing, stale or for the wrong place. Their checks read the status sheet's glass-evo section and say, in words with a button to the tab:
+
+| What the check finds | What it means |
+| --- | --- |
+| glass-evo is not installed | The clock, the date, the forecast and the picture are glass-evo's; without it the theme stands alone. Get it on the System tab. |
+| glass-evo is older than this Glass works with, or has no binary for this player | Update it on the System tab; a release without a binary for the player's processor cannot run the face. |
+| The kiosk owns the screen | The face shows only where glass-evo holds the screen. Hand it over on the Screen tab. |
+| The display started before glass-evo was installed | The version before still runs on the screen until the display starts again: save any change on the Screen tab, or restart the plugin. The status sheet's glass-evo section carries both times. |
+| The display runs Glass's own binary while glass-evo owns the screen | No face is drawn. Give the screen back and hand it over again; if that does not take, the component's binary for this player is missing. |
+| glass-evo carries no module for a browser | The Face tab, Anymote and the likeness show the theme alone with "the Glass interface" chosen. Update glass-evo. |
+| The views draw the theme alone | "The Face tab and Anymote show" on the Screen tab is at the theme, or at its first choice while the kiosk owns the screen; the likeness follows the same choice. |
+| This page drew the likeness with an older module | The browser kept glass-evo's module from before an update. Reload the page. |
+| The look chosen is not installed | The built-in look draws while the panel shows the name: choose a look, or put its folder back under `faces`. |
+| The theme on show brings a look of its own | Its `face.txt` lies over the look chosen on the Screen tab: where the screen and the panel disagree, that is why; the panel says which keys the theme sets. |
+| The picture when nothing plays is missing | The file is gone from the player's pictures and the theme shows instead: upload it again or choose another. |
+| Files under `skies` that are no sky's name | Not drawn. The names a theme's skies may have are on the glass-evo wiki's Face themes page. |
+| A theme's own font file is not there | The theme on show names `<field>.font` for a file that is neither in its folder nor under the display's font path; the field is set in its style's font. (Checked under "The picture is turned, cropped or in the wrong place", "A remote display, the Face or Anymote", and "Something else".) |
+| No place is set | No forecast shows. Set one in the Forecast section of the Screen tab. The place itself is never in a finding, as the addresses are not. |
+| No reading, a stale reading, a request that failed | The player asks the weather service every hour over the network; no reading means no way to the internet or a service that refuses, with the last request's error in the finding. A reading older than three hours is stale. |
+| When the player stops, the clock comes after the persist period | As set on the Screen tab: the meters stand for the persist period from the settings page, then the clock, the date, the forecast and the picture come. With a persist period of 0 s the clock comes at once whatever the choice. |
+| The skies move on a small board | A note under "It is slow": the forecast's moving skies cost on a board where frost over a moving theme does not suit either. The switch is in the Forecast section. |
 
 ## Upgrades
 

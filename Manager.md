@@ -124,7 +124,7 @@ Whether this player serves remote displays (off until turned on here), the three
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
-**Find a problem**, a guided diagnosis: pick what is wrong from nine symptoms and the Manager runs the checks it can run itself over what it knows, the sheet, the screen's facts, the release state and Glass's lines in the journal, and lists likely causes first, with a button to the tab where each is set; the [[Troubleshooting]] page has the checks in words.
+**Find a problem**, a guided diagnosis: pick what is wrong from twelve symptoms (from 0.9.7 three of glass-evo's own: the face on the screen, the look panel's likeness against the screen, the forecast) and the Manager runs the checks it can run itself over what it knows, the sheet, the screen's facts, the release state and Glass's lines in the journal, and lists likely causes first, with a button to the tab where each is set; the [[Troubleshooting]] page has the checks in words.
 
 Under the findings, **Make a report**: Glass logs in full while the problem is reproduced, the player's system log goes to Volumio's log server through Volumio's own submitter, and the report, your words, the log's link, the findings and the sheet, is opened as a GitHub issue or copied for the forum; the log level goes back by itself.
 
