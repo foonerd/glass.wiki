@@ -107,7 +107,7 @@ The [[Screen]] page has the detail.
 
 What acts on the player:
 
-- **Glass releases** and **glass-evo**, each with its installed version, the latest release, and the way back; "Offer test releases" (all three below).
+- **Glass releases** and **glass-evo**, each with its installed version, the latest release, and the way back; "Offer test releases" and "Install from a file" (all below).
 - **Back to the stable release**: the latest release that is not a test release in place, of both, and the settings back to its defaults, after asking what is kept ([below](#back-to-the-stable-release)).
 - **Performance**: the profile that sets the frame rate, the rotation quality and the transitions together (Full, Standard, Light, Minimal, Auto for the board, or Custom, which keeps what the settings page says; the [[Performance]] page has the rows), and the governor's switch: the display lowers its rate when it cannot keep up with a theme, and the panel and the Status tab say "lowered to" while it does.
 - **Interactive controls**: whether a theme's indicators and buttons act when tapped, as the theme says, on for every theme, or off for every theme (the [[Meters-Reference]] has the theme keys).
@@ -184,6 +184,12 @@ After the last question the whole is said once: the versions each of the two goe
 6. Glass is replaced through the player's plugin manager, as an upgrade is, and the backend restarts. On a player that already runs the stable release only the backend restarts, on the new settings.
 
 A step that fails puts the settings back from the backup and glass-evo back to the version before, and the job says what failed. To undo the act afterwards, restore `before-stable` on the Backups tab, and upgrade again from the System tab with "Offer test releases" on if a test release is wanted back.
+
+### Install from a file
+
+An extra, from 0.9.18, for a player that cannot reach GitHub's files or reaches them too slowly, while another machine in the house can: the release zips are downloaded there and installed from the System tab. It is off on every player until "Install from a file" is turned on; off, the player refuses such uploads rather than hiding the control. The files are the zips as GitHub publishes them, `glass-<version>.zip` and `glass-evo-<version>.zip`, chosen one or both, and "Install the files" sends them to the player.
+
+Before anything is touched, each file is looked up by the version it says it is and held to that release's digest: a file that is not the release as published, or whose release cannot be looked up, is refused and nothing is installed. The lookup is a few kilobytes from GitHub's API, which is what works where the files do not. A Glass zip then goes in as the online upgrade does, the settings backed up, the installed plugin kept for going back, the backend restarted. Glass and glass-evo are a pair: a Glass that needs a newer glass-evo than the one installed takes the glass-evo zip given with it, and is refused without one, by the least version it needs; a glass-evo zip is held to the Glass installed as any release is. Any version but the one installed can be given, an older one included, so a given release is a way back.
 
 Where the Manager itself does not come up, the same act is run from a shell, from 0.8.62, as the volumio user on the player:
 
