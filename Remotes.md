@@ -87,7 +87,7 @@ The Windows binary is the same display, cross-compiled with MinGW-w64 against th
 
 Two things Windows itself does on a first start:
 
-- **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address). The frames and the channel need no rule of their own; the remote opens them.
+- **Windows Defender Firewall** asks whether `glass` may accept connections on private networks. Allow it: players announce themselves with a broadcast to port 5579, and a remote that may not listen finds no player on the network (it can still be added by name or address); and the frames come in over UDP to the remote's own port, 5585 from 0.9.10, which a firewall that was not allowed drops without a word. The channel needs no rule of its own; the remote opens it. The page's Connection panel says what is blocked, and prints the rules to enter.
 - **The signature.** From 0.7.22 the binary and the installer scripts are signed through Azure Artifact Signing, under Microsoft's public root and timestamped, so SmartScreen does not ask and Smart App Control lets the program run; the file's Properties show the signature on the Digital Signatures tab. A build made by hand from the source is not signed: SmartScreen then warns about a program it has not seen, "More info" and "Run anyway" let it run, and Smart App Control, where it is on, refuses it.
 
 ### On Android
@@ -118,6 +118,23 @@ What the page can ask for is narrow on purpose. Its two routes take nothing from
 On Windows the release's zip takes the archive's place, the display that runs is renamed to `glass.prev.exe` (a running program can be renamed there, not written over), the new one takes its name and is started while the old one leaves; `glass.failed.exe` is the one given up; `SDL2.dll` stays as installed. Tried under Wine, not yet on a Windows machine.
 
 A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. On Android (from 0.8.61) the panel says when a later release is out and links its package: opening it hands it to Android's own installer, which asks, checks the package's signature against the installed app's, and installs it over the app with the settings kept. The app installs nothing by itself. Not yet tried on a device.
+
+## What is blocked: the Connection panel
+
+From 0.9.10 the remote's page has a **Connection** panel, so a remote that shows nothing can say why without guessing. **Check now** tries each path to the player from the remote's side and judges the frames path from both ends:
+
+| Path | How it is tried | What the row says |
+| --- | --- | --- |
+| The player's Manager, TCP 5582 | a connect with a three second limit | open, with the time it took; refused (the player is not listening there: serving is off, or the ports on its Remotes tab are others); timed out (dropped on the way: a firewall on the player, or a router between networks); unreachable (no route, or a name that does not resolve) |
+| The player's channel, TCP 5581 | the same | the same |
+| The player's own web, TCP 3000 | the same | the same; album art comes this way |
+| The player's frames, UDP to this remote's port | the player is asked, over the channel, to send three probe datagrams to this remote's frames port | OPEN: they arrived; BLOCKED: the player sent them and none arrived, so a firewall on this machine drops UDP in on that port (or a router between networks does); NOT TESTED: the player's Glass is older than 0.9.10 and could not send, or the channel is down |
+| The player's beacon, UDP 5579 | not tried | used only to find players on the network; a player added by name needs it not |
+| This page, TCP 5583 | not tried | reached from another device only where a firewall here allows it in |
+
+The frames come in on one fixed port from 0.9.10, 5585 unless the remote's configuration says another (`frames_port`; 0 lets the system choose, as before), so a firewall rule can name it; a port in use falls back to one the system chooses, and the panel shows the one in use. Under the rows the panel prints the **firewall rules for this remote** in the terms every firewall takes, Bitdefender, Windows Defender Firewall, ufw and the rest: the program's full path, the direction, the protocol and the port, for the frames in, the beacon in (optional), this page in (optional), and the Manager, the channel and the web out. The ports are the player's own as its Remotes tab sets them, read from the player, never assumed.
+
+<p align="center"><img src="images/remote-connection.png" width="720" alt="The Connection panel: each path tried, the frames path judged from both ends, the firewall rules"></p>
 
 ## The manager's Remotes tab
 
