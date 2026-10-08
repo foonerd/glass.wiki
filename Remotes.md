@@ -105,7 +105,11 @@ A remote on Linux (from 0.8.54) and on Windows (from 0.8.59) brings itself up to
 3. puts it in place of the one that runs, the one before kept beside it as `glass.prev`;
 4. starts the display again as the new version: the user service starts it where `install.sh --service` set that up, and a display started any other way replaces itself.
 
-The settings, the players and the cache stay as they are. A remote is offered the latest release only, never a test release, and the standalone and the bundle each follow their own releases: an upgrade never changes the flavour.
+The settings, the players and the cache stay as they are. A remote is offered the latest release, never a test release, unless **Offer test releases** on its Version panel is on (from 0.9.9; on the bundle from glass-evo 0.2.5): then, as on the player's System tab, it is offered the newest of the repository's last ten releases, a test release among them and said so, as soon as it is published; the switch is applied with the other settings.
+
+<p align="center"><img src="images/remote-version.png" width="720" alt="A remote's Version panel with Offer test releases on"></p>
+
+The standalone and the bundle each follow their own releases: an upgrade never changes the flavour.
 
 A new version that cannot hold on does not stay. Until a start has lived a minute the upgrade is on trial, and the third start that finds it so puts the version before back and runs it; the one given up is kept as `glass.failed`. To go back by hand: stop the display, `mv ~/.local/bin/glass.prev ~/.local/bin/glass`, start it.
 

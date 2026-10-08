@@ -153,7 +153,7 @@ Under Glass's own release, from 0.8.0, the System tab has [glass-evo](https://gi
 
 ### Test releases
 
-A release of Glass or of glass-evo is first published as a pre-release, tried on the project's own players, and then made the latest; until then no player is offered it. "Offer test releases" on the System tab, from 0.8.5, is for a player that wants a release as soon as it is published: with it on, the Manager offers the newest of the repository's last ten releases, a pre-release among them, marked "test release" beside its version; with it off, as every player has it until someone turns it on, it asks for the latest as before. It holds for Glass and glass-evo alike, the choice is looked up the moment it is made, and going back to the kept version works as ever. The status sheet says which releases a player is offered.
+A release of Glass or of glass-evo is first published as a pre-release, tried on the project's own players, and then made the latest; until then no player is offered it. "Offer test releases" on the System tab, from 0.8.5, is for a player that wants a release as soon as it is published: with it on, the Manager offers the newest of the repository's last ten releases, a pre-release among them, marked "test release" beside its version; with it off, as every player has it until someone turns it on, it asks for the latest as before. It holds for Glass and glass-evo alike, the choice is looked up the moment it is made, and going back to the kept version works as ever. The status sheet says which releases a player is offered. A remote display has the same switch on its own settings page from 0.9.9, so a remote beside a player on test releases can follow it; the [[Remotes]] page has it.
 
 ### Back to the stable release
 
