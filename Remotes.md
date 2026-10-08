@@ -123,6 +123,10 @@ A remote and its player still read one protocol: after a player's upgrade that c
 
 From 0.9.21 a release carries signed sums, see the Manager page's "Signed releases", and a remote holds its upgrade to them: the archive's digest as the release states it, then the signature over the sums with the project's public key the remote carries, then the archive's digest against the signed line for it. An archive that fails any of the three is not installed and the page says which. A release published before signing installs as before. The bundle does the same from glass-evo 0.2.18, with the same key.
 
+### Install from a file on a remote
+
+An extra, from 0.9.24, for a remote that cannot reach GitHub: "Install from a file" on the Version panel, off until turned on and applied with the other settings; off, the remote refuses such uploads. On, the panel takes this machine's archive from the release, downloaded on another machine: on Linux `glass-<version>-<arch>.tar.gz` (the bundle's `glass-evo-<version>-<arch>.tar.gz`), on Windows the `windows-x64` zip. The archive is held to the signature it carries inside, with no network, the binary for this machine is taken out of it, tried and put in place as an upgrade from GitHub is, the one before kept beside it, and the remote starts again as the new version. An archive of the other kind, Glass's on a bundle remote or glass-evo's on a Glass one, replaces this remote with that kind, settings kept, once the page has asked and you have said so. An archive published before signing carries no signature and is refused. On Android the app is installed by hand, as before.
+
 ## What is blocked: the Connection panel
 
 From 0.9.10 the remote's page has a **Connection** panel, so a remote that shows nothing can say why without guessing. **Check now** tries each path to the player from the remote's side and judges the frames path from both ends:
