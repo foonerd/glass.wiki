@@ -58,7 +58,7 @@ For an artist without a folder in the library (a streamed artist), the personal 
 
 ### fanart.tv
 
-With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz, whose first match is taken when its score is 90 or more. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Appearance tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
+With a fanart.tv key the slideshow fetches the artist's backgrounds from [fanart.tv](https://fanart.tv), looked up through MusicBrainz, whose first match is taken when its score is 90 or more. Register a project at fanart.tv (Account, API) to get a key of your own and enter it on the Appearance tab; no key ships with Glass, and without one of your own the fanart.tv tier is skipped and the other sources stand (from 0.9.29; before it a project key was offered for testing). A developer may place a key in `dev/fanart.key` under the player's Glass folder, which is then used in place of the personal one and said so on the tab; the built in project key is for testing only, and with the key mode on Personal and no key entered this source is skipped.
 
 ### The cache
 
