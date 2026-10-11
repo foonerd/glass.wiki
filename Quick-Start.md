@@ -41,7 +41,7 @@ ssh volumio@volumio.local
 curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | sh -s -- --zip glass-<version>.zip
 ```
 
-From 0.9.37 the script holds every zip it installs, downloaded or given, to the signature inside it: every release archive carries `MANIFEST`, each file's digest, and `MANIFEST.sig`, that file's signature made with the project's key, and the script checks the signature with the public key it carries and every file against the manifest, with no network. A zip that is not the release as published is refused and nothing is installed. A release before 0.9.23 carries no signature; asked for by its version, it goes in with a warning. Once Glass runs, later releases go in from the Manager's System tab, "Install from a file", the same way (see [[Manager]]); the script is for the first install only.
+From 0.9.38 the script holds every zip it installs, downloaded or given, to the signature inside it, with the player's own tools and nothing else: every release archive carries `MANIFEST`, each file's digest, and `MANIFEST.sig`, that file's signature made with the project's key; miniunzip unpacks the zip, openssl checks the signature with the public key the script carries, sha256sum holds every file to the manifest, and a file the manifest does not name is refused. A zip that is not the release as published is refused and nothing is installed. `--check` verifies a zip and installs nothing, on any player. A release before 0.9.23 carries no signature; asked for by its version, it goes in with a warning. Once Glass runs, later releases go in from the Manager's System tab, "Install from a file", the same way (see [[Manager]]); the script is for the first install only.
 
 ### By hand, without the script
 
