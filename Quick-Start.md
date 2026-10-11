@@ -32,9 +32,20 @@ curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | s
 
 It downloads the latest release (a version after `sh -s --` picks another), hands it to the player's own plugin manager, enables Glass and restarts the player's backend so the audio tap joins the sound path. It stops with a word if Glass is installed already (upgrade from the manager's System tab instead) or if PeppyMeter Screensaver is still enabled (disable it first; Glass takes its themes and settings over). Then go to "First look" below.
 
-### By hand
+### From a zip brought by hand
 
-1. Download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases), and copy it to the player's home directory, with `scp` or a USB stick.
+For a player that cannot reach GitHub, or reaches it too slowly, while another machine can: download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases) there, copy it to the player's home directory with `scp`, WinSCP or a USB stick, and give it to the same script:
+
+```sh
+ssh volumio@volumio.local
+curl -fsSL https://raw.githubusercontent.com/foonerd/glass/main/get-glass.sh | sh -s -- --zip glass-<version>.zip
+```
+
+From 0.9.37 the script holds every zip it installs, downloaded or given, to the signature inside it: every release archive carries `MANIFEST`, each file's digest, and `MANIFEST.sig`, that file's signature made with the project's key, and the script checks the signature with the public key it carries and every file against the manifest, with no network. A zip that is not the release as published is refused and nothing is installed. A release before 0.9.23 carries no signature; asked for by its version, it goes in with a warning. Once Glass runs, later releases go in from the Manager's System tab, "Install from a file", the same way (see [[Manager]]); the script is for the first install only.
+
+### By hand, without the script
+
+1. Download the plugin zip, `glass-<version>.zip`, from the [releases page](https://github.com/foonerd/glass/releases), and copy it to the player's home directory, with `scp` or a USB stick. Nothing checks the zip on this route: prefer the one above.
 2. Install it from the command line, as the `volumio` user. The zip stays outside the folder it is unpacked into:
 
 ```sh
