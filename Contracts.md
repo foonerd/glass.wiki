@@ -8,7 +8,7 @@ The display reads the tap's ring, described under The tap below: the peak of eac
 
 ## Frame rate
 
-`[current] frame.rate` in the plugin's `config/meter.txt`. The UI allows 10 through 60. Missing file or key is 30. A frame lasts `1 / frame.rate`: the display sleeps what is left of that after drawing.
+`[current] frame.rate` in the display's `meter.txt` (under `/data/INTERNAL/glass/config` since 0.9.42). The UI allows 10 through 60. Missing file or key is 30. A frame lasts `1 / frame.rate`: the display sleeps what is left of that after drawing.
 
 `frame.rate.governor` in the same section, on unless it says `False`, lets the display step the rate down the ladder 60, 45, 30, 20, 15 when it cannot keep up. A rate given on the command line with `--fps` is exact: the governor is off for that run.
 
@@ -53,11 +53,11 @@ In a section, `spectrum.x` and `spectrum.y` place the box on screen, and everyth
 
 ## Level conditioning
 
-`[data.source]` in the plugin's `config/meter.txt` shapes the tap's levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 ... 3 dB onto 0 ... 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
+`[data.source]` in the display's `meter.txt` shapes the tap's levels before they are plotted, in this order: each raw value is scaled from `volume.max.in.pipe` to `volume.max` and multiplied by the gain, then truncated to a whole number; the gain is `volume.gain.db` (unity at 0) times the live value in dB read from the file `volume.gain.db.source` once a second, when set. `mono.algorithm` derives mono from the scaled pair: `average` (default) or `maximum`. `stereo.algorithm` combines each channel with its previous plotted value: `new` (default) takes the new value, `average` the mean of both, `logarithm` maps `20 · log10(new / previous)` clamped to −20 ... 3 dB onto 0 ... 100. `smooth.buffer.size` (default 0) plots the mean of the last that many results, from a buffer that starts full of silence.
 
 ## Theme text
 
-Fonts come from `[current]` in the plugin's `config/meter.txt`, one key per style: `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`. A value of `builtin`, or none, is the plugin's face of that style in the `fonts` directory under the plugin's home (PeppyFont Light, Regular, Bold and Italic; `DSEG7Classic-Italic.ttf` for the clock). For the four text styles an absolute path to a file that exists is that file (a font uploaded through the Manager), and anything else is a file name joined with `font.path`. `font.digi` is found the same way (from 0.8.42; before, it was used as written and not joined with `font.path`). An older configuration's `use.system.fonts = False` sets every style to the built-in face. A character the face lacks is drawn from the built-in regular face.
+Fonts come from `[current]` in the display's `meter.txt`, one key per style: `font.light`, `font.regular`, `font.bold`, `font.italic` and `font.digi`. A value of `builtin`, or none, is the plugin's face of that style in the `fonts` directory under the plugin's home (PeppyFont Light, Regular, Bold and Italic; `DSEG7Classic-Italic.ttf` for the clock). For the four text styles an absolute path to a file that exists is that file (a font uploaded through the Manager), and anything else is a file name joined with `font.path`. `font.digi` is found the same way (from 0.8.42; before, it was used as written and not joined with `font.path`). An older configuration's `use.system.fonts = False` sets every style to the built-in face. A character the face lacks is drawn from the built-in regular face.
 
 Each meter in `meters.txt` places its texts. A position is `x,y` or `x,y,style`; the top of the line sits at `y`. A font size is the em in pixels, as FreeType sizes a face for pygame; the baseline sits the face's ascent below the top, rounded up to a whole pixel, and the line is ascent to descent high, rounded up, so a line lands on the same rows as PeppyMeter's. A character the face lacks is taken from the built-in regular face at the same em, on the same baseline.
 
@@ -219,7 +219,7 @@ The key is the reported track type in lower case with spaces as underscores, `ds
 
 ## Process boundary
 
-The Volumio plugin is the process that starts and stops the player binary. It lives in `plugin/` in the glass repo and is packaged by `scripts/package.sh`; `run_glass.sh` sets up the display and starts `glass` with `GLASS_HOME` pointing at the plugin's directory. Under that home the binary reads `config/meter.txt` and `config/spectrum.txt`, and finds the clock font and the fallback face in `fonts` and the player's icon set in `format-icons`. `GLASS_CONFIG` names another meter configuration for a review; its spectrum configuration, fonts and icons are found from it the same way. `GLASS_CHANNEL` names the plugin's socket with the player's state; the section on the channel has its lines.
+The Volumio plugin is the process that starts and stops the player binary. It lives in `plugin/` in the glass repo and is packaged by `scripts/package.sh`; `run_glass.sh` sets up the display and starts `glass` with `GLASS_HOME` pointing at the plugin's directory. The binary reads `meter.txt` and `spectrum.txt` where `GLASS_CONFIG` points, under `/data/INTERNAL/glass/config` on a player since 0.9.42 (under `config/` in the home before), and finds the clock font and the fallback face in `fonts` and the player's icon set in `format-icons`. `GLASS_CONFIG` names another meter configuration for a review; its spectrum configuration, fonts and icons are found from it the same way. `GLASS_CHANNEL` names the plugin's socket with the player's state; the section on the channel has its lines.
 
 While a window is open, `glass` creates the run flag `/tmp/glass_running` (mode 777) as it starts and removes it as it leaves. The plugin stops the player by removing the flag: `glass` checks it twice a second and leaves within half a second, fading out first when it faded in. Under a kiosk, a finger or a mouse button lifted on the window ends the player when `[current]` sets `exit.on.touch` or `stop.display.on.touch`, unless it lands on one of the theme's controls while the controls are on (the section on controls above); before leaving it writes `1` into the file named by the `GLASS_DISMISS_FILE` environment variable, which the launcher sets, but only while the run flag still stands, so the plugin can tell a person's dismiss from its own stop and re-arm its timeout. Closing the window from outside ends the player without the marker.
 
@@ -250,7 +250,7 @@ Beside the frame rate, the fonts and the touch keys named above, the display rea
 | Variable | Set by | Meaning |
 | --- | --- | --- |
 | `GLASS_HOME` | the plugin and the launcher | The plugin's directory. |
-| `GLASS_CONFIG` | a person, for a review | Another meter configuration. |
+| `GLASS_CONFIG` | the plugin and the launcher; a person, for a review | The meter configuration to read, `spectrum.txt` beside it; the fonts and the icon set are found from the home, not from it. |
 | `GLASS_CHANNEL` | the plugin and the launcher | The plugin's socket. |
 | `GLASS_DISMISS_FILE` | the plugin and the launcher | The file a person's dismiss is marked in. |
 | `DISPLAY` | the plugin | The X display the settings name. |

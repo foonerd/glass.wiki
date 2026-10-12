@@ -124,7 +124,7 @@ The same fade plays between meters when the theme rotates them.
 | File | Holds |
 | --- | --- |
 | `/data/configuration/user_interface/glass/config.json` | The settings page's values and the manager's own. |
-| `/data/plugins/user_interface/glass/config/meter.txt` | The display's meter configuration: the theme on show, the meter selection, and the values above that the display reads. |
-| `/data/plugins/user_interface/glass/config/spectrum.txt` | The spectrum configuration: where the spectrum themes live, and under `[current]` the `size`, the number of bars a theme of the previous engine's kind draws (20 unless set). |
+| `/data/INTERNAL/glass/config/meter.txt` | The display's meter configuration: the theme on show, the meter selection, and the values above that the display reads. |
+| `/data/INTERNAL/glass/config/spectrum.txt` | The spectrum configuration: where the spectrum themes live, and under `[current]` the `size`, the number of bars a theme of the previous engine's kind draws (20 unless set). |
 
 The three are what a backup holds; the [[Backups]] page has how they move between players.
