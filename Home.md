@@ -66,3 +66,7 @@ flowchart LR
 | [[Standards]] | Commit types and version rules. |
 
 The code is at [foonerd/glass](https://github.com/foonerd/glass); its README is the blueprint of the workspace.
+
+<p align="center"><img src="images/glass-phoenix.png" width="220" alt="The Glass phoenix"></p>
+
+The Glass phoenix is licensed artwork. It may be used only in reference to Glass, glass-evo or the evo framework, and for nothing else.
