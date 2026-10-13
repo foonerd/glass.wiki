@@ -188,7 +188,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **The kiosk is back and glass-evo is gone from the screen.** The screen went back by itself, and the Screen tab says why: glass-evo could not start (the reason follows in brackets), its component was gone, or Glass was turned off. Fix the cause, then hand the screen over again.
 - **glass-evo will not take the screen, or lost it after a restart of the player: "kmsdrm not available".** Before 0.8.46, on a Raspberry Pi whose panel is on DSI (or any player with a second graphics card that has nothing connected). Whether the screen could be drawn on depended on the order the system listed its graphics cards in, which changes from one boot to the next, so the same player worked after one start and not after another; a display on a player with no kiosk died at every start the same way. Upgrade Glass: the display is told the card and no longer searches for it. glass-evo 0.1.24 carries the same in itself.
 - **The screen went black for a minute or more after "Use glass-evo on the screen", then the kiosk came back.** glass-evo could not start on this screen, and before 0.8.27 its three tries stood the screensaver's delay apart. From 0.8.27 the kiosk has the screen back in about ten seconds, and from 0.8.29 a second try straight after is as quick as the first.
-- **The reason reads "SDL error: Can't load EGL/GL library on window creation".** The display could not open the screen itself: a graphics library is not on the player, or the graphics driver refused the screen. From 0.8.28 the reason on the Screen tab goes on to say which: what Mesa reported, and a library the player lacks by name, with the line that installs it (`sudo apt-get install -y libegl1 libgl1`). Where the reason adds nothing, look at the kiosk's own X log, `grep -n -E "glamor|eglGetDisplay|swrast" /var/log/Xorg.0.log`: `glamor initialized` is a player whose graphics work; `eglGetDisplay() failed` and `swrast` is one where the kiosk itself draws without the GPU, and glass-evo, which draws through the same libraries, cannot start until the system is repaired. A fresh Volumio image has repaired it where it was seen. Upgrade Glass, hand the screen over once more, and read the reason again; **Make a report** on the Status tab carries the log with it.
+- **The reason reads "SDL error: Can't load EGL/GL library on window creation".** The display could not open the screen itself: a graphics library is not on the player, or the graphics driver refused the screen. From 0.8.28 the reason on the Screen tab goes on to say which: what Mesa reported, and a library the player lacks by name, with the line that installs it (`sudo apt-get install -y libegl1 libgl1`). Where the reason adds nothing, look at the kiosk's own X log, `grep -n -E "glamor|eglGetDisplay|swrast" /var/log/Xorg.0.log`: `glamor initialized` is a player whose graphics work; `eglGetDisplay() failed` and `swrast` is one where the kiosk itself draws without the GPU, and glass-evo, which draws through the same libraries, cannot start until the system is repaired. Where the reason names a `libgallium` that will not load, see **Known system issues** below: the Mesa packages are out of step with one another, and the cure is there. Upgrade Glass, hand the screen over once more, and read the reason again; **Make a report** on the Status tab carries the log with it.
 - **"This player has no screen glass-evo can draw on by itself."** The player has neither a screen the kernel drives nor an X server installed. The kiosk stays the interface there.
 - **On x86 the theme is cut off or stands small under glass-evo, and "fit the theme to the screen" does nothing.** 0.8.0 only, fixed in 0.8.1: the X server brought up for glass-evo ran no window manager, so the window kept the theme's size. Upgrade, then give the screen back and hand it over again.
 - **The clock flashes and the bar comes up at every change of track.** glass-evo before 0.1.11 took the moment the player says "stop" between two tracks for the player standing still. Update glass-evo on the System tab.
@@ -197,6 +197,51 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 - **glass-evo will not be removed.** It owns the screen: give the screen back to the kiosk first, on the Screen tab, then remove it on the System tab.
 - **glass-evo keeps dying and the screen went back.** After three failed starts in a row the screen returns to the kiosk. Installing glass-evo again, or putting the kept version back, starts the count afresh; hand the screen over again after it.
 - **Find a problem says the kiosk service has failed, with glass-evo on the screen and nothing wrong.** Before 0.8.18, on a player whose image runs its own kiosk (x86): handing the screen to glass-evo left the kiosk's unit standing as failed, and the diagnosis took that for the cause. Upgrade Glass; the finding goes at once, and the unit's state at the next take or restart.
+
+## Known system issues, not Glass's
+
+Two faults of the player's own system that Glass's checks bring to light. Neither is in Glass or glass-evo, and neither is repaired by anything Glass does; Glass names them so they can be put right.
+
+### Mesa out of step: `libEGL_mesa.so.0 would not load: libgallium-….so: cannot open shared object file`
+
+**What it looks like.** glass-evo will not take the screen, or takes it and gives it back within seconds, the reason reading `SDL error: Can't load EGL/GL library on window creation`. The Screen tab's Graphics row and the status sheet say it in the loader's words:
+
+```
+EGL gave no display for /dev/dri/card0 (EGL_SUCCESS); the EGL vendor library libEGL_mesa.so.0
+would not load: libgallium-24.2.8-1~bpo12+rpt4.so: cannot open shared object file: No such file or directory
+```
+
+and the kiosk's own X server draws in software (`eglGetDisplay() failed` in `/var/log/Xorg.0.log`). The kiosk still shows: it does not need the GPU. glass-evo draws through the same libraries and cannot start without them.
+
+**What it is.** The system's Mesa packages are from two different builds. The EGL vendor library asks for a `libgallium` of the exact build it was packaged with (here `rpt4`), and the `libgallium` on the player is a later one (`rpt5`). Nothing above them reaches the GPU. Seen where the Touch Display plugin was installed on an earlier Volumio, bringing the Mesa packages of that day for its X server, and the player was then brought up through updates to an image whose `libgallium` had moved on. A fresh image does not have it.
+
+**See it for yourself**, over SSH, and post the output as text when asking for help:
+
+```
+dpkg -l | grep -E "mesa|libgallium|libegl|libgbm" ; ls -l /usr/lib/*/libgallium*
+```
+
+Packages all at one build suffix and the file on disk at the same: fine. Packages at one and the file at another: this fault.
+
+**The cure.** Either:
+
+- A factory reset (Settings > System > Factory Reset), then the image's own updates, the Touch Display plugin, Glass, and your backups. This puts one consistent set of libraries in place and has repaired it wherever it was seen. Back up first: the Manager's Backups tab, your own themes, and Volumio's Backup & Restore Data plugin.
+- Or, keeping the player as it is: hand the kiosk back to the Touch Display plugin if another plugin has it, disable the Touch Display plugin (and Now Playing if present), uninstall the Touch Display plugin, reboot, install it afresh and set its rotation and settings again, reboot, then **Use glass-evo on the screen** on the Screen tab. The fresh install brings the Mesa packages of the current image. Run the check above afterwards: all at one build and glass-evo on the screen is the mark of a repair.
+
+### The package manager refuses every plugin: `libpython3.11-stdlib : Depends: libpython3.11-minimal (= …) but … is installed`
+
+**What it looks like.** Installing or reinstalling a plugin that brings system packages (the Touch Display plugin among them) fails at `Installing necessary utilities` with `apt` saying `You might want to run 'apt --fix-broken install'` and a list of Python packages depending on versions of one another that do not match. The plugin's own files were fine; the system would not take anything new. It will bite the second cure above at the reinstall step.
+
+**What it is.** Python's own packages on the player are caught between two versions, half upgraded, and `apt` installs nothing until they agree. Seen on Volumio 4 where FusionDsp was installed first and a plugin needing Python was installed after it. Not Glass, not glass-evo, not the display.
+
+**The cure**, over SSH, in this order:
+
+```
+sudo dpkg -i --force-overwrite /var/cache/apt/archives/libpython3.11-stdlib_3.11.2-6+deb12u8_armhf.deb
+sudo apt install -f
+```
+
+The first line puts the stuck package in place from the copy `apt` already fetched; the second lets `apt` finish. If the first says the file does not exist, the version on your player differs from this example: `ls /var/cache/apt/archives/libpython3.11*` shows what is there, and the `apt` message names the version it wants. Then carry on with the plugin install that failed.
 
 ## The face, the look panel and the forecast
 
