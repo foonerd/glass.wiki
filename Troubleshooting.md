@@ -200,7 +200,7 @@ Glass repaints only what changed, so a still theme is nearly free. What costs is
 
 ## Known system issues, not Glass's
 
-Two faults of the player's own system that Glass's checks bring to light. Neither is in Glass or glass-evo, and neither is repaired by anything Glass does; Glass names them so they can be put right.
+Faults of the player's own system that Glass's checks bring to light. None is in Glass or glass-evo, and none is repaired by anything Glass does; Glass names them so they can be put right. They were found together on one player and are written up in the order they were cured there; a player may have one, or all three. Read the Screen tab's reason first: it says which.
 
 ### Mesa out of step: `libEGL_mesa.so.0 would not load: libgallium-….so: cannot open shared object file`
 
@@ -223,14 +223,38 @@ dpkg -l | grep -E "mesa|libgallium|libegl|libgbm" ; ls -l /usr/lib/*/libgallium*
 
 Packages all at one build suffix and the file on disk at the same: fine. Packages at one and the file at another: this fault.
 
-**The cure.** Either:
+**The cure.** Bring the six Mesa packages up to the build the archive offers today, over SSH:
 
-- A factory reset (Settings > System > Factory Reset), then the image's own updates, the Touch Display plugin, Glass, and your backups. This puts one consistent set of libraries in place and has repaired it wherever it was seen. Back up first: the Manager's Backups tab, your own themes, and Volumio's Backup & Restore Data plugin.
-- Or, keeping the player as it is: hand the kiosk back to the Touch Display plugin if another plugin has it, disable the Touch Display plugin (and Now Playing if present), uninstall the Touch Display plugin, reboot, install it afresh and set its rotation and settings again, reboot, then **Use glass-evo on the screen** on the Screen tab. The fresh install brings the Mesa packages of the current image. Run the check above afterwards: all at one build and glass-evo on the screen is the mark of a repair.
+```
+sudo apt-get update && sudo apt-get install --only-upgrade libegl-mesa0 libgbm1 libgl1-mesa-dri libglapi-mesa libglx-mesa0 mesa-libgallium
+```
+
+Read what `apt` says it will do before it does it: those six packages upgraded to one build, and nothing more. If it wants to remove anything, or install a long list of other packages, answer no and ask for help with its output as text. Then reboot, and **Use glass-evo on the screen** on the Screen tab. Run the check above afterwards: all at one build and glass-evo on the screen is the mark of a repair.
+
+Two things that do **not** cure it, so you need not try them: uninstalling and reinstalling the Touch Display plugin leaves the Mesa packages as they are, since `apt` finds them installed already; and the factory reset works, but only because it replaces the whole system, which the one line above does without it. If `apt` itself refuses, see the Python entry below first.
+
+### No GPU on a Raspberry Pi 5 with a DSI panel: `/dev/dri/card0 could not be opened: Permission denied`, or no `renderD128`
+
+**What it looks like.** glass-evo gives the screen back at once, the reason reading `Permission denied (os error 13)` on `/dev/dri/card0`, or `Failed to get evdev touchscreen name`; the kiosk draws in software. The user and the device permissions are all in order, and `ls -l /dev/dri/` shows one `card0` and no `renderD128`, where a working Pi 5 shows `card0`, `card1`, `card2` and `renderD128`. `lsmod | grep -E "v3d|vc4"` shows `vc4` with nobody using it and no `v3d` at all.
+
+**What it is.** The one `card0` is the DSI panel's own driver (`drm-rp1-dsi`), which the kernel brought up; the Pi 5's GPU driver, `v3d`, never loaded, so there is no render device and nothing above it reaches the GPU. Volumio's own boot file carries `dtoverlay=vc4-kms-v3d` under `[pi5]`, but on this player, with the panel's overlay in `userconfig.txt`, that was not enough. Seen on a Pi 5 with the Raspberry Pi Touch Display 2 on DSI.
+
+**The cure.** Keep a copy of the file, then add one line to `/boot/userconfig.txt`, directly above the panel's own `dtoverlay=` line, exactly as written:
+
+```
+sudo cp /boot/userconfig.txt /boot/userconfig.txt.bak
+sudo nano /boot/userconfig.txt
+```
+
+```
+dtoverlay=vc4-kms-v3d-pi5,cma-512
+```
+
+Change nothing else; a wrong line in a boot file and the player does not boot. Reboot, then `ls -l /dev/dri/; lsmod | grep v3d`: `renderD128` in the list and a `v3d` line is the GPU up. The copy is the way back if the player does not return; on an NVMe system that means reaching the boot partition from another machine, so say so when asking for help before doing anything else.
 
 ### The package manager refuses every plugin: `libpython3.11-stdlib : Depends: libpython3.11-minimal (= …) but … is installed`
 
-**What it looks like.** Installing or reinstalling a plugin that brings system packages (the Touch Display plugin among them) fails at `Installing necessary utilities` with `apt` saying `You might want to run 'apt --fix-broken install'` and a list of Python packages depending on versions of one another that do not match. The plugin's own files were fine; the system would not take anything new. It will bite the second cure above at the reinstall step.
+**What it looks like.** Installing or reinstalling a plugin that brings system packages (the Touch Display plugin among them) fails at `Installing necessary utilities` with `apt` saying `You might want to run 'apt --fix-broken install'` and a list of Python packages depending on versions of one another that do not match. The plugin's own files were fine; the system would not take anything new, and the failed install's own cleanup then removes the kiosk's files and the user's graphics rights, which the next successful install puts back.
 
 **What it is.** Python's own packages on the player are caught between two versions, half upgraded, and `apt` installs nothing until they agree. Seen on Volumio 4 where FusionDsp was installed first and a plugin needing Python was installed after it. Not Glass, not glass-evo, not the display.
 
@@ -241,7 +265,9 @@ sudo dpkg -i --force-overwrite /var/cache/apt/archives/libpython3.11-stdlib_3.11
 sudo apt install -f
 ```
 
-The first line puts the stuck package in place from the copy `apt` already fetched; the second lets `apt` finish. If the first says the file does not exist, the version on your player differs from this example: `ls /var/cache/apt/archives/libpython3.11*` shows what is there, and the `apt` message names the version it wants. Then carry on with the plugin install that failed.
+The first line puts the stuck package in place from the copy `apt` already fetched; the second lets `apt` finish. If the first says the file does not exist, the version on your player differs from this example: `ls /var/cache/apt/archives/libpython3.11*` shows what is there, and the `apt` message names the version it wants. Then install the plugin that failed, and go back to the Mesa cure above if that is what brought you here.
+
+**Afterwards.** With glass-evo on the screen the display's processor share drops from the kiosk's software drawing to a few percent; and a portrait panel shows the theme turned until the rotation is set on the Screen tab.
 
 ## The face, the look panel and the forecast
 
