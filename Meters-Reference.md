@@ -256,6 +256,58 @@ Reels are drawn in a section that has neither a complete tonearm nor a `vinyl.ce
 
 <p align="center"><img src="images/theme-cassette.png" width="640" alt="A cassette theme"></p>
 
+## CD changer
+
+From 0.10.0. A meter with the four keys of the first group is a CD changer: the queue's discs in a row of slots, and a head that travels along the bar to the one that plays.
+
+```ini
+changer.slots = 5
+changer.orientation = horizontal
+changer.pos = 230,210
+changer.pitch = 360
+changer.disc.size = 340
+changer.head.park = 1800,210
+changer.disc.filename = disc.png
+changer.label.mask = label_mask.png
+changer.rail.filename = rail.png
+changer.rail.pos = 0,40
+changer.head.filename = head.png
+changer.sled.filename = sled.png,sled_on.png
+changer.sled.start = 70
+changer.sled.end = 160
+changer.shadow = 6,10,12,0.5
+changer.rotation.speed = 50
+changer.travel.duration = 0.8
+changer.seek.duration = 1.2
+changer.toc.duration = 0.8
+changer.spin.up = 1.5
+changer.spin.down = 2.0
+changer.shift.duration = 0.6
+changer.fade.duration = 0.5
+```
+
+| Key | Meaning |
+| --- | --- |
+| `changer.pos`, `changer.pitch`, `changer.disc.size`, `changer.head.park` | The first slot's centre; the distance from one slot's centre to the next along the bar; the disc's diameter; the head's centre when it rests. All four are needed; `pitch` and `disc.size` must not be 0. |
+| `changer.slots` | How many discs the bar shows. Absent, 3. |
+| `changer.orientation` | `horizontal` (the bar runs along x, the default) or `vertical` (along y). |
+| `changer.disc.filename` | The disc picture, drawn over each slot's cover. |
+| `changer.label.mask` | Where the cover shows through the disc: black keeps. |
+| `changer.rail.filename`, `changer.rail.pos` | The rail picture, drawn under the head, with its top left. Absent `pos`, `0,0`. |
+| `changer.head.filename` | The arm's housing, with alpha where its inner parts show; it travels along the bar to the playing disc. |
+| `changer.sled.filename` | The pickup under the housing, moved from the disc's centre outward as the track plays. One picture, or two separated by a comma: the second is shown in place of the first while the disc is read. |
+| `changer.sled.start`, `changer.sled.end` | The sled's travel as radii from the disc's centre, in pixels: where the read begins and where a whole track ends. Absent, the real disc's programme area, 25/60 and 58/60 of the disc's radius. |
+| `changer.shadow` | `dx,dy,blur,opacity`: the light over the moving parts. The engine makes each part's shadow from its own alpha, softened by `blur` pixels at `opacity` 0 to 1, and lays it under the part offset by `dx,dy`. Absent, no shadow. |
+| `changer.rotation.speed` | Turns a minute at the lead-in, the disc slowing as the sled moves outward as a CD does; times the CD changer rotation speed of the settings page. Absent or 0, 50. |
+| `changer.travel.duration` | Seconds the arm takes for one slot's pitch along the rail, eased at both ends; a longer way takes longer. Absent, 0.8. |
+| `changer.seek.duration` | Seconds the sled takes from the inner stop to the edge; a shorter way takes less. Absent, 1.2. |
+| `changer.toc.duration` | Seconds the lead-in is read once the disc is up to speed, before the sled seeks to the track. Absent, 0.8. |
+| `changer.spin.up`, `changer.spin.down` | Seconds the disc takes to come up to speed, and to come to rest. Absent, 1.5 and 2.0. |
+| `changer.shift.duration` | Seconds the row takes to slide one slot under the staying arm when the queue's window moves on. Absent, 0.6. |
+| `changer.fade.duration` | Seconds the disc that leaves the row takes to dissolve in its slot before the row slides. Absent, 0.5. |
+
+A picture the theme leaves out is not drawn, and all that does not move is the theme's background. The [[Contracts]] page says how the mechanism moves.
+
 ## Track texts
 
 ```ini

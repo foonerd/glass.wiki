@@ -87,6 +87,7 @@ The Manager's System tab sets the frame rate, the rotation quality and the trans
 | Rotation FPS | 25 | The custom rate, 4 to 30. |
 | Vinyl rotation speed | 2.0 | A multiplier on the theme's record speed, 0.1 to 5, with Custom quality. |
 | Left spool speed, Right spool speed | 1.0 | Multipliers on the theme's reel speed, with Custom quality. |
+| CD changer rotation speed | 1.0 | A multiplier on the theme's disc speed in a CD changer, 0.1 to 5, with every quality. The vinyl and spool multipliers are separate. |
 | Adaptive spool speeds | on | Reels turn as real ones do: a full reel slowly, an empty one fast, with the progress of the track or the queue. |
 | Reel rotation direction | Counter-clockwise | The reels' direction, for themes that do not say. |
 
