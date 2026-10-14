@@ -260,6 +260,8 @@ Reels are drawn in a section that has neither a complete tonearm nor a `vinyl.ce
 
 From 0.10.0. A meter with the four keys of the first group is a CD changer: the queue's discs in a row of slots, and a head that travels along the bar to the one that plays.
 
+The mechanism outlives the meter. At a change of meter inside the theme, by the random meter mode or by hand, the parts go on with what they were doing, placed by the next meter's keys: the arm over the disc it was over, the disc turning from its own angle, the sled at its share of its travel. A bar of more or fewer slots keeps the arm over its disc in that disc's new slot; a meter without a changer leaves the mechanism as it is for the next meter that has one. From 0.10.2.
+
 ```ini
 changer.slots = 5
 changer.orientation = horizontal
