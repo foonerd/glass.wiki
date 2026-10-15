@@ -6,6 +6,7 @@
 - [[Manager]]
 - [[Manager-API]]
 - [[Screen]]
+- [[Screen-Power]]
 - [[Artwork]]
 - [[Catalog]]
 - [[Backups]]

@@ -102,6 +102,8 @@ On a screen that is Glass's own, with no kiosk on it: the **rotation** and the *
 
 The [[Screen]] page has the detail.
 
+
+From 0.10.5 the tab also switches the panel off and on and sets a backlight's brightness, while a display is on the screen: the state and the means it was switched by are shown, and [[Screen-Power]] has the same through Volumio's endpoint, for an IR remote, a script or Home Assistant.
 ### System
 
 <p align="center"><img src="images/manager-system.png" width="720" alt="The System tab"></p>
