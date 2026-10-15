@@ -22,7 +22,13 @@ The player's own screen alone is switched. A remote display, the Face tab and An
 
 ## The Manager
 
+<p align="center"><img src="images/manager-screen-power.png" width="720" alt="The Screen tab: the panel on, Switch off and Switch on, the brightness slider"></p>
+
 The Screen tab shows the panel's state and the means, with Switch off and Switch on, and a brightness slider where the panel has a backlight. The row is there while a display is on the screen; with the kiosk on the screen the panel is the kiosk's to switch, and the tab says so.
+
+<p align="center"><img src="images/status-screen-rows.png" width="720" alt="The Status tab's screen rows: the backlight, the panel on with its brightness, the album art blurred behind a smaller theme"></p>
+
+The Status tab's screen rows say the same in one line, on or off and by what means, with a backlight's brightness. Find a problem on that tab, asked about the screen or about meters that never appear, names a panel that was switched off and where to switch it on, and a panel that was asked off where nothing could switch it (from 0.10.6).
 
 ## The endpoint
 
