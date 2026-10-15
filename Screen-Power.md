@@ -1,6 +1,6 @@
 # Screen power
 
-From 0.10.5 the player's own screen can be switched off and on, and a backlight's brightness set, while Glass or glass-evo draws on it: from the Manager's Screen tab, from an IR remote, from a script, or from Home Assistant. With glass-evo holding the screen there is no Touch Display plugin to do it, and this is what takes its place.
+The player's own screen can be switched off and on, and a backlight's brightness set, while Glass or glass-evo draws on it: from the Manager's Screen tab, from an IR remote, from a script, or from Home Assistant. With glass-evo holding the screen there is no Touch Display plugin to do it, and this is what takes its place.
 
 ## What off means
 
@@ -28,7 +28,7 @@ The Screen tab shows the panel's state and the means, with Switch off and Switch
 
 <p align="center"><img src="images/status-screen-rows.png" width="720" alt="The Status tab's screen rows: the backlight, the panel on with its brightness, the album art blurred behind a smaller theme"></p>
 
-The Status tab's screen rows say the same in one line, on or off and by what means, with a backlight's brightness. Find a problem on that tab, asked about the screen or about meters that never appear, names a panel that was switched off and where to switch it on, and a panel that was asked off where nothing could switch it (from 0.10.6).
+The Status tab's screen rows say the same in one line, on or off and by what means, with a backlight's brightness. Find a problem on that tab, asked about the screen or about meters that never appear, names a panel that was switched off and where to switch it on, and a panel that was asked off where nothing could switch it.
 
 ## The endpoint
 

@@ -283,11 +283,11 @@ A skin can show pictures from the playing track's folder in up to five boxes, `f
 
 ## Format icons
 
-Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both. A track of a cue sheet, for which the player names no type, takes `cue.png` (from 0.8.56). A radio's icon can follow its signal and whether it comes in mono or stereo: `fm_3.png` for FM at 3 of 5, `fm_mono.png` for a mono station, `fm_stereo_4.png`, `dab_5.png`, and so on (from 0.8.66, stereo from 0.8.69; the [[Themes]] page has the names tried and their order).
+Put `flac.png`, `wav.png`, `tidal.svg` and so on under `format-icons/` in the skin's folder to draw your own; a PNG is drawn as authored, an SVG is tinted with `playinfo.type.color`. `playinfo.type.mode` shows an icon, a text label, or both. A track of a cue sheet, for which the player names no type, takes `cue.png`. A radio's icon can follow its signal and whether it comes in mono or stereo: `fm_3.png` for FM at 3 of 5, `fm_mono.png` for a mono station, `fm_stereo_4.png`, `dab_5.png`, and so on (the [[Themes]] page has the names tried and their order).
 
 ## A look for glass-evo's face
 
-On a player whose screen glass-evo holds, a bar of controls, a clock and a date are drawn over the skin. A `face.txt` in the skin's folder sets how they look while the skin is on show: their colours, how solid their backgrounds are, the clock's face, the sizes. Write only what the skin needs, such as a tint and an ink that suit its background; everything else stays as the user has it, and what the user adjusted in the Manager stands over the skin's word. The keys are on the glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page. From glass-evo 0.1.26.
+On a player whose screen glass-evo holds, a bar of controls, a clock and a date are drawn over the skin. A `face.txt` in the skin's folder sets how they look while the skin is on show: their colours, how solid their backgrounds are, the clock's face, the sizes. Write only what the skin needs, such as a tint and an ink that suit its background; everything else stays as the user has it, and what the user adjusted in the Manager stands over the skin's word. The keys are on the glass-evo wiki's [Face themes](https://github.com/foonerd/glass-evo/wiki/Face-Themes) page.
 
 ## Testing the skin
 
@@ -314,7 +314,7 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 | The arm off the record | `tonearm.pivot.image` against the picture, then the three angles. 0 points right, negative turns clockwise. |
 | Album art turning or cut round when it should not | `albumart.rotation = True` cuts the art round where no mask shapes it, and turns it with a speed above 0. |
 | Text cut and not scrolling | The sample rate line is clipped at its `maxwidth` and does not scroll; every other field scrolls inside its box. |
-| The sample rate will not sit under the format icon | Give the line a box, `playinfo.samplerate.maxwidth`, as wide as the icon's and the same `x`, and centre it: a meter with `playinfo.center = True` centres it by itself, and `playinfo.samplerate.align = center` does it for the line alone (from 0.8.33). `playinfo.type.align` is the icon's own and does not move the line. |
+| The sample rate will not sit under the format icon | Give the line a box, `playinfo.samplerate.maxwidth`, as wide as the icon's and the same `x`, and centre it: a meter with `playinfo.center = True` centres it by itself, and `playinfo.samplerate.align = center` does it for the line alone. `playinfo.type.align` is the icon's own and does not move the line. |
 | Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. |
 | The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, pictures larger than their boxes. |
 

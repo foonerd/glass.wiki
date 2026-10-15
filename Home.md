@@ -1,5 +1,7 @@
 # Glass
 
+This wiki describes Glass 0.10.18 with glass-evo 0.10.18, the latest releases. What changed and when is in the [changelog](https://github.com/foonerd/glass/blob/main/CHANGELOG.md).
+
 Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Volumio player's screen, moving with the music. It is a Volumio plugin with a native display, written in Rust, that reads the theme format of PeppyMeter Screensaver and takes its place: the same themes, about half the processor time, a tenth of the memory, every source measured through an audio tap that never touches the sound, a manager page for themes, the catalog, artwork and fonts, backups and upgrades, a day and night schedule, touch controls on the themes that offer them, the meters live in any browser, and remote displays on other screens.
 
 <p align="center"><img src="images/display-turntable.png" width="720" alt="Glass on a player's screen"></p>
@@ -54,7 +56,7 @@ flowchart LR
 
 ## The Glass interface
 
-[glass-evo](https://github.com/foonerd/glass-evo/wiki) is Glass's own interface for the player's screen, in the kiosk's place: Glass's display with a bar of controls, a clock and a date over it. It is a choice, never a default, and from Glass 0.9.0 with glass-evo 0.2.0 (7 October 2026) a full release: the Manager's System tab gets it, the Screen tab hands the screen to it and back, the Face tab and Anymote can show it in a browser, and a remote display shows it as the bundle from glass-evo's releases. The [[Screen]] page has Glass's side of it, and the [glass-evo wiki](https://github.com/foonerd/glass-evo/wiki) the rest.
+[glass-evo](https://github.com/foonerd/glass-evo/wiki) is Glass's own interface for the player's screen, in the kiosk's place: Glass's display with a bar of controls, a clock and a date over it. It is a choice, never a default: the Manager's System tab gets it, the Screen tab hands the screen to it and back, the Face tab and Anymote can show it in a browser, and a remote display shows it as the bundle from glass-evo's releases. The [[Screen]] page has Glass's side of it, and the [glass-evo wiki](https://github.com/foonerd/glass-evo/wiki) the rest.
 
 ## For developers
 

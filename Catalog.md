@@ -29,7 +29,7 @@ Install again, Update and Replace ask first and name the folders they replace. T
 
 ## Installing
 
-An install downloads the zip, checks its size and checksum against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or the spectrum tree through a staging directory that replaces the folder in one step, records the checksum, and draws the theme's previews. The job is followed on the tab while it downloads, checks and unpacks; a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete. A download whose connection breaks is made again after 2, 4 and 8 seconds before it counts as failed (from 0.8.13). A zip that changed in the collection since the index was read is downloaded again against the index read afresh. A zip may be 512 MB at most.
+An install downloads the zip, checks its size and checksum against the index while it arrives, opens it, checks that the folders it holds are the ones the index names, unpacks each into the meter or the spectrum tree through a staging directory that replaces the folder in one step, records the checksum, and draws the theme's previews. The job is followed on the tab while it downloads, checks and unpacks; a failure says why: a checksum that does not match, a zip that is not a theme, a download that did not complete. A download whose connection breaks is made again after 2, 4 and 8 seconds before it counts as failed. A zip that changed in the collection since the index was read is downloaded again against the index read afresh. A zip may be 512 MB at most.
 
 Installs run one at a time. An installed theme is put on show from the Themes tab.
 

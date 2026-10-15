@@ -54,7 +54,7 @@ The chart was measured on Glass 0.4.24, the release that introduced painting by 
 | Pioneer PLX-500 | 40 percent | 29 percent | 42 percent | 3.2 | 8.7 | 1.0 |
 | Thorens at 60 frames a second | 52 percent | 49 percent | 45 percent | 1.6 | 7.0 | 1.0 |
 
-A needle meter costs a few percent of one core. The reels' 71 percent is inherent where every frame is drawn: every pixel of a turning reel changes with it. These figures were taken so. From 0.8.57 the rotation quality sets how often a turning picture is drawn anew (Low 4, Medium 8, High 15 times a second, or the custom number), and between two of those moments it stands and is not painted, which is the lever for a small board. A spectrum of sixty bars of the previous engine's kind adds about a fifth of a core; the analyser's looks are measured under [The analyser](#the-analyser) below.
+A needle meter costs a few percent of one core. The reels' 71 percent is inherent where every frame is drawn: every pixel of a turning reel changes with it. These figures were taken so. The rotation quality sets how often a turning picture is drawn anew (Low 4, Medium 8, High 15 times a second, or the custom number), and between two of those moments it stands and is not painted, which is the lever for a small board. A spectrum of sixty bars of the previous engine's kind adds about a fifth of a core; the analyser's looks are measured under [The analyser](#the-analyser) below.
 
 ## How a frame is made
 
@@ -177,7 +177,7 @@ What the numbers say:
 - **A change of track** costs glass-evo nine points over steady play on the Pi, the cover's colours and the bar's glass made anew for each track, and nothing on x86. The busiest second is about the same with either on the Pi, a hundred percent of one core.
 - **A meter across the whole screen sixty times a second is not free.** Playing, the kiosk's page alone costs about what glass-evo costs on the Pi and far less on x86; what glass-evo gives for it is the meters as the player's interface, in a quarter of a gigabyte less. At thirty frames a second the display costs markedly less; [Glass at five frame rates](#glass-at-five-frame-rates-the-eight-meters-averaged) above has the shape of it.
 
-One run of each state on each player, on 2026-10-02 with Glass 0.8.2 and glass-evo 0.1.11; the benchmark above averages many. The x86 figures are a virtual machine's and say more about memory than about what real graphics hardware does. Before Glass 0.8.2 and glass-evo 0.1.11 the face cost more than this: the display made a new copy of the picture for it on every frame, a standing clock was drawn and sent sixty times a second, and the moment between two tracks was taken for the player standing still.
+One run of each state on each player, on 2026-10-02 with Glass 0.8.2 and glass-evo 0.1.11; the benchmark above averages many. The x86 figures are a virtual machine's and say more about memory than about what real graphics hardware does.
 
 ## The audio tap
 

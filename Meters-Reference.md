@@ -25,7 +25,7 @@ screen.bgr = screen.png
 | `bgr.filename` | The meter's background picture. Its size is the meter's size. |
 | `fgr.filename` | A foreground picture drawn last, above everything: bezels, glass, frames. |
 | `indicator.filename` | The needle or bar picture. |
-| `screen.bgr` | A full screen picture behind the meter, when the meter is smaller than the screen. What no picture of the theme covers shows the display's dark colour, or the album art blurred when the player's Display settings ask for it (from 0.10.4); the theme's own pictures lie over either. |
+| `screen.bgr` | A full screen picture behind the meter, when the meter is smaller than the screen. What no picture of the theme covers shows the display's dark colour, or the album art blurred when the player's Display settings ask for it; the theme's own pictures lie over either. |
 | `ui.refresh.period` | Not read. Glass draws at the frame rate set on the [[Settings]] page. |
 | `meter.preview` | Not read. The [[Manager]] draws every meter's preview itself. |
 
@@ -158,7 +158,7 @@ folderlayer.2.border = 2
 | `folderlayer.N.zorder` | `background` (over album art, the record and the reels, behind the needles or bars) or `overlay` (above everything but the foreground picture). Default `overlay`. |
 | `folderlayer.N.border` | A border in `font.color` around the box, in pixels. `0` or absent for none. |
 
-The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `folderlayer.pos`, `folderlayer.dimension`, `folderlayer.scale`, `folderlayer.zorder` and `folderlayer.border`, is read as one more layer. PNG, JPEG, GIF and WebP pictures are read. Streams and web radio have no folder, so nothing is shown for them; a remote display gets the picture from the player. From 0.8.60, where the track's folder has none of a layer's names, the same names are looked for in the theme's own folder and the first found there stands in: a skin that brings `CoverSamp.jpg` and lists it last (`folderlayer.files = back.png, Back.png, back.jpg, CoverSamp.jpg`) shows the album's back cover where there is one and its own sample where there is none.
+The unnumbered form, `folderlayer.enabled = True` with `folderlayer.files`, `folderlayer.pos`, `folderlayer.dimension`, `folderlayer.scale`, `folderlayer.zorder` and `folderlayer.border`, is read as one more layer. PNG, JPEG, GIF and WebP pictures are read. Streams and web radio have no folder, so nothing is shown for them; a remote display gets the picture from the player. Where the track's folder has none of a layer's names, the same names are looked for in the theme's own folder and the first found there stands in: a skin that brings `CoverSamp.jpg` and lists it last (`folderlayer.files = back.png, Back.png, back.jpg, CoverSamp.jpg`) shows the album's back cover where there is one and its own sample where there is none.
 
 ## Artist fanart
 
@@ -258,9 +258,9 @@ Reels are drawn in a section that has neither a complete tonearm nor a `vinyl.ce
 
 ## CD changer
 
-From 0.10.0. A meter with the four keys of the first group is a CD changer: the queue's discs in a row of slots, and a head that travels along the bar to the one that plays.
+A meter with the four keys of the first group is a CD changer: the queue's discs in a row of slots, and a head that travels along the bar to the one that plays.
 
-The mechanism outlives the meter. At a change of meter inside the theme, by the random meter mode or by hand, the parts go on with what they were doing, placed by the next meter's keys: the arm over the disc it was over, the disc turning from its own angle, the sled at its share of its travel. A bar of more or fewer slots keeps the arm over its disc in that disc's new slot; a meter without a changer leaves the mechanism as it is for the next meter that has one. From 0.10.2.
+The mechanism outlives the meter. At a change of meter inside the theme, by the random meter mode or by hand, the parts go on with what they were doing, placed by the next meter's keys: the arm over the disc it was over, the disc turning from its own angle, the sled at its share of its travel. A bar of more or fewer slots keeps the arm over its disc in that disc's new slot; a meter without a changer leaves the mechanism as it is for the next meter that has one.
 
 ```ini
 changer.slots = 5
@@ -329,8 +329,8 @@ playinfo.align = left
 | --- | --- |
 | `playinfo.<field>.pos` | `x,y` or `x,y,style`. The style is `light`, `regular`, `bold`, `italic` or `digi` (the digital font); it picks the font and its size from `font.size.<style>`. Without a style the title is `bold`, the artist and the album `light`, and the next track's fields `regular`. |
 | `playinfo.<field>.color` | Absent, `font.color`. |
-| `playinfo.<field>.font` | A font file of the field's own (from 0.8.70): an absolute path, a file in the theme folder (`fonts/MyTitle.ttf`), or a file under the display's `font.path`. Absent or not found, the font of the field's style. The Face tab and Anymote draw it from 0.9.1 with glass-evo 0.2.1; before that they set the field in its style's font. |
-| `playinfo.<field>.fontsize` | The field's own size in pixels (from 0.8.70). Absent, `font.size.<style>`. |
+| `playinfo.<field>.font` | A font file of the field's own: an absolute path, a file in the theme folder (`fonts/MyTitle.ttf`), or a file under the display's `font.path`. Absent or not found, the font of the field's style. The Face tab and Anymote draw it. |
+| `playinfo.<field>.fontsize` | The field's own size in pixels. Absent, `font.size.<style>`. |
 | `playinfo.<field>.maxwidth` | The box width in pixels. Longer text scrolls inside it. Absent, `playinfo.maxwidth`; absent too, 60 percent of the screen's width when the texts are centred, else the width from the position to 20 pixels short of the screen's right edge. |
 | `playinfo.align` | `left` (default), `center` or `right`, when the text fits its box. `playinfo.center = True` and `playinfo.text.center = True` are the older ways of saying `center`. The position is always the box's left edge: a centred field is centred inside its box, so a title meant to sit in the middle of a column takes the column's left edge as its position and the column's width as its `maxwidth`. |
 | `playinfo.maxwidth` | Older themes' one width for every field; read when a field has none of its own. |
@@ -420,8 +420,8 @@ playinfo.samplerate.color = 180,180,180
 | `playinfo.type.label` | What the label says: `format` (default), the format's name, or `samplerate` (also `sample`, `rate`), the sample rate line (rate and depth, else the bitrate), so an icon and the rate sit on one line, centred as one when the box is aligned centre. When the sample rate line is empty the label falls back to the format's name. The label is set in the style the sample rate line's position names, `light` unless said. |
 | `playinfo.type.fontsize` | The label's size. Absent: the sample rate line's size, or, with a real box, at most 45 percent of the box's height and at least 10. |
 | `playinfo.type.align` | `left`, `center` (default) or `right` inside a real box, for the icon and the text; in `both`, the icon and the label move together as one. Ignored without a box. |
-| `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line: `x,y[,style]`, `light` unless said. `maxwidth` is its box: the line is aligned in it and cut at it, and does not scroll. In its box the line is placed as the meter's texts are, by `playinfo.align` or `playinfo.center` (from 0.8.33; before, always at the left), so a centred theme centres the rate under its format icon by giving the line a box as wide as the icon's and the same `x`. Without a `maxwidth`, in a meter that sets `playinfo.maxwidth`, the box is as wide as `-44.1 kHz 24 bit-` set in the line's own type, and does not cut; with neither, the line starts at its position. |
-| `playinfo.samplerate.align` | `left`, `center` or `right`: the line's own alignment in its box, over the meter's (from 0.8.33). |
+| `playinfo.samplerate.pos`, `playinfo.samplerate.maxwidth` | The sample rate line: `x,y[,style]`, `light` unless said. `maxwidth` is its box: the line is aligned in it and cut at it, and does not scroll. In its box the line is placed as the meter's texts are, by `playinfo.align` or `playinfo.center`, so a centred theme centres the rate under its format icon by giving the line a box as wide as the icon's and the same `x`. Without a `maxwidth`, in a meter that sets `playinfo.maxwidth`, the box is as wide as `-44.1 kHz 24 bit-` set in the line's own type, and does not cut; with neither, the line starts at its position. |
+| `playinfo.samplerate.align` | `left`, `center` or `right`: the line's own alignment in its box, over the meter's. |
 | `playinfo.samplerate.color` | Absent, `playinfo.type.color`, else `font.color`. |
 
 | Mode | `pos` | `dimension` |
@@ -430,7 +430,7 @@ playinfo.samplerate.color = 180,180,180
 | `icon` | required | required, a real width and height, or nothing is drawn |
 | `both` | required | required; the icon at the left, the text at the right, a small gap between, the text clipped |
 
-Icons are looked for in this order: `format-icons/<key>.png` in the theme folder (drawn as authored), `format-icons/<key>.svg` in the theme folder (tinted with `playinfo.type.color`), the plugin's own `format-icons/<key>.svg`, Volumio's stock icons, then the text label. `<key>` is the format or service in lower case: `flac`, `mp3`, `dsd`, `tidal`, `spotify`, `radio` (web radio), `dab`, `fm`, `upnp`. In the theme's folder an icon may also be named as the player names the type, where that differs from the key (from 0.8.47): `webradio.png` is found as `radio.png` is, the key's file first.
+Icons are looked for in this order: `format-icons/<key>.png` in the theme folder (drawn as authored), `format-icons/<key>.svg` in the theme folder (tinted with `playinfo.type.color`), the plugin's own `format-icons/<key>.svg`, Volumio's stock icons, then the text label. `<key>` is the format or service in lower case: `flac`, `mp3`, `dsd`, `tidal`, `spotify`, `radio` (web radio), `dab`, `fm`, `upnp`. In the theme's folder an icon may also be named as the player names the type, where that differs from the key: `webradio.png` is found as `radio.png` is, the key's file first.
 
 ## Times
 
@@ -454,10 +454,10 @@ time.total.fontsize = 30
 | `time.remaining.pos` | The countdown. `x,y` draws it in the digital font; `x,y,style` with `light` or `bold` draws it in that text font, `digi` says the digital font, and any other word, `regular` included, the regular text font. |
 | `time.elapsed.pos`, `time.total.pos` | Elapsed time and the track's length, as `MM:SS`, with the same forms. Absent, not shown. |
 | `time.<field>.color` | Elapsed and total fall back to the remaining time's colour, then `font.color`. |
-| `time.<field>.font` | A font file for the digital style: an absolute path, a file in the theme folder (`fonts/font.ttf`), or a file under the display's `font.path`. Absent, the digital font. A text style (`light`, `regular`, `bold`) draws in that style's font and ignores this key. The Face tab and Anymote draw it from 0.9.1 with glass-evo 0.2.1. A font with no outline for the colon draws the time without one: the glyph is the font's own. |
+| `time.<field>.font` | A font file for the digital style: an absolute path, a file in the theme folder (`fonts/font.ttf`), or a file under the display's `font.path`. Absent, the digital font. A text style (`light`, `regular`, `bold`) draws in that style's font and ignores this key. The Face tab and Anymote draw it. A font with no outline for the colon draws the time without one: the glyph is the font's own. |
 | `time.<field>.fontsize` | The size in the digital style; absent, `font.size.digi`. A text style takes `font.size.<style>` and ignores this key. |
 
-A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. The countdown turns red in a track's last ten seconds. With "Time display during persist" set to the countdown, in the Playback Behavior section of the [[Settings]] page, the remaining time field counts down in orange to when the display leaves, while playback is paused or stopped. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`, as before.
+A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. The countdown turns red in a track's last ten seconds. With "Time display during persist" set to the countdown, in the Playback Behavior section of the [[Settings]] page, the remaining time field counts down in orange to when the display leaves, while playback is paused or stopped. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`.
 
 ## Fonts
 
@@ -580,14 +580,14 @@ Whatever the style, `volume.value.pos = x,y[,style]` writes the volume as a numb
 
 | Key | Meaning | Absent |
 | --- | --- | --- |
-| the style in `pos` | `light`, `regular`, `bold`, `italic` (from 0.8.65) or `digi` | `light` |
+| the style in `pos` | `light`, `regular`, `bold`, `italic` or `digi` | `light` |
 | `volume.value.fontsize` | The size. | the style's size |
 | `volume.value.color` | `r,g,b`. | `font.color` |
 | `volume.value.font` | A font file of its own, found as a time field's is. | the style's font |
 | `volume.value.maxwidth` | A box the number is aligned in. | no box: the number starts at its position |
-| `volume.value.align` | `left`, `center` or `right` in that box (from 0.8.65). | as the meter aligns its texts (`playinfo.align`) |
-| `volume.value.format` | Words around the number, `{}` where it goes: `VOL {} %` shows "VOL 45 %" (from 0.8.65). A pattern with no `{}` is none. | the number alone |
-| `volume.value.mute` | What stands in the number's place while the player is muted, such as `MUTE` (from 0.8.65). | the number shows as ever |
+| `volume.value.align` | `left`, `center` or `right` in that box. | as the meter aligns its texts (`playinfo.align`) |
+| `volume.value.format` | Words around the number, `{}` where it goes: `VOL {} %` shows "VOL 45 %". A pattern with no `{}` is none. | the number alone |
+| `volume.value.mute` | What stands in the number's place while the player is muted, such as `MUTE`. | the number shows as ever |
 
 ```ini
 volume.value.pos = 581,371,bold
@@ -723,7 +723,7 @@ progress.head.offset = 0,0
 
 ## Interactive controls
 
-A meter meant for fingers says so, and its indicators and buttons act when tapped: on the player's screen and on a remote alike, through the player. The display's setting, "Interactive controls" on the settings page and on the Manager's System tab, takes the theme's word by default, or turns the controls on for every theme that draws them, or off for every theme. A tap outside a control does what the touch settings say, as before.
+A meter meant for fingers says so, and its indicators and buttons act when tapped: on the player's screen and on a remote alike, through the player. The display's setting, "Interactive controls" on the settings page and on the Manager's System tab, takes the theme's word by default, or turns the controls on for every theme that draws them, or off for every theme. A tap outside a control does what the touch settings say.
 
 <p align="center"><img src="images/manager-interactive.png" width="720" alt="The Interactive controls panel on the Manager's System tab"></p>
 
@@ -756,7 +756,7 @@ button.nextmeter.action = meter.next
 | `toggle` (also `playpause`, `play.pause`) | Play or pause. |
 | `play`, `pause`, `stop` | As named. |
 | `next`, `previous` (also `prev`) | The next or the previous track. |
-| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. Pressed on the player's screen, the Manager's Face tab and every remote that follows the player move with it; from 0.8.71, pressed in the Face tab, the player's screen moves too and the other views with it. |
+| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. Pressed on the player's screen, the Manager's Face tab and every remote that follows the player move with it; pressed in the Face tab, the player's screen moves too and the other views with it. |
 | `mute` | Mute or unmute. |
 | `random` (also `shuffle`) | Random on or off. |
 | `repeat` | Off, all, single, round again. |

@@ -2,7 +2,7 @@
 
 The Backups tab of the [[Manager]] keeps named snapshots of the settings: every setting of the settings page and of the Manager, and the two configuration files the display reads. A backup moves as a zip from one player to another.
 
-Backups live in the player's internal storage and stay through every upgrade. They stay through an uninstall of the plugin too (from 0.8.39; before, only with "Do not delete themes" on): a backup is what a player is put back from after one. Download a backup to keep it off the player as well.
+Backups live in the player's internal storage and stay through every upgrade. They stay through an uninstall of the plugin too: a backup is what a player is put back from after one. Download a backup to keep it off the player as well.
 
 <p align="center"><img src="images/manager-backups.png" width="720" alt="The Backups tab"></p>
 
@@ -35,7 +35,7 @@ What does not travel with it: the theme the backup names must be installed on th
 
 ## Automatic backups
 
-Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. The way back to the stable release (from 0.8.52, on the System tab) writes one named `before-stable` the same way: restoring it brings the settings back as they were before that act. These are kept to the newest five. Backups you make are never touched, whatever their name: from 0.8.41 a backup says in its manifest whether an upgrade wrote it. One made by hand before 0.8.41 under a name of that form, `before-1.2.3`, still counts as an automatic one.
+Every upgrade or rollback of Glass writes a backup first, named `before-<version>` after the version about to be installed, with the date and time behind it when that name is taken. The way back to the stable release (on the System tab) writes one named `before-stable` the same way: restoring it brings the settings back as they were before that act. These are kept to the newest five. Backups you make are never touched, whatever their name: a backup says in its manifest whether an upgrade wrote it.
 
 The Status tab names the newest backup.
 
@@ -45,4 +45,4 @@ The Status tab names the newest backup.
 /data/INTERNAL/glass/backups/<name>/
 ```
 
-An uninstall leaves the directory in place (from 0.8.39), whatever "Do not delete themes" says of the themes beside it. A backup directory copied to the same place on another player appears in that player's list.
+An uninstall leaves the directory in place, whatever "Do not delete themes" says of the themes beside it. A backup directory copied to the same place on another player appears in that player's list.
