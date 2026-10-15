@@ -31,6 +31,9 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | Displayport | Display=0 | Which X display the window opens on: `Display=0` is the player's own screen, `Display=1` a second one; a change holds from the display's next start. "No screen of its own: remote displays only" opens no window at all: the tap measures as ever and the player serves remote displays, for a player in a rack. |
 | Format / type display | Icon | How a theme's type area shows the format or service: an icon, a text label, or both. A theme may fix its own with `playinfo.type.mode`. |
 
+
+<p align="center"><img src="images/display-backdrop.png" width="720" alt="A 1280x400 theme on a 1280x720 screen with the album art blurred and dimmed behind it, the switch on"></p>
+
 ## Theme
 
 | Setting | Default | Meaning |
