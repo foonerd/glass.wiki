@@ -1,4 +1,4 @@
-**Support Glass.**
+### Support Glass.
 
 Glass is free and open source, designed, built and maintained by one developer in his own time. If it has earned a place on your player:
 
