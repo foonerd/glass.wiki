@@ -96,7 +96,7 @@ With glass-evo installed (the System tab gets it):
 | the theme alone | the theme alone | the theme alone |
 
   Before 0.8.36 the first choice read "what the player's screen shows". Under a kiosk the first and the third choice show the same; they differ once the screen is handed to glass-evo. The choice is there from Glass 0.8.10 with a glass-evo that carries its face for a browser, 0.1.14 or later; without one the pages show the theme alone. The [[Screen]] page has it [in full](Screen#the-face-tab-and-anymote-show).
-- **How the screen looks**: a row of looks to choose from, a likeness of the player's screen, and a section each for Colours, Backgrounds, Clock, Date and Buttons, with **Save** and **Put everything back**. The glass-evo wiki's Face-Themes page has it.
+- **How the screen looks**: a row of looks to choose from, a likeness of the player's screen, and a section each for Colours, Backgrounds, Clock, Date, Buttons and, from 0.10.7, Lists, the shape the queue and the browser take on the screen, with **Save** and **Put everything back**. The glass-evo wiki's Face-Themes page has it.
 
 On a screen that is Glass's own, with no kiosk on it: the **rotation** and the **pointer**, with what the player's hardware suggests beside them, and **Touch**, the mapping from the panel to the picture (as the panel reports, swapped or mirrored, or calibrated) with **Calibrate on the screen**.
 
