@@ -26,7 +26,7 @@ The player's own screen alone is switched. A remote display, the Face tab and An
 
 The Screen tab shows the panel's state and the means, with Switch off and Switch on, and a brightness slider where the panel has a backlight. The row is there while a display is on the screen; with the kiosk on the screen the panel is the kiosk's to switch, and the tab says so.
 
-Under it, where the panel has a backlight, **Dim while nothing plays**, off unless turned on, with a second slider, **Brightness when idle**. On, the backlight goes to that level at the moment the clock comes after a stop, at once or after the persist period as the look's "When the player stops" says, and back to the brightness above when playback begins. The brightness slider is the brightness at play, the user's own: it reads "Brightness at play" while the switch is on and keeps its value while the panel is dimmed, so the two sliders are independent; the backlight as it is at the moment is in the Status tab's Panel row. A panel whose brightness was never set on the tab stands at the user's liking already, and that brightness is kept as the brightness at play the first time the panel dims. Dragging the slider while the panel is dimmed brightens the panel until the next stop. The Status tab's Panel row says "dims to … while the player stands still" when the switch is on and "dimmed to …" while it is, and Find a problem, asked about the screen, the meters or the face, notes a dimmed panel with both levels so it is not taken for a fault.
+Under it, where the panel has a backlight, **Dim while nothing plays**, off unless turned on, with a second slider, **Brightness when idle**. On, the backlight goes to that level at the moment the clock comes after a stop, at once or after the persist period as the look's "When the player stops" says, and back to the brightness above when playback begins, each over a second rather than in a jump. The brightness slider is the brightness at play, the user's own: it reads "Brightness at play" while the switch is on and keeps its value while the panel is dimmed, so the two sliders are independent; the backlight as it is at the moment is in the Status tab's Panel row. A panel whose brightness was never set on the tab stands at the user's liking already, and that brightness is kept as the brightness at play the first time the panel dims. Dragging the slider while the panel is dimmed brightens the panel until the next stop. The Status tab's Panel row says "dims to … while the player stands still" when the switch is on and "dimmed to …" while it is, and Find a problem, asked about the screen, the meters or the face, notes a dimmed panel with both levels so it is not taken for a fault.
 
 <p align="center"><img src="images/status-screen-rows.png" width="720" alt="The Status tab's screen rows: the backlight, the panel on with its brightness, the album art blurred behind a smaller theme"></p>
 
@@ -62,6 +62,14 @@ curl -s -X POST -H 'Content-Type: application/json' \
 ```sh
 curl -s -X POST -H 'Content-Type: application/json' \
   -d '{"endpoint":"glass_screen","data":{"brightness":120}}' \
+  http://player.local:3000/api/v1/pluginEndpoint
+```
+
+A brightness may come with `fade`, the milliseconds the backlight takes to get there from where it stands, up to a minute; without it the brightness is set at once. The display steps the backlight a level a frame and reports the state once it has arrived. The dim while nothing plays and the return to the brightness at play fade over a second; the slider on the Screen tab sets at once.
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' \
+  -d '{"endpoint":"glass_screen","data":{"brightness":120,"fade":2000}}' \
   http://player.local:3000/api/v1/pluginEndpoint
 ```
 
