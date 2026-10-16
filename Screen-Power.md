@@ -26,6 +26,8 @@ The player's own screen alone is switched. A remote display, the Face tab and An
 
 The Screen tab shows the panel's state and the means, with Switch off and Switch on, and a brightness slider where the panel has a backlight. The row is there while a display is on the screen; with the kiosk on the screen the panel is the kiosk's to switch, and the tab says so.
 
+Under it, where the panel has a backlight, **Dim while nothing plays**, off unless turned on, with a second slider, **Brightness when idle**. On, the backlight goes to that level at the moment the clock comes after a stop, at once or after the persist period as the look's "When the player stops" says, and back to the brightness above when playback begins. The brightness slider is the brightness at play; dragging it while the panel is dimmed brightens the panel until the next stop. The Status tab's Panel row says "dims to … while the player stands still" when the switch is on and "dimmed to …" while it is, and Find a problem, asked about the screen, the meters or the face, notes a dimmed panel with both levels so it is not taken for a fault.
+
 <p align="center"><img src="images/status-screen-rows.png" width="720" alt="The Status tab's screen rows: the backlight, the panel on with its brightness, the album art blurred behind a smaller theme"></p>
 
 The Status tab's screen rows say the same in one line, on or off and by what means, with a backlight's brightness. Find a problem on that tab, asked about the screen or about meters that never appear, names a panel that was switched off and where to switch it on, and a panel that was asked off where nothing could switch it.
@@ -41,10 +43,11 @@ curl 'http://player.local:3000/api/v1/pluginEndpoint?endpoint=glass_screen'
 answers, inside Volumio's `{ "success": true, "data": ... }`:
 
 ```json
-{ "power": "on", "by": "backlight", "brightness": 200, "maxBrightness": 255, "backlight": true, "ours": true, "display": true, "reported": true }
+{ "power": "on", "by": "backlight", "brightness": 200, "maxBrightness": 255, "backlight": true, "ours": true, "display": true, "reported": true,
+  "idle": { "on": false, "level": null, "bright": 200, "dimmed": false } }
 ```
 
-`power` is `on` or `off`; `by` the means above, empty until the display has switched it once; `brightness` and `maxBrightness` the backlight's, null without one; `ours` whether the screen is the display's own; `display` whether a display is on the screen now; `reported` whether the display has answered yet.
+`power` is `on` or `off`; `by` the means above, empty until the display has switched it once; `brightness` and `maxBrightness` the backlight's, null without one; `ours` whether the screen is the display's own; `display` whether a display is on the screen now; `reported` whether the display has answered yet; `idle` the dim while nothing plays: the switch, the brightness when idle, the brightness at play, and whether the panel is dimmed now.
 
 To switch:
 
@@ -59,6 +62,14 @@ curl -s -X POST -H 'Content-Type: application/json' \
 ```sh
 curl -s -X POST -H 'Content-Type: application/json' \
   -d '{"endpoint":"glass_screen","data":{"brightness":120}}' \
+  http://player.local:3000/api/v1/pluginEndpoint
+```
+
+The dim while nothing plays, the same way: `dim` is `on` or `off` (`true`, `false`, `1` and `0` do too) and `idleBrightness` the brightness when idle, up to `maxBrightness`; either alone or both together:
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' \
+  -d '{"endpoint":"glass_screen","data":{"dim":"on","idleBrightness":30}}' \
   http://player.local:3000/api/v1/pluginEndpoint
 ```
 
