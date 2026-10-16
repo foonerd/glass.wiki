@@ -54,6 +54,7 @@ The page holds:
 
 - **Levels.** A gain from minus twelve to plus twelve decibels for this remote's needles and bars; the player's display and its audio are not touched. A spectrum decay of this remote's own, 0.5 to 0.99, lets a bar fall by at most that share of its height per frame (0.85 fast, 0.98 slowly); empty or 0 shows the bars as the player sends them.
 - **The Glass interface**, on a bundle only (the line under the page's title then ends "with glass-evo" and its version). "This remote shows": the Glass interface while glass-evo holds the player's screen (the theme alone when the kiosk does; as installed), the Glass interface always (the face whoever holds the player's screen), or the theme alone (`face` in the configuration: `follow`, `always`, `off`). The Status panel says whether it is shown now, "Glass interface: shown" or "not shown", and the remote's log says why.
+- **Controls on this remote**, on a bundle: as the player's look says, shown, or hidden. The look's own word is "Show the buttons" under Buttons in the Manager's look panel; this is the remote's word over it, for a screen that takes a finger while the player's does not, or the other way round.
 
 <p align="center"><img src="images/remote-page-bundle.png" width="720" alt="The settings page of a bundle: the Glass interface panel, and the Status row that says whether it is shown"></p>
 
