@@ -63,14 +63,17 @@ Where the name carries no tag, the source the music plays from stands in as the 
 
 | Word | Source |
 | --- | --- |
-| Radio | web radio (`webradio`) |
+| Radio | web radio (`webradio`), the RTL-SDR tuner, and every radio plugin, Radio Paradise, Radio Browser, FIP, Radio France, Personal Radio, Calm Radio, Controradio, JP Radio, Mother Earth Radio and Radio 357 among them |
+| FM, DAB | the RTL-SDR tuner (`rtlsdr_radio`), by the station playing; a rule for FM or DAB wins over Radio |
 | YouTube | the YouTube plugin (`youtube2`) |
 | YouTubeMusic | the YouTube Music plugin (`ytmusic`) |
-| Spotify | Spotify (`spop`) |
-| Bandcamp, SoundCloud, Mixcloud, Jellyfin | those plugins, by the same names |
+| Spotify | the Spotify plugin (`spop`) and Soloist Connect (`soloist_connect`) |
+| Bandcamp, SoundCloud, Mixcloud, Jellyfin, Podcast | those plugins, by the same names |
 | AirPlay | AirPlay (`airplay_emulation`) |
 | Local | the files on the player and its shares (`mpd`) |
-| any other | its service id, as the player's state reports it: `tidal`, `qobuz` |
+| any other | its service id, as the player's state reports it: `tidal`, `qobuz`, `radio_paradise` |
+
+A rule by a source's own id wins over its family word, and the most particular word wins: FM over Radio for a station on the tuner.
 
 The words are the listener's own: Glass matches whatever is in the brackets. A vocabulary that keeps rips named alike across a library, as examples rather than a list Glass enforces: for the medium, Vinyl, Tape, Cassette, Reel, 8Track, CD, HDCD, SACD, DVDA, BR, MiniDisc, DSD, MQA, HiRes; for the edition, Live, Mono, Demo, Bootleg, Remaster, Box, Single, EP; for the sources, the words above.
 
