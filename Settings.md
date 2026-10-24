@@ -38,7 +38,7 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | Active meter folder | the theme on show | The home theme: the one shown when no edition tag rule matches. The Manager's Themes tab sets it too, with previews. The plugin ships with its bundled `800x480` theme on show. |
-| Edition tag themes | empty | Rules that pick a theme from a bracketed tag in the album or folder name, so a vinyl rip opens a turntable theme and a tape rip a cassette; 800 characters at most. See below. |
+| Edition tag themes | empty | Rules that pick a theme from a bracketed tag in the album or folder name, so a vinyl rip opens a turntable theme and a tape rip a cassette, or from the source the music plays from where the name carries no tag, so a web radio stream opens a radio theme; 800 characters at most. See below. |
 | Do not delete themes | off | On: an uninstall leaves `/data/INTERNAL/glass` as it is, with the themes, the settings backups, the uploaded fonts and everything else Glass keeps there. Off: the uninstall removes that folder. An install or an upgrade never overwrites a theme that is there, either way. |
 
 ### Edition tag themes
@@ -58,6 +58,27 @@ The left side is the text inside the brackets, matched without regard to case; t
 | `[1973] The Dark Side Of The Moon [SACD] MCH` | SACD |
 | the album `The Dark Side Of The Moon`, in a folder `[1973] The Dark Side Of The Moon [Vinyl] 2016` | Vinyl, from the folder, since the album name has no tag |
 | `Dark Side Vinyl` | none: a word outside brackets does not match |
+
+Where the name carries no tag, the source the music plays from stands in as the tag, since a web radio stream or a YouTube video has no album or folder of the listener's making. A tag written in the name wins over the source. Each source answers to a word of its own and to the service id the player reports; a source without a word answers to its id alone, so a plugin that comes later needs no change here.
+
+| Word | Source |
+| --- | --- |
+| Radio | web radio (`webradio`) |
+| YouTube | the YouTube plugin (`youtube2`) |
+| YouTubeMusic | the YouTube Music plugin (`ytmusic`) |
+| Spotify | Spotify (`spop`) |
+| Bandcamp, SoundCloud, Mixcloud, Jellyfin | those plugins, by the same names |
+| AirPlay | AirPlay (`airplay_emulation`) |
+| Local | the files on the player and its shares (`mpd`) |
+| any other | its service id, as the player's state reports it: `tidal`, `qobuz` |
+
+The words are the listener's own: Glass matches whatever is in the brackets. A vocabulary that keeps rips named alike across a library, as examples rather than a list Glass enforces: for the medium, Vinyl, Tape, Cassette, Reel, 8Track, CD, HDCD, SACD, DVDA, BR, MiniDisc, DSD, MQA, HiRes; for the edition, Live, Mono, Demo, Bootleg, Remaster, Box, Single, EP; for the sources, the words above.
+
+```text
+Vinyl=1920x1080_g5_TurnTouch, Tape=1920x1080_g5_TapeTouch, SACD=1920x1080_g5_CdTouch, CD=1920x1080_g5_CdTouch, Radio=1280x720_radio, YouTube=1280x720_tube
+```
+
+The Status tab's Theme on show row says when a rule picked the theme, which tag and whether it came from the album name, the folder name or the source; Find a problem notes it under the look.
 
 The Manager's Themes tab has the same two settings, the rules and "Do not delete themes", under "Theme settings".
 
