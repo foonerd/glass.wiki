@@ -290,7 +290,7 @@ From the plugin:
 | Line | Meaning |
 | --- | --- |
 | `{"kind":"hello","protocol":1,"plugin":"<version>"}` | The greeting: the protocol the plugin speaks and its version. |
-| `{"kind":"state","state":{...}}` | The player's state as the player pushed it (the object the player answers `getState` with). For a display that connects, its `seek` is moved on by the time since the state arrived, while the player plays and never past the track's length. |
+| `{"kind":"state","state":{...}}` | The player's state as the player pushed it (the object the player answers `getState` with), its names made plain of a source's markup, and made whole from the player's own sources, MPD and the UPnP renderer, where it lacked a field they know for the track playing. For a display that connects, its `seek` is moved on by the time since the state arrived, while the player plays and never past the track's length. |
 | `{"kind":"queue","items":[...]}` | The player's queue, one item per track with `title`, `artist`, `album` and `duration` in seconds. |
 | `{"kind":"showing","theme":"<theme>","meter":"<meter>"}` | The meter the player's own display shows. It goes to remotes, which follow it. |
 | `{"kind":"show","meter":"<meter>"}` | To the player's own display only: a meter it is asked to show (a `meter.next` button pressed in a browser view). It shows it when the theme on show has a meter of that name, and answers with its `showing`. |
