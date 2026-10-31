@@ -69,7 +69,7 @@ The index that glass_templates publishes (`catalog/index.json`), fetched with it
 
 ### Appearance
 
-A Display section first: whether the theme is fitted to the screen, whether the album art shows blurred behind a theme that leaves part of the screen bare, and whether it sits centred or at a position of your own (which may be negative), the same choices as the plugin's settings page, the display starting again with the change. Then the artist fanart settings and the clearing of the fanart cache, and the fonts: the face each text style is set in, built in, uploaded here or one of the player's own, and the upload of fonts of your own. The [[Artwork]] page has where the pictures come from, how to bring your own, and the fonts.
+A Display section first: whether the theme is fitted to the screen, whether the album art shows blurred behind a theme that leaves part of the screen bare, Scale, the theme at a share of its own size (10 to 99 percent, never larger; a share turns Fit off), Position, the centre, an edge, a corner or X and Y of your own (which may be negative), and Margin, how far a placed theme keeps off the edges its position puts it against, as a share of the screen's shorter side up to a quarter, one share for every edge or each its own, none when centred; the plugin's settings page has the same choices but the margin, and the display starts again with the change. The Status tab's "On the screen" row says how the theme sits. Then the artist fanart settings and the clearing of the fanart cache, and the fonts: the face each text style is set in, built in, uploaded here or one of the player's own, and the upload of fonts of your own. The [[Artwork]] page has where the pictures come from, how to bring your own, and the fonts.
 
 ### Backups
 

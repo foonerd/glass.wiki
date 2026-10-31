@@ -234,8 +234,8 @@ A job:
 
 | Route | What it does |
 | --- | --- |
-| `GET /api/display` | `{ "fit": false, "position": "center" \| "manual", "x": 0, "y": 0 }`: whether the theme is scaled to the screen with its shape kept, and where it goes, centred or with its top left at `x`, `y`. The Appearance tab's Display section and the [[Settings]] page's Meter Position and Fit to screen are the same keys. |
-| `POST /api/display` | The same fields to set; the meter configuration is written, the displays hear of the change, and the player's display starts again with it. 400 `GLASS.MANAGER_BAD_REQUEST` for a position that is not `center` or `manual`, or coordinates out of -7680 to 7680 by -4320 to 4320. Answers with `ok` and the placement as set. |
+| `GET /api/display` | `{ "fit": false, "backdrop": false, "position": "center" \| "manual", "x": 0, "y": 0, "scale": null \| 10..99, "place": "center" \| "top-left" \| "top" \| "top-right" \| "left" \| "right" \| "bottom-left" \| "bottom" \| "bottom-right", "margin": { "top", "right", "bottom", "left" } }`: whether the theme is scaled to the screen with its shape kept, whether the album art is blurred behind it, where it goes (centred and placed as `place` says, or with its top left at `x`, `y`), the share of its own size it is shown at (`null` for its own), and the margins a placed theme keeps off the edges, each a share of the screen's shorter side in percent. The Appearance tab's Display section and the [[Settings]] page's Meter Position, Fit to screen, Scale and Place are the same keys. |
+| `POST /api/display` | The same fields to set, any of them; the meter configuration is written, the displays hear of the change, and the player's display starts again with it. A `scale` of `null`, 0 or 100 is the theme's own size; one below 100 turns `fit` off; `margin` takes the four edges or one number for all. 400 `GLASS.MANAGER_BAD_REQUEST` for a position that is not `center` or `manual`, a place that is not one of the nine, a scale or margin out of range, or coordinates out of -7680 to 7680 by -4320 to 4320. Answers with `ok` and the placement as set. |
 
 ## The old plugin's themes
 
