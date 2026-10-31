@@ -311,6 +311,7 @@ Find a problem has four symptoms of glass-evo's own: the clock, the date, the fo
 | glass-evo carries no module for a browser | The Face tab, Anymote and the likeness show the theme alone with "the Glass interface" chosen. Update glass-evo. |
 | The views draw the theme alone | "The Face tab and Anymote show" on the Screen tab is at the theme, or at its first choice while the kiosk owns the screen; the likeness follows the same choice. |
 | This page drew the likeness with an older module | The browser kept glass-evo's module from before an update. Reload the page. |
+| The theme is fitted inset by the margins, shown at a share at its place, or placed at a position | The Display section on the Screen tab sets it, and the likeness places the frame the same way: fitted into the screen inset by the margins, at its Scale at its Place off the edges, or at the set position. Where the likeness and the screen still disagree, reload the page: the browser kept the Manager from before an update. |
 | The look chosen is not installed | The built-in look draws while the panel shows the name: choose a look, or put its folder back under `faces`. |
 | The theme on show brings a look of its own | Its `face.txt` lies over the look chosen on the Screen tab: where the screen and the panel disagree, that is why; the panel says which keys the theme sets. |
 | The picture when nothing plays is missing | The file is gone from the player's pictures and the theme shows instead: upload it again or choose another. |
