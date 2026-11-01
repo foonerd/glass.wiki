@@ -22,7 +22,7 @@ Once a minor line is superseded, its releases are taken down and the tags of its
 <footer>
 ```
 
-The scope is optional. When present it names what the commit is about: a crate (`lead`, `intake`, `plot`, `expose`, `pane`, `tap`, `bank`, `controls`, `overlay`, `page`, `logline`), a binary (`glass`, `glass-serve`, `glasstap`, `glass-remote`, `glass-face`, `glass-android`), or a part of the whole (`plugin`, `manager`, `screen`, `display`, `face`, `remote`, `remotes`, `analyser`, `spectrum`, `tailor`, `catalog`, `artwork`, `fonts`, `logging`, `performance`, `screensaver`, `alsa`, `transition`, `install`, `builder`, `release`).
+The scope is optional. When present it names what the commit is about: a crate (`lead`, `intake`, `plot`, `expose`, `pane`, `tap`, `bank`, `controls`, `overlay`, `page`, `logline`), a binary (`glass`, `glass-serve`, `evotap`, `glass-remote`, `glass-face`, `glass-android`), or a part of the whole (`plugin`, `manager`, `screen`, `display`, `face`, `remote`, `remotes`, `analyser`, `spectrum`, `tailor`, `catalog`, `artwork`, `fonts`, `logging`, `performance`, `screensaver`, `alsa`, `transition`, `install`, `builder`, `release`).
 
 The description is imperative, lowercase, and has no trailing period.
 

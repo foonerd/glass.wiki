@@ -36,7 +36,7 @@ The window: SDL2, full screen, windowed or frameless, on a chosen screen, a stre
 
 ## tap
 
-The audio tap: `relay` carries periods off the audio thread, `sample`, `dsd` and `dop` read the stream's words and tell one-bit audio apart, `analysis` takes the peaks, RMS and the bank a hop at a time, `measure` runs the stream through it by its shape and follows `demand`, the file the plugin writes to say what bank the theme on show wants, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `fifo` is a FIFO written without ever blocking the audio thread, open only while a reader has it open, `legacy` the FIFO records and the old decay for what still reads them, the regrouping that gives a theme of the previous engine its bars from the bank, and the projection of a raw spectrum from a ring of the previous version. `tapdump` lives here as a binary.
+The audio tap: `relay` carries periods off the audio thread, `sample`, `dsd` and `dop` read the stream's words and tell one-bit audio apart, `analysis` takes the peaks, RMS and the bank a hop at a time, `measure` runs the stream through it by its shape and follows `demand`, the file the plugin writes to say what bank the theme on show wants, `ring` is the shared file readers take hops from, `wire` is the frame datagram remotes receive, `fifo` is a FIFO written without ever blocking the audio thread, open only while a reader has it open, `legacy` the FIFO records and the old decay for what still reads them, the regrouping that gives a theme of the previous engine its bars from the bank, and the projection of a raw spectrum from a ring of the previous version. `evotap-dump` lives here as a binary.
 
 ## bank
 
@@ -53,7 +53,7 @@ The lines every program writes: a level from `GLASS_LOG` or set while running, t
 | `glass` | The display: polls, steps, rasters and shows at the frame rate; the review switches (`--list`, `--theme`, `--meter`, `--snapshot`, `--record`, `--dev`); the cutter and the packager (`--tailor`, `--from`, `--out`, `--spectrum`, `--stretch`, `--package`); as `glass --remote`, the same display fed over the network, with its settings page (`bins/glass/src/remote`). Its library entry `run_with` runs the same display with a face over it (the `overlay` crate). |
 | `glass-serve` | The frames daemon on the player: reads the ring, sends one datagram per tick of its rate to subscribed remotes with the hops since the last merged, and serves the same datagrams to browser pages as an event stream on a local socket. |
 | `glass-face` | The `page` crate's pipeline as a WebAssembly module with no face over it, for the manager's Face tab and Anymote; the files and the clock come from the page. A module that carries a face is the same one line, `page::exports!`, with the face named. |
-| `glasstap` | The ALSA PCM plugin and scope, built around `tap`. |
-| `tapdump` | Prints the live ring. |
+| `evotap` | The ALSA PCM plugin and scope, built around `tap`. |
+| `evotap-dump` | Prints the live ring. |
 | `glass-android` | The display as the library SDL's Android activity enters. |
 | `glass-remote` | A name kept from the first design; the remote is `glass --remote`. |

@@ -58,7 +58,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
   "catalog": { "fetchedAt": "...", "updated": "...", "count": 179, "installed": 1 },
-  "rings": [ { "name": "glasstap.glass.7297.0", "tag": "glass", "pid": 7297, "rate": 44100, "channels": 2, "seq": 12345, "writtenAgoMs": 19, "live": true } ],
+  "rings": [ { "name": "evometer.glass.7297.0", "tag": "glass", "pid": 7297, "rate": 44100, "channels": 2, "seq": 12345, "writtenAgoMs": 19, "live": true } ],
   "diskFree": 932000000000,
   "hostname": "volumio",
   "legacy": false,

@@ -39,7 +39,7 @@ Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Vo
 ```mermaid
 flowchart LR
     subgraph Player
-        S[Sources: files, radio, streaming, AirPlay, Spotify] --> T[glasstap, the audio tap in the ALSA chain]
+        S[Sources: files, radio, streaming, AirPlay, Spotify] --> T[evotap, the audio tap in the ALSA chain]
         T --> H[Sound card]
         T --> R[(Ring under /dev/shm: peaks, RMS, the spectrum bank per channel)]
         R --> G[glass, the display]

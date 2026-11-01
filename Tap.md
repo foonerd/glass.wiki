@@ -1,18 +1,18 @@
 # The tap
 
-Glass's audio tap, `glasstap`, is an ALSA plugin loaded into the player's audio process. Every stream Volumio plays passes through it byte for byte, in the format the player and the output agreed, so PCM, DoP and native DSD stay bit-perfect. On the way the tap measures the stream for the meters and, when asked, shares the stream itself with any process that wants the audio. Nothing in the tap blocks the audio: it copies, hands over, and the player plays on; a reader that falls behind loses what it missed and the player never waits.
+Glass's audio tap, `evotap`, is an ALSA plugin loaded into the player's audio process. Every stream Volumio plays passes through it byte for byte, in the format the player and the output agreed, so PCM, DoP and native DSD stay bit-perfect. On the way the tap measures the stream for the meters and, when asked, shares the stream itself with any process that wants the audio. Nothing in the tap blocks the audio: it copies, hands over, and the player plays on; a reader that falls behind loses what it missed and the player never waits.
 
 The tap publishes through files under `/dev/shm`, one per writing process and per stream. They are shared memory, not disk: any process on the player may read them, in any language, by the layouts below. Glass's display reads the measurement ring; the audio ring is for other plugins and tools.
 
 ## In the chain
 
-The tap is a filter PCM (`type glasstap`) with a `slave`, placed in Volumio's chain through the plugin contribution API before `softvolume`, so what it sees is the stream at full level, whatever the player's volume. Glass's own snippet is `pcm.Glass` with the tag `ring "glass"`; Spotify and AirPlay name their own PCMs and are tapped the same way. Several tap instances may stand in one chain, each with its own tag; another plugin ships the same library under its own folder with its own snippet and tag.
+The tap is a filter PCM (`type evotap`) with a `slave`, placed in Volumio's chain through the plugin contribution API before `softvolume`, so what it sees is the stream at full level, whatever the player's volume. Glass's own snippet is `pcm.Glass` with the tag `ring "glass"`; Spotify and AirPlay name their own PCMs and are tapped the same way. Several tap instances may stand in one chain, each with its own tag; another plugin ships the same library under its own folder with its own snippet and tag.
 
 Keys in the PCM node beside `slave`:
 
 | Key | Meaning |
 | --- | --- |
-| `ring` | The tag in the rings' file names. Letters, digits, `_` and `-`. Default `glasstap`. |
+| `ring` | The tag in the rings' file names. Letters, digits, `_` and `-`. Default `evotap`. |
 | `hop` | Frames between measurements; 0 for the bank's own. |
 | `slots` | Hops the measurement ring keeps, 2 to 4096, default 64. |
 | `audio` | 0 or 1, default 0: whether the audio ring is written. Off, nothing of it runs. |
@@ -20,7 +20,7 @@ Keys in the PCM node beside `slave`:
 
 ## The measurement ring
 
-`/dev/shm/glasstap.<tag>.<pid>.<n>`: the peak and RMS of each channel and the spectrum as a bank of bands per channel with its peak hold, one slot per hop, the newest overwriting the oldest. A 256-byte header (magic `GLASSTAP`, version 2, sample rate, channels, FFT size, bands, slots, slot size, writer pid, hop, the sequence and time of the last publish) and the slots. The display reads the latest slot at its own frame rate; `tapdump [seconds]` prints a line per hop for a look without the display. The layout is in `crates/tap/src/ring.rs`.
+`/dev/shm/evometer.<tag>.<pid>.<n>`: the peak and RMS of each channel and the spectrum as a bank of bands per channel with its peak hold, one slot per hop, the newest overwriting the oldest. A 256-byte header (magic `GLASSTAP`, version 2, sample rate, channels, FFT size, bands, slots, slot size, writer pid, hop, the sequence and time of the last publish) and the slots. The display reads the latest slot at its own frame rate; `evotap-dump [seconds]` prints a line per hop for a look without the display. The layout is in `crates/tap/src/ring.rs`. A ring, a library, a chain or a demand file under the names from before 0.11.0 (`glasstap`, `libglasstap.so`, `type glasstap`, `glasstap.<tag>`, `glasstap.demand`) is still read, loaded or answered for a release window, since an audio process keeps the library it loaded until it reopens its device.
 
 ## The audio ring
 
@@ -64,7 +64,7 @@ evotap-cat --tag pub --s32 | ffmpeg -f s32le -ar 48000 -ac 2 -i - -c:a libmp3lam
 evotap-cat --tag pub --follow > /data/INTERNAL/capture.raw
 ```
 
-The first ends with the segment and is run again by whatever supervises it, with the shape the next segment says. `evotap-cat` and `tapdump` ship in the plugin's `bin/<arch>/` and in each release's per-architecture archive beside the library.
+The first ends with the segment and is run again by whatever supervises it, with the shape the next segment says. `evotap-cat` and `evotap-dump` ship in the plugin's `bin/<arch>/` and in each release's per-architecture archive beside the library.
 
 ## Contract
 
