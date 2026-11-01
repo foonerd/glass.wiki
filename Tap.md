@@ -20,7 +20,7 @@ Keys in the PCM node beside `slave`:
 
 ## The measurement ring
 
-`/dev/shm/evometer.<tag>.<pid>.<n>`: the peak and RMS of each channel and the spectrum as a bank of bands per channel with its peak hold, one slot per hop, the newest overwriting the oldest. A 256-byte header (magic `GLASSTAP`, version 2, sample rate, channels, FFT size, bands, slots, slot size, writer pid, hop, the sequence and time of the last publish) and the slots. The display reads the latest slot at its own frame rate; `evotap-dump [seconds]` prints a line per hop for a look without the display. The layout is in `crates/tap/src/ring.rs`. A ring, a library, a chain or a demand file under the names from before 0.10.50 (`glasstap`, `libglasstap.so`, `type glasstap`, `glasstap.<tag>`, `glasstap.demand`) is still read, loaded or answered for a release window, since an audio process keeps the library it loaded until it reopens its device.
+`/dev/shm/evometer.<tag>.<pid>.<n>`: the peak and RMS of each channel and the spectrum as a bank of bands per channel with its peak hold, one slot per hop, the newest overwriting the oldest. A 256-byte header (magic `EVOMETER`, version 2, sample rate, channels, FFT size, bands, slots, slot size, writer pid, hop, the sequence and time of the last publish) and the slots. The display reads the latest slot at its own frame rate; `evotap-dump [seconds]` prints a line per hop for a look without the display. The layout is in `crates/tap/src/ring.rs`. A ring, a library, a chain or a demand file under the names from before 0.10.50 (`glasstap`, `libglasstap.so`, `type glasstap`, `glasstap.<tag>`, `glasstap.demand`) is still read, loaded or answered for a release window, since an audio process keeps the library it loaded until it reopens its device.
 
 ## The audio ring
 
@@ -73,3 +73,7 @@ The rings are a contract: the magic names the layout, the version counts the cha
 ## A ring removed
 
 Both rings live under `/dev/shm`, which systemd-logind clears of a user's shared memory when that user's last login session ends (its `RemoveIPC` default). A tap running as the `volumio` user, as Soloist and AirPlay do, loses its files at such a logout; MPD runs as its own user and does not. The writer notices within half a second and makes the file again under the same name: the measurement ring with every slot it held, the audio ring with its header and an empty data region, the head going on. The header counts the heals, and the Manager's Audio rings row says so. A reader tells the new file by its inode and opens it afresh; the display's meters pause for a moment, `evotap-cat` ends its segment and begins the next. The plugin writes its demand file again the next time it reads its configuration.
+
+## Getting evotap for another plugin
+
+evotap is released on its own at [github.com/foonerd/evotap](https://github.com/foonerd/evotap): one archive per architecture, `evotap-<version>-<arch>.tar.gz`, with the library, `evotap-cat`, `evotap-dump` and the contract, beside `SHA256SUMS` signed with the evo release key. The repository's README is the contract and says how a plugin ships the library under its own folder with its own snippet and tag. The source stays here, in `crates/tap` and `bins/evotap`, and every Glass release cuts the evotap release of the same number.
