@@ -69,3 +69,7 @@ The first ends with the segment and is run again by whatever supervises it, with
 ## Contract
 
 The rings are a contract: the magic names the layout, the version counts the changes to it, and a reader refuses a version it does not know. Additions come as new versions; nothing within a version moves. The measurement ring is at version 2, the audio ring at version 1.
+
+## A ring removed
+
+Both rings live under `/dev/shm`, which systemd-logind clears of a user's shared memory when that user's last login session ends (its `RemoveIPC` default). A tap running as the `volumio` user, as Soloist and AirPlay do, loses its files at such a logout; MPD runs as its own user and does not. The writer notices within half a second and makes the file again under the same name: the measurement ring with every slot it held, the audio ring with its header and an empty data region, the head going on. The header counts the heals, and the Manager's Audio rings row says so. A reader tells the new file by its inode and opens it afresh; the display's meters pause for a moment, `evotap-cat` ends its segment and begins the next. The plugin writes its demand file again the next time it reads its configuration.
