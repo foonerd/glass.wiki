@@ -106,6 +106,8 @@ A letter drawn as a grey block with a faint shape in it, the w of "The Show Must
 | Nothing turns | `albumart.rotation`, `albumart.rotation.speed`, `vinyl.center`, `reel.<side>.center` in the theme; the Rotation section of the settings page. |
 | Turning about the wrong point | The centres are screen coordinates, not points inside the picture. |
 | The arm off the record | `tonearm.pivot.image` and the three angles; 0 points right and negative angles turn clockwise. |
+| The arm under a texture laid over the record | The texture is in the foreground, which is the top of everything. A theme puts it in a lens, `vinyl.lens.filename`, which lies over the record and the art and under the arm. |
+| A lens missing, or the wrong size | The theme page's Files section says whether the lens file is there; it must be a PNG with alpha. Its size is `vinyl.lens.dimension`, else `vinyl.dimension`, else the picture's own; an art lens takes the art's box, a reel's lens its own size. |
 | Text cut and not scrolling | `playinfo.<field>.maxwidth`; the Scrolling section's mode and speeds. |
 | The sample rate stands left of where the theme puts it | The line is centred or right aligned as the theme's texts are, and `playinfo.samplerate.align` sets it by itself; a release that always drew it from the left of its box needs an upgrade. |
 | The ticker missing | `playinfo.ticker = True` and `playinfo.ticker.pos`. |

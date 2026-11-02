@@ -63,7 +63,7 @@ Angles are in degrees. For needles, 0 is the needle's own upright axis; `start.a
 From the back to the front:
 
 1. The screen picture and the meter background.
-2. Reels, then the record, then album art.
+2. Reels, each with its lens, then the record, then album art, then the record's lens and the art's lens.
 3. Artwork with `zorder = background`: folder layers, then fanart.
 4. The needles or bars, then the spectrum.
 5. Texts and times.
@@ -73,6 +73,8 @@ From the back to the front:
 9. The foreground picture.
 
 Design the pictures with this in mind: a needle passes under the foreground, album art sits on the record, the arm sits on the art, background artwork lies over the record and the art, and texts lie under the arm.
+
+A lens (`vinyl.lens.filename`, `albumart.lens.filename`, `reel.<side>.lens.filename`) is a picture with alpha laid on a turning picture and under everything that comes after it: grooves over the label, a glass glint, a cassette window. It stands still while the picture turns under it, or turns with it when `<element>.lens.turning = True`. A texture that must lie over the art but under the arm goes in a lens, not in the foreground, which is the top of everything.
 
 ## What kind of skin it is
 
@@ -315,7 +317,8 @@ glass --dev --theme 1280x720_MyDeck --meter "My Turntable"
 | Album art turning or cut round when it should not | `albumart.rotation = True` cuts the art round where no mask shapes it, and turns it with a speed above 0. |
 | Text cut and not scrolling | The sample rate line is clipped at its `maxwidth` and does not scroll; every other field scrolls inside its box. |
 | The sample rate will not sit under the format icon | Give the line a box, `playinfo.samplerate.maxwidth`, as wide as the icon's and the same `x`, and centre it: a meter with `playinfo.center = True` centres it by itself, and `playinfo.samplerate.align = center` does it for the line alone. `playinfo.type.align` is the icon's own and does not move the line. |
-| Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. |
+| Something drawn over or under the wrong thing | The drawing order above; the foreground is the top. A texture over the art that must stay under the arm is a lens, `vinyl.lens.filename`, not the foreground. |
+| The lens does not show, or shows at the wrong size | The Manager's theme page lists the file under Files: missing, or not a PNG with alpha. The size is `vinyl.lens.dimension`, else `vinyl.dimension`, else the picture's own; the art's lens takes the art's box. |
 | The skin heavy on a small player | A large spectrum, an analyser with rounded or outlined bars or a see-through box, pictures larger than their boxes. |
 
 ## Sharing the skin

@@ -129,6 +129,9 @@ albumart.border = 2
 | `albumart.rotation.speed` | Turns a minute, for the art and the record, times the Vinyl rotation speed of the settings page when the Rotation quality there is Custom. Absent, 0: neither turns. |
 | `albumart.mask` | A picture that cuts the art's shape, a round label, a cassette window: where the mask is black the art shows, where it is white it is cut away, greys in between. The mask's own transparency is not read. |
 | `albumart.border` | A border of that many pixels in `font.color`: a frame round still art, a ring round turning art. |
+| `albumart.lens.filename` | A lens over the art: the theme's picture, with alpha, laid on the art and under everything drawn after it, the artwork, the needles, the texts, the tonearm and the foreground. A glass glint, a window, a texture. Centred on the art's box, or on the record's centre when the art turns on a record. |
+| `albumart.lens.dimension` | The lens is stretched to this. Absent, the art's box. |
+| `albumart.lens.turning` | `True` turns the lens with the art. Absent or `False`, the lens stands still and the art turns under it. |
 
 The art comes from the player for whatever plays, a file, a stream or a service.
 
@@ -186,6 +189,7 @@ vinyl.filename = vinyl_disc.png
 vinyl.center = 466,242
 vinyl.dimension = 432,432
 vinyl.direction = cw
+vinyl.lens.filename = grooves.png
 ```
 
 | Key | Meaning |
@@ -195,8 +199,13 @@ vinyl.direction = cw
 | `vinyl.pos` | Not used. The record is placed by `vinyl.center`. |
 | `vinyl.dimension` | Scale the picture to this size before the album art is laid on it. Absent, the picture's own size. |
 | `vinyl.direction` | `cw` or `ccw`. Absent, the Reel rotation direction of the settings page. |
+| `vinyl.lens.filename` | A lens over the record and its art: the theme's picture, with alpha, centred on `vinyl.center`, laid on the record and the art and under everything drawn after them, the artwork, the needles, the texts, the tonearm and the foreground. Grooves over the label, a glass glint, a dust cover's edge. The theme's file only, never a list. |
+| `vinyl.lens.dimension` | The lens is stretched to this. Absent, `vinyl.dimension`; absent both, the picture's own size. |
+| `vinyl.lens.turning` | `True` turns the lens with the record. Absent or `False`, the lens stands still and the record and the art turn under it, which is the grooved look. |
 
 With `albumart.rotation = True` the album art turns with the record as its label; with it `False` the record turns under a still label. `albumart.rotation.speed` sets the speed of both.
+
+A lens is the place for a texture that must lie over the art and under the arm. A theme that put such a texture in the foreground had the arm under it; a theme may still do so, and the foreground stays the top of everything.
 
 <p align="center"><img src="images/theme-turntable.png" width="640" alt="A turntable theme"></p>
 
@@ -249,6 +258,9 @@ spool.adaptive = true
 | `reel.rotation.speed` | Turns a minute, times the Left spool speed or the Right spool speed of the settings page when the Rotation quality there is Custom. Absent, 0: the reels stand still. |
 | `reel.direction` | `ccw` (the tape path at the bottom, the usual) or `cw` (the tape path at the top). Absent, the Reel rotation direction of the settings page. |
 | `spool.adaptive` | `true` or `false`; overrides the settings page for this theme. |
+| `reel.left.lens.filename`, `reel.right.lens.filename` | A lens over the reel: the theme's picture, with alpha, centred on the reel's `center`, laid on the reel and under everything drawn after it, the artwork, the needles, the texts and the foreground. A cassette window's glass, a hub. The theme's file only. |
+| `reel.left.lens.dimension`, `reel.right.lens.dimension` | The lens is stretched to this. Absent, the picture's own size. |
+| `reel.left.lens.turning`, `reel.right.lens.turning` | `True` turns the lens with its reel. Absent or `False`, the lens stands still and the reel turns under it. |
 
 With adaptive spools the reels turn as real ones do: the tape runs over the head at one speed, so a full reel turns slowly and an empty one fast. In `ccw` the left reel starts full and slow and ends empty and fast, the right one the other way round; in `cw` the roles are swapped. Progress is the track's, or the queue's when the Playback Behavior section says so.
 

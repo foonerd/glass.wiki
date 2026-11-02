@@ -22,6 +22,7 @@ Both trees survive an uninstall when "Do not delete themes" is on (the Themes ta
   foreground.png        drawn above everything, for glass and bezels
   needle.png            the needle picture
   vinyl.png             a record, for a turntable
+  grooves.png           a lens over the record, under the arm
   tonearm.png           the arm
   reel_left.png         reels, for a cassette
   reel_right.png
@@ -42,6 +43,7 @@ The folder's name starts with the screen size the theme is drawn for, `1280x720_
 | Record (`vinyl.filename`) | Transparent around the disc; the picture's centre is put on `vinyl.center`. |
 | Tonearm (`tonearm.filename`) | Transparent around the arm, drawn as it lies at 0 degrees; the pivot is `tonearm.pivot.image`. |
 | Reels (`reel.<side>.filename`) | Transparent around the reel; the picture's centre, its hub, is put on `reel.<side>.center`. |
+| Lens (`vinyl.lens.filename`, `albumart.lens.filename`, `reel.<side>.lens.filename`) | A picture with alpha laid over the record, the art or a reel and under the needles, the texts, the arm and the foreground: grooves, a glint, a window. Still while the picture turns under it, unless `<element>.lens.turning = True`. |
 | Screen (`screen.bgr`) | A full screen picture behind a meter smaller than the screen. |
 
 PNG with alpha for anything transparent. JPEG does for an opaque background. Pictures are read once per meter and kept; a large background costs memory, not time.
