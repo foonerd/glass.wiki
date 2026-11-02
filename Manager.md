@@ -110,6 +110,7 @@ The tab also switches the panel off and on and sets a backlight's brightness, wh
 
 What acts on the player:
 
+- **The player**, at the top: **Reboot the player**, through the backend's own reboot as the Volumio menu does it, and **Restart the backend**, Volumio's service started again with the player's interface and this Manager, in about half a minute. Each asks first; the page says the player is going down and reloads itself when the player answers again. For a player with no keyboard and no Volumio page at hand.
 - **Glass releases** and **glass-evo**, each with its installed version, the latest release, and the way back; "Offer test releases" and "Install from a file" (all below).
 - **Back to the stable release**: the latest release that is not a test release in place, of both, and the settings back to its defaults, after asking what is kept ([below](#back-to-the-stable-release)).
 - **Performance**: the profile that sets the frame rate, the rotation quality and the transitions together (Full, Standard, Light, Minimal, Auto for the board, or Custom, which keeps what the settings page says; the [[Performance]] page has the rows), and the governor's switch: the display lowers its rate when it cannot keep up with a theme, and the panel and the Status tab say "lowered to" while it does.

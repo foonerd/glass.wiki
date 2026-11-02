@@ -104,7 +104,9 @@ A remote on Linux and on Windows brings itself up to date from its own settings 
 1. fetches the archive for the machine and checks it against the size and the checksum the release states;
 2. takes the display's binary out of it and tries it: it must start on this machine and say the release's version;
 3. puts it in place of the one that runs, the one before kept beside it as `glass.prev`;
-4. starts the display again as the new version: the user service starts it where `install.sh --service` set that up, and a display started any other way replaces itself.
+4. starts the display again as the new version, in its own process, however it was started: from the desktop entry, from a terminal, or by the user service, which sees its process go on. The settings page says "starting again as the new version" and follows: when the remote answers again the page reloads itself as the new version's, on the new port where the settings moved it.
+
+The top bar has **Restart** and **Quit** beside Apply, for a panel with no keyboard, where Escape and Q cannot be pressed: Restart starts the display again as the binary in its place; Quit closes the window and the remote leaves, and where it runs under the user service the service is stopped, so nothing starts it again until asked. Each must be pressed twice within six seconds, so a touch by accident does nothing. A remote at 0.11.1 or earlier that was started from the desktop entry leaves at an upgrade's restart without starting again, once: start it from the menu after that upgrade, and every upgrade from then on restarts it.
 
 The settings, the players and the cache stay as they are. A remote is offered the latest release, never a test release, unless **Offer test releases** on its Version panel is on: then, as on the player's System tab, it is offered the newest of the repository's last ten releases, a test release among them and said so, as soon as it is published; the switch is applied with the other settings.
 
