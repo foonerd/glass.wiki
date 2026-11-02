@@ -205,7 +205,7 @@ vinyl.lens.filename = grooves.png
 
 With `albumart.rotation = True` the album art turns with the record as its label; with it `False` the record turns under a still label. `albumart.rotation.speed` sets the speed of both.
 
-A lens is the place for a texture that must lie over the art and under the arm. A theme that put such a texture in the foreground had the arm under it; a theme may still do so, and the foreground stays the top of everything.
+A lens is the place for a texture that must lie over the art and under the arm. A theme that put such a texture in the foreground had the arm under it; a theme may still do so, and the foreground stays the top of everything. A ready lens, grooves and a faint glint, is in the [themes repository](https://github.com/foonerd/glass_templates) under `assets/lens/`.
 
 <p align="center"><img src="images/theme-turntable.png" width="640" alt="A turntable theme"></p>
 
