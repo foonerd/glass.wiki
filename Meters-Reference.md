@@ -25,7 +25,7 @@ screen.bgr = screen.png
 | `bgr.filename` | The meter's background picture. Its size is the meter's size. |
 | `fgr.filename` | A foreground picture drawn last, above everything: bezels, glass, frames. |
 | `indicator.filename` | The needle or bar picture. |
-| `screen.bgr` | A full screen picture behind the meter, when the meter is smaller than the screen. What no picture of the theme covers shows the display's dark colour, or the album art blurred when the player's Display settings ask for it; the theme's own pictures lie over either. |
+| `screen.bgr` | A full screen picture behind the meter, when the meter is smaller than the screen, laid by its own alpha. What no picture of the theme covers, and what its pictures leave transparent, shows the display's dark colour, or the album art blurred when the player's Display settings ask for it; the theme's own pictures lie over either. |
 | `ui.refresh.period` | Not read. Glass draws at the frame rate set on the [[Settings]] page. |
 | `meter.preview` | Not read. The [[Manager]] draws every meter's preview itself. |
 

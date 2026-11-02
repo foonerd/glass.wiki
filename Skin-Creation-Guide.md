@@ -41,14 +41,14 @@ The folder's name is the screen size, an underscore, and a name: `1280x720_MyDec
 | Foreground | `fgr.filename` | Drawn last, above everything. Transparent where the meters and art show through. Good for glass reflections, bezels, a frame. |
 | Needle | `indicator.filename` | Transparent around the needle. Draw it upright, pointing up its own axis; Glass turns it to `start.angle` at silence and on to `stop.angle` at full scale. The point it turns about lies `distance` pixels below the picture's centre. |
 | Bar | `indicator.filename` on a linear meter | The picture of the full bar; Glass shows as much of it as the level says, in `direction`. |
-| Screen | `screen.bgr` | A full screen picture behind a meter smaller than the screen. |
+| Screen | `screen.bgr` | A full screen picture behind a meter smaller than the screen, laid by its own alpha. |
 | Record | `vinyl.filename` | Transparent around the disc, the disc in the middle of the picture: the picture's centre is put on `vinyl.center`. |
 | Tonearm | `tonearm.filename` | Transparent around the arm, the headshell included, drawn as it lies at 0 degrees. Note the pivot's place in the picture. |
 | Reels | `reel.left.filename`, `reel.right.filename` | Transparent around the reel, the hub in the middle of the picture: the picture's centre is put on `reel.<side>.center`. Spokes make the turning visible. |
 | Mask | `albumart.mask` | Cuts the album art's shape, a round label, a cassette window: black keeps the art, white cuts it away, greys in between. The mask's transparency is not read. |
 | Preview | `preview.png` | Any size; the catalog's thumbnail. Glass draws its own previews for the Manager. |
 
-PNG with alpha for anything transparent; JPEG does for an opaque background. Draw at the screen's size: a picture larger than its box is scaled at load and costs memory for nothing.
+PNG with alpha for anything transparent; JPEG does for an opaque background. What the background or the screen picture leaves transparent shows what is behind the theme: the album art blurred when the player's Display setting asks for it, else the display's dark colour; so a transparent border or a see-through corner is a way to let the art in, and an opaque picture keeps everything out. Draw at the screen's size: a picture larger than its box is scaled at load and costs memory for nothing.
 
 ## Coordinates and angles
 

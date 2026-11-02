@@ -44,9 +44,9 @@ The folder's name starts with the screen size the theme is drawn for, `1280x720_
 | Tonearm (`tonearm.filename`) | Transparent around the arm, drawn as it lies at 0 degrees; the pivot is `tonearm.pivot.image`. |
 | Reels (`reel.<side>.filename`) | Transparent around the reel; the picture's centre, its hub, is put on `reel.<side>.center`. |
 | Lens (`vinyl.lens.filename`, `albumart.lens.filename`, `reel.<side>.lens.filename`) | A picture with alpha laid over the record, the art or a reel and under the needles, the texts, the arm and the foreground: grooves, a glint, a window. Still while the picture turns under it, unless `<element>.lens.turning = True`. |
-| Screen (`screen.bgr`) | A full screen picture behind a meter smaller than the screen. |
+| Screen (`screen.bgr`) | A full screen picture behind a meter smaller than the screen, laid by its own alpha. |
 
-PNG with alpha for anything transparent. JPEG does for an opaque background. Pictures are read once per meter and kept; a large background costs memory, not time.
+PNG with alpha for anything transparent. JPEG does for an opaque background. What a picture leaves transparent, and what no picture of the theme covers, shows what is behind the theme: the album art blurred when the Manager's Display setting "Blurred album art behind the theme" is on, else the display's dark colour. A screen picture with a transparent border, or a face with a see-through corner, shows the art there; a theme whose pictures are opaque looks the same with the setting on or off. Pictures are read once per meter and kept; a large background costs memory, not time.
 
 ## Coordinates and angles
 
