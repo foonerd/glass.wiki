@@ -39,6 +39,7 @@ The install copies PeppyMeter Screensaver's themes and the four bundled ones int
 | Is music playing? | The meters appear while the player plays, after the screensaver timeout. |
 | The timeout | The Display section of the [[Settings]] page. Set the Touch Display plugin's own screensaver longer than Glass's, or off. |
 | The display output | Display :0 for the player's own screen. "No screen of its own" opens no window on purpose. |
+| The theme on show | The Status tab's Display row reads "not showing · no theme to show" with the reason, and Find a problem names it: the theme the configuration names is not installed, has no meters.txt or no meter, or the meter chosen is not in it. The display is not started over the kiosk without a theme to show, so the kiosk keeps the screen (a release before 0.11.8 painted a dark screen over it instead). Pick a theme on the Themes tab, or put the theme's folder back; the display starts at the next tick. |
 | The Status tab | The Display row says "showing" or "not showing" and after how long the display opens. The Recent problems row has the last warnings and errors Glass wrote, a display that died among them; Find a problem, "The display dies at once or keeps restarting", reads them for you. |
 
 ## The meters show but do not move
