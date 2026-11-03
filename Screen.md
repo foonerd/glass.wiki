@@ -59,7 +59,7 @@ The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `s
 
 ## A picture of the screen
 
-**Picture of the screen** on the same tab asks the player's own display for the window's pixels as it shows them, at its next frame, and shows the picture under the button: for a report, or a look at a screen out of sight. It works on any screen the display draws on, the kiosk's X server or KMS alike, and for the glass-evo face as much as for a theme. While the kiosk alone is on the screen, or nothing plays and the display has left, there is no display to ask, and the tab says so. The picture is the display's own frame as drawn, the backdrop included; the kiosk's page is never in it.
+**Picture of the screen** on the same tab asks the player's own display for the window's pixels as it shows them, at its next frame, and shows the picture under the button: for a report, or a look at a screen out of sight. It works on any screen the display draws on, the kiosk's X server or KMS alike, and for the glass-evo face as much as for a theme. While the kiosk alone is on the screen, or nothing plays and the display has left, there is no display to ask, and the tab says so. The picture is the display's own frame as drawn, the backdrop included, as the eye sees it: on a screen set turned the picture comes upright. The kiosk's page is never in it.
 
 ## Touch
 
