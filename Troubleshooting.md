@@ -32,6 +32,7 @@ Find a problem has a symptom for it, **Play here is silent or missing**, and say
 | A DSD stream plays | One-bit audio is not sent; it plays on the player only. |
 | Every listener slot is taken | Eight listen at once; the ninth is told so. |
 | The page says this browser cannot play the rate | A 176.4 or 192 kHz stream some browsers refuse: set **Sends up to** on the System tab to 96 or 48 kHz. |
+| A remote display is silent | Its own page ([[Remotes]]) has the switch under **Play here** and a Status row that says why: off on the player (this switch), not reachable (the Manager's port from the remote's machine), no audio output here (the remote's machine has no audio device SDL can open), plays on the player only (DSD), too many listeners. The remote's log carries the same line once per change. |
 
 The sound reaches the page over the Manager's port alone; a page that opens Anymote at all can take it, and a phone keeps playing with its screen locked.
 

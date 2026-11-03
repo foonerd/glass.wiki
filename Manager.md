@@ -195,7 +195,7 @@ A step that fails puts the settings back from the backup and glass-evo back to t
 
 ### Play here
 
-An extra, off unless set: the switch serves the player's sound to [[Anymote]] and the Face tab, where a **Play here** button then plays what the player plays on the device that shows the page, a quarter to half a second behind the room, at the stream's full level before the player's volume (the page has a volume of its own). The sound travels over the Manager's port only; a small server on the player (outcast-lite, shipped in the plugin) starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses.
+An extra, off unless set: the switch serves the player's sound to [[Anymote]], the Face tab and the remote displays ([[Remotes]]), where a **Play here** button then plays what the player plays on the device that shows the page or the remote, a quarter to half a second behind the room, at the stream's full level before the player's volume (the page and the remote have a volume of their own). The sound travels over the Manager's port only; a small server on the player (outcast-lite, shipped in the plugin) starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses.
 
 **Sends up to** caps the sample rate: a stream above the cap is resampled on the player to 16-bit at the cap, for a phone on weak Wi-Fi or a television that cannot take hi-res; a stream at or below it passes as it is. The player's own sound is never touched. The Status tab's Audio section says whether the sound is served, to how many, and in what shape; Find a problem has a symptom for it.
 

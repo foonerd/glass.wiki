@@ -59,7 +59,7 @@ An extra, off unless the player's [[Manager]] turns it on (System tab, **Play he
 
 The first tap also unlocks the browser's audio, which a phone allows only on a tap. On a phone the sound goes on with the screen locked, and the lock screen shows the track with a control to stop it. The page says what it is doing in the corner: reaching the player's sound, playing, the player standing still, a DSD stream (which plays on the player only), too many listeners at once (eight), or a sample rate this browser cannot play, which the Manager's rate cap brings down.
 
-The sound travels over the Manager's port only, the one the page already uses; nothing else is opened on the player. A small server on the player starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses the sound. A remote display ([[Remotes]]) plays the face but not the sound.
+The sound travels over the Manager's port only, the one the page already uses; nothing else is opened on the player. A small server on the player starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses the sound. A remote display ([[Remotes]]) plays the sound too, through its own audio output, from its page or from the face's tile.
 
 ## On a phone
 
