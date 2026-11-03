@@ -48,7 +48,7 @@ The tab says it in plain words at the top: what the display draws on now, as it 
 
 | Setting | Values | What it does |
 | --- | --- | --- |
-| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no kiosk turns; the same angle the Touch Display plugin uses. Shown when the screen is Glass's. |
+| Rotation | 0, 90, 180, 270 | The picture and touch turned clockwise on a screen no X server turns: the panel's own turn, applied where Glass draws the panel itself (KMS, or an X server of its own); under a kiosk's X server the server turns the screen and this stays unapplied. The same angle the Touch Display plugin uses; the probe suggests it from the panel's shape, the Touch Display plugin's angle, or the kernel command line the Pi Screen Setup plugin writes. Shown when the screen is Glass's. |
 | Pointer | Auto, Shown, Hidden | Whether the pointer is drawn on the player's window. Auto shows it with a mouse and hides it with a touch panel alone, resolved from what the player has at every save and at every start. Shown when the screen is Glass's. |
 
 The display starts again with a change.
@@ -60,6 +60,19 @@ The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `s
 ## A picture of the screen
 
 **Picture of the screen** on the same tab asks the player's own display for the window's pixels as it shows them, at its next frame, and shows the picture under the button: for a report, or a look at a screen out of sight. It works on any screen the display draws on, the kiosk's X server or KMS alike, and for the glass-evo face as much as for a theme. While the kiosk alone is on the screen, or nothing plays and the display has left, there is no display to ask, and the tab says so. The picture is the display's own frame as drawn, the backdrop included, as the eye sees it: on a screen set turned the picture comes upright. The kiosk's page is never in it.
+
+## Rotation with the display plugins
+
+Two plugins may turn a screen before Glass draws on it: the **Touch Display** plugin on a Pi (its angle, through the kiosk's X server) and **Display Configuration** on x86 (an output's orientation through the X server, a touch matrix and a resolution in `/etc/X11/xorg.conf.d`, the boot console too), and on a Pi the **Pi Screen Setup** plugin writes the panel's turn into the kernel command line (`video=…,rotate=`). Glass sits on whatever they set; it never fights a turn the system made. Every case:
+
+| The screen | Who turns it | What Glass does | What to set |
+| --- | --- | --- | --- |
+| The kiosk's X server, any platform, with or without a plugin | The X server, as the Touch Display or Display Configuration plugin set it (or nobody, when none is on) | Draws over the kiosk's X as it stands; its own Rotation is not applied; touch is the X server's | Nothing in Glass; the plugin's own rotation and touch settings |
+| Glass's own X server (x86 without a kiosk) | Nobody: both plugins bring the kiosk, so neither is on when the screen is Glass's | Turns the picture and the touch by its Rotation | Rotation to the panel's turn |
+| Glass's own X server with Display Configuration's files left behind (the plugin off, its files under `/etc/X11/xorg.conf.d` still) | The files, applying a touch matrix or a resolution made for the plugin's turn | Draws by its Rotation; Find a problem notes the files | Turn the plugin on, or remove its files |
+| The screen itself (KMS, a Pi with glass-evo on the screen) | Nobody: no X server runs | Turns the picture and the touch by its Rotation | Rotation to the panel's turn: the probe suggests the Touch Display plugin's angle, else the kernel command line's turn (Pi Screen Setup), else 270 for a portrait panel |
+
+The picture of the screen (above) comes upright in every case, turned back by the Rotation Glass applied.
 
 ## Touch
 
