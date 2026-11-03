@@ -311,6 +311,7 @@ changer.fade.duration = 0.5
 | `changer.head.filename` | The arm's housing, with alpha where its inner parts show; it travels along the bar to the playing disc. |
 | `changer.sled.filename` | The pickup under the housing, moved from the disc's centre outward as the track plays. One picture, or two separated by a comma: the second is shown in place of the first while the disc is read. |
 | `changer.sled.start`, `changer.sled.end` | The sled's travel as radii from the disc's centre, in pixels: where the read begins and where a whole track ends. Absent, the real disc's programme area, 25/60 and 58/60 of the disc's radius. |
+| `changer.sled.side` | Which side of the discs' centre line the sled sits on, its radius off it: `left` or `right` of a vertical row, `above` or `below` a horizontal one. Absent, left and above. |
 | `changer.shadow` | `dx,dy,blur,opacity`: the light over the moving parts. The engine makes each part's shadow from its own alpha, softened by `blur` pixels at `opacity` 0 to 1, and lays it under the part offset by `dx,dy`. Absent, no shadow. |
 | `changer.rotation.speed` | Turns a minute at the lead-in, the disc slowing as the sled moves outward as a CD does; times the CD changer rotation speed of the settings page. Absent or 0, 50. |
 | `changer.travel.duration` | Seconds the arm takes for one slot's pitch along the rail, eased at both ends; a longer way takes longer. Absent, 0.8. |
