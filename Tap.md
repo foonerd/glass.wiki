@@ -24,7 +24,7 @@ Keys in the PCM node beside `slave`:
 
 ## The audio ring
 
-`/dev/shm/evoaudio.<tag>.<pid>.<n>`, written only when the snippet says `audio 1`: the stream's own bytes, the frames interleaved as ALSA delivers them, at native width. A 256-byte header, little-endian:
+`/dev/shm/evoaudio.<tag>.<pid>.<n>`, written only when the snippet says `audio 1`, which Glass's own snippet does (the ring is what Play here serves from, see [[Anymote]]): the stream's own bytes, the frames interleaved as ALSA delivers them, at native width. A 256-byte header, little-endian:
 
 | Offset | Field |
 | --- | --- |

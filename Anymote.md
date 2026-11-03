@@ -53,6 +53,14 @@ A browser only takes the whole screen on a touch or a click: no page can open fu
 
 The page fills the window whatever its size, the theme's shape kept, black around it.
 
+## Play here
+
+An extra, off unless the player's [[Manager]] turns it on (System tab, **Play here**): a **Play here** tile in the face's More sheet, beside Mute, plays what the player plays on the device that shows the page, a quarter to half a second behind the room. The tile opens a page over the theme with a slider for the device's own volume and one tile, Play here, which becomes Stop while the sound plays; the tile on the sheet wears the accent meanwhile. The sound is the player's own stream as it is, at its full level before the player's volume control. A **Play here** button at the top of the page, beside Full screen, with a slider of its own, does the same for a look whose bar leaves the screen; the Manager's Face tab has both.
+
+The first tap also unlocks the browser's audio, which a phone allows only on a tap. On a phone the sound goes on with the screen locked, and the lock screen shows the track with a control to stop it. The page says what it is doing in the corner: reaching the player's sound, playing, the player standing still, a DSD stream (which plays on the player only), too many listeners at once (eight), or a sample rate this browser cannot play, which the Manager's rate cap brings down.
+
+The sound travels over the Manager's port only, the one the page already uses; nothing else is opened on the player. A small server on the player starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses the sound. A remote display ([[Remotes]]) plays the face but not the sound.
+
 ## On a phone
 
 The page speaks to the player over plain HTTP, and browsers allow a page to keep the screen awake only over HTTPS; the phone's own screen timeout therefore still applies. Set it longer in the phone's display settings while Anymote is the display. Anymote costs the phone what the theme costs: the frame rate on the settings page and the theme's size decide; a large turntable theme at 60 frames a second is the most a phone will be asked, a bar meter at 30 the least.

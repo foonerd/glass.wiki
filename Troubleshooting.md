@@ -19,6 +19,22 @@ A picture of the screen as the display draws it is one press on the Screen tab, 
 | Glass is installed but stays disabled | The same: PeppyMeter Screensaver is still enabled. The settings page offers to disable it. |
 | After the one-line install Glass is listed but off, and its manager does not answer | The installer waits for the player's record of Glass as enabled before it restarts the player; an installer fetched earlier restarted first, which a fast player (x86) lost. Turn Glass on under Settings, Plugins, Installed Plugins. |
 
+## Play here is silent or missing
+
+Find a problem has a symptom for it, **Play here is silent or missing**, and says which of these it is:
+
+| Finding | What to do |
+| --- | --- |
+| Play here is off | The Manager's System tab, **Play here**: the switch. Off, the pages hide the button and the player refuses the sound. |
+| The sound server is missing from this build | The plugin zip did not carry `bin/<arch>/outcast-lite`; install Glass again from a release. |
+| The player plays but the tap writes no audio ring | The tap is not in the ALSA chain yet (restart the player), or its snippet lacks `audio 1`, which Glass's own snippet carries. |
+| The sound server failed | The journal has its words under `glass: play here`; the next tap of the button starts it again. |
+| A DSD stream plays | One-bit audio is not sent; it plays on the player only. |
+| Every listener slot is taken | Eight listen at once; the ninth is told so. |
+| The page says this browser cannot play the rate | A 176.4 or 192 kHz stream some browsers refuse: set **Sends up to** on the System tab to 96 or 48 kHz. |
+
+The sound reaches the page over the Manager's port alone; a page that opens Anymote at all can take it, and a phone keeps playing with its screen locked.
+
 ## Fit and Position do nothing on the Face
 
 They are for the player's own screen: how big the theme is drawn on it and where. The Face is a browser window looking at the same theme, and a browser window has no fixed size, so the Face always shows the whole theme sized to the window; there is nothing for an offset to act on. Expect the settings to work on the player and the Face to fill itself.
