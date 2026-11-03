@@ -5,6 +5,7 @@ The Screen tab of the [[Manager]] is where the player's screen is set: what the 
 | On this page | |
 | --- | --- |
 | [What the player has](#what-the-player-has) | What the Manager reads of the screen, and what it suggests. |
+| [A picture of the screen](#a-picture-of-the-screen) | What the display shows now, as a picture. |
 | [Whose the screen is](#whose-the-screen-is) | The kiosk's or Glass's, by fact. |
 | [The settings](#the-settings) | Rotation and pointer, on a screen that is Glass's. |
 | [Touch](#touch) | The mapping from the panel to the picture, and calibration. |
@@ -55,6 +56,10 @@ The display starts again with a change.
 Rotation, pointer and touch are not on the tab while the kiosk is the player's interface: the Touch Display plugin or the Display Configuration plugin running or starting, the kiosk unit running or enabled at boot, an X server of the kiosk's up, or no panel connected. The kiosk's own settings turn its screen there.
 
 The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `screen.pointer` (the choice) and `screen.pointer.shown` (what the plugin resolved); with glass-evo, `face.size` and the `face.<name>` keys the look panel writes. The [[Manager-API]] page has the routes.
+
+## A picture of the screen
+
+**Picture of the screen** on the same tab asks the player's own display for the window's pixels as it shows them, at its next frame, and shows the picture under the button: for a report, or a look at a screen out of sight. It works on any screen the display draws on, the kiosk's X server or KMS alike, and for the glass-evo face as much as for a theme. While the kiosk alone is on the screen, or nothing plays and the display has left, there is no display to ask, and the tab says so. The picture is the display's own frame as drawn, the backdrop included; the kiosk's page is never in it.
 
 ## Touch
 

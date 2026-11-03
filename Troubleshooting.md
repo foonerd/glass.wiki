@@ -8,7 +8,7 @@ The sheet below it says whether the display is up, which theme is on show, wheth
 
 <p align="center"><img src="images/manager-status.png" width="720" alt="The Status tab"></p>
 
-When asking for help, make a report there. For a quick question the sheet alone will do: "Copy as text" puts the whole sheet on the clipboard, with the findings of a diagnosis when one was run, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
+A picture of the screen as the display draws it is one press on the Screen tab, **Picture of the screen**, for a report or a look at a screen out of sight; it comes from the player's own display, so there is none while the kiosk alone is on the screen. When asking for help, make a report there. For a quick question the sheet alone will do: "Copy as text" puts the whole sheet on the clipboard, with the findings of a diagnosis when one was run, or take a screenshot of the tab. The player's addresses stay hidden unless "Reveal addresses" is pressed first; a question about reaching the player from a phone is the one case that needs them.
 
 ## Installing
 
@@ -53,6 +53,8 @@ The Status tab's Player line says "measured" or "not measured". Not measured mea
 | A DSP plugin in the chain | The tap sits at the head of the chain and measures before the DSP; FusionDSP and the like are fine. |
 
 The needles' response is the Meter section's: Smooth needle for inertia, Meter sensitivity for quiet material.
+
+The meters move a beat behind the sound on a TV over HDMI, or on any screen whose own processing runs behind the sound: **Meters ahead of the sound** in the Manager's Appearance tab under Display, 0 to 200 milliseconds. The tap publishes each measurement that much before its audio is heard, so the needles and the sound meet at the eye; the Status tab's Screen row says the lead in force, and remote displays follow it. A measurement itself is never late: the tap times each hop to the moment its audio leaves the player.
 
 ## One meter reloads at every interval
 
