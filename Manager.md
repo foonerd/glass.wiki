@@ -117,6 +117,7 @@ What acts on the player:
 - **Interactive controls**: whether a theme's indicators and buttons act when tapped, as the theme says, on for every theme, or off for every theme (the [[Meters-Reference]] has the theme keys).
 - **Themes over the network**: whether computers on the network may edit the theme folders through Volumio's Internal Storage share (the [[Skin-Creation-Guide]] has the workflow).
 - **Logging**: the level of what Glass writes to the player's journal, errors only to trace, the targets at the fine levels, the last three hundred lines on the tab and the last thousand as a file (the [[Logging]] page has the levels and targets).
+- **Language**: the words of this Manager, Anymote and the face's dates, as the player's language setting in Volumio or one of the eleven languages Glass ships, applied at once; the page loads again in the new words. The same setting as **Language** on the plugin's page ([[Settings]]); the Status tab's Player section says the language in force and whose word it is.
 
 While PeppyMeter Screensaver's own folder still holds themes, a panel says how many and how much space, and wipes its two theme trees behind a confirmation; Glass copied them once at its first install and reads its own folder, so they only take space, and nothing else of that folder is touched.
 

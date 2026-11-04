@@ -228,8 +228,8 @@ A job:
 
 | Route | What it does |
 | --- | --- |
-| `GET /api/settings` | `{ "themeTagRules": "...", "doNotDeleteThemes": false, "managerPort": 5582, "managerHost": "" }`. |
-| `POST /api/settings` | `themeTagRules` and `doNotDeleteThemes` to set. The port and address are set on the settings page. |
+| `GET /api/settings` | `{ "themeTagRules": "...", "doNotDeleteThemes": false, "managerPort": 5582, "managerHost": "", "language": "", "languages": ["de", "en", ...], "playerLanguage": "en" }`: `language` is the one set in Glass (empty follows the player's), `languages` the ones Glass ships, `playerLanguage` the player's own as Glass resolves it. |
+| `POST /api/settings` | `themeTagRules`, `doNotDeleteThemes` and `language` (a shipped code, or empty for the player's; another is refused with 400 `language`) to set. The port and address are set on the settings page. |
 
 ## Where the theme goes on the screen
 

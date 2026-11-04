@@ -14,6 +14,7 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | --- | --- | --- |
 | Manager port | 5582 | The port the Manager listens on, 1024 to 65535. A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. |
 | Manager address | the player's name with `.local` | How browsers reach this player. Enter the player's IP address or a host name on a network where `.local` names do not resolve. |
+| Language | As the player's | The words of the Glass Manager, Anymote and the face's dates: as the player's language setting in Volumio, or one of the eleven languages Glass ships, applied at once. The same setting is on the Manager's System tab. This settings page itself keeps Volumio's language. |
 | Open the manager here | | Opens the manager in this window, inside Volumio's own page, with its way back. This is the button to use on the player's own screen. |
 | Open the manager in a new tab | | Opens the manager in a tab of its own. |
 
