@@ -33,6 +33,7 @@ Find a problem has a symptom for it, **Play here is silent or missing**, and say
 | Every listener slot is taken | Eight listen at once; the ninth is told so. |
 | The page says this browser cannot play the rate | A 176.4 or 192 kHz stream some browsers refuse: set **Sends up to** on the System tab to 96 or 48 kHz. |
 | A remote display is silent | Its own page ([[Remotes]]) has the switch under **Play here** and a Status row that says why: off on the player (this switch), not reachable (the Manager's port from the remote's machine), no audio output here (the remote's machine has no audio device SDL can open), plays on the player only (DSD), too many listeners. The remote's log carries the same line once per change. |
+| A Linux remote does not play bit-perfect through the device named | The Status row says why and the sound went through the system's output instead: the device is held by the system's sound server (PulseAudio or PipeWire own `hw:` devices while they run; name the device they expose, or stop them for the remote), the device cannot take the stream's rate or width (the row names the shape), or the machine has no `libasound.so.2`. |
 
 The sound reaches the page over the Manager's port alone; a page that opens Anymote at all can take it, and a phone keeps playing with its screen locked.
 
