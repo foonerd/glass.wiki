@@ -45,7 +45,7 @@ Tailor and Package run as jobs the tab follows, the package counting the meters 
 
 A theme's previews are drawn by Glass's own display, the theme alone, with no face over it: `glass --headless --snapshot` renders every meter of the theme and `--thumb` a thumbnail of each, one theme at a time, and the pictures are kept under `/data/INTERNAL/glass/previews/<theme>/`. When the theme's meters file or the plugin's version changes they are out of date: the pictures stay as they are until **Render missing previews**, or the theme's **Details**, renders them again.
 
-Under the themes, **Theme settings** has the edition tag rules and "Do not delete themes", the same two settings as the settings page ([[Settings]] has both), and **Car Dash** puts a day theme and a night theme on show, at two times by the player's own clock or at sunrise and sunset (the [[Themes]] page has it).
+Under the themes, **Theme settings** has the edition tag rules, "Do not switch themes by edition tag" (for reviewing a theme: the rules kept and not applied while it is on, the Status tab saying so) and "Do not delete themes", the same three settings as the settings page ([[Settings]] has them), and **Car Dash** puts a day theme and a night theme on show, at two times by the player's own clock or at sunrise and sunset (the [[Themes]] page has it).
 
 A theme zip sent from the browser installs the way a catalog theme does, in any of the layouts the catalog holds: one folder, files at the zip root, a `templates/` prefix, a bundle of folders, or meter and spectrum twins.
 

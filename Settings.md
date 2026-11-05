@@ -42,6 +42,7 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | --- | --- | --- |
 | Active meter folder | the theme on show | The home theme: the one shown when no edition tag rule matches. The Manager's Themes tab sets it too, with previews. The plugin ships with its bundled `800x480` theme on show. |
 | Edition tag themes | empty | Rules that pick a theme from a bracketed tag in the album or folder name, so a vinyl rip opens a turntable theme and a tape rip a cassette, or from the source the music plays from where the name carries no tag, so a web radio stream opens a radio theme; 800 characters at most. See below. |
+| Do not switch themes by edition tag | off | For reviewing a theme: on, the edition tag rules are kept and not applied, so the theme on show stays whatever plays; the Status tab's theme row says "the edition tag rules are held" and Find a problem notes it. Off, the rules apply again at once. |
 | Do not delete themes | off | On: an uninstall leaves `/data/INTERNAL/glass` as it is, with the themes, the settings backups, the uploaded fonts and everything else Glass keeps there. Off: the uninstall removes that folder. An install or an upgrade never overwrites a theme that is there, either way. |
 
 ### Edition tag themes
@@ -86,7 +87,7 @@ Vinyl=1920x1080_g5_TurnTouch, Tape=1920x1080_g5_TapeTouch, SACD=1920x1080_g5_CdT
 
 The Status tab's Theme on show row says when a rule picked the theme, which tag and whether it came from the album name, the folder name or the source; Find a problem notes it under the look.
 
-The Manager's Themes tab has the same two settings, the rules and "Do not delete themes", under "Theme settings".
+The Manager's Themes tab has the same three settings, the rules, "Do not switch themes by edition tag" and "Do not delete themes", under "Theme settings".
 
 A match puts that theme on show for the album, as choosing it in the Manager would; the home theme stays what it is, so the next album without a tag comes back to it. A remote display that follows the player follows the change.
 

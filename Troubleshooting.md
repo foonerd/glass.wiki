@@ -45,6 +45,10 @@ They are for the player's own screen: how big the theme is drawn on it and where
 
 The settings page's Display section sends the "Fit to screen" switch when saved, so the switch turns the fit on as well as off. A release whose Display section did not send it read every save as off: the switch could turn the fit off but never on, and the toast said there was nothing to change; upgrade. The Manager's Display panel sets the fit on any release.
 
+## The theme does not follow the album's edition tag
+
+The rules are held: "Do not switch themes by edition tag" is on under Theme settings, on the Manager's Themes tab or the settings page, for reviewing a theme. The Status tab's theme row says "the edition tag rules are held" and Find a problem notes it under the look. Turn it off and the rules apply again at once.
+
 ## A theme I removed is back
 
 The install copies PeppyMeter Screensaver's themes and the four bundled ones into Glass's folder once, when Glass's theme folder is first made, so a theme removed from Glass's folder stays removed at the next upgrade; an install that copied them at every upgrade, without overwriting, brought a removed theme back while the old plugin's folder still held it. If the old plugin's folder still holds themes, the Manager's System tab says so and can wipe them.
