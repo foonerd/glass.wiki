@@ -287,6 +287,10 @@ The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`con
 
 Album art comes from the player as it does on the player's own screen, and so does the artist fanart slideshow. Pictures a theme takes from the playing track's folder, folder layers and a record or reel picture from the album, are brought from the player's manager into the remote's cache home, under `track/`, once per track folder and off the frame loop, so they appear a moment after the track starts and a track change costs no frame. A bundle also brings the picture when nothing plays, where the player's look names one, to `backgrounds/` under its home beside the faces, and shows it behind the clock as the player's screen does; a change of picture on the player reaches the remote with the configuration.
 
+## The movie on a remote
+
+When the player plays a video file with the picture on (the [[Manager]]'s Appearance tab, Display section, **Show the picture of a video file**), a Linux or Windows remote shows the film in the theme's box too, as the player's screen does: the player serves the file to the remote, and the remote decodes it with the machine's own `ffmpeg` and `ffprobe`, found by name on the path (any distribution's, or the Windows builds from ffmpeg.org, which read a file over HTTP with range seeks), scaled on the way to the box's size and held to the room's sound by the sound output delay the player measured or has set; the remote measures nothing of its own, since the sound it is held to is the player's. A seek on the player shows the new place within a second and a half, a pause holds the frame, a stop leaves the box clean. The remote's page says what the movie does on its Status panel, **The movie**: off on the player, no box in the meter shown, the decoder this machine lacks, or the file showing with the delay applied. A machine without ffmpeg shows the theme without the picture and the row says so; the file is served to a remote only while the switch is on. An Android remote does not show the movie.
+
 ## Where the Android app comes from
 
 The release page, as the Linux and Windows remotes do; the app is not in the Play Store.
