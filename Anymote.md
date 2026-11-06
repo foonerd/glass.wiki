@@ -53,6 +53,12 @@ A browser only takes the whole screen on a touch or a click: no page can open fu
 
 The page fills the window whatever its size, the theme's shape kept, black around it.
 
+## The movie
+
+When the player plays a video file and the picture is on (the [[Manager]]'s Appearance tab, Display section, **Show the picture of a video file**), Anymote and the Face tab show the film in the theme's box too, as the player's screen does: the browser plays the file itself, muted, laid over the theme where the meter on show gives it its `video.*` box, fitted, stretched or covering as the theme says, and held to the player's position less the sound's delay on the player (the one the display measured, or the one set), so the picture on the phone meets the sound in the room. The player serves the file's bytes to the page and decodes nothing for it. Play, pause and a seek on the player are followed within half a second; a meter change on the page moves the box with it.
+
+What the browser plays by itself is what the page can show: MP4 and WebM files with H.264, VP8, VP9 or AV1 in every browser, HEVC where the device has the block (Safari, and Chrome on such a device); an MKV or AVI file plays in no browser, and the page says so in the corner while the player's own screen shows it. Off, the player serves no file.
+
 ## Play here
 
 An extra, off unless the player's [[Manager]] turns it on (System tab, **Play here**): a **Play here** tile in the face's More sheet, beside Mute, plays what the player plays on the device that shows the page, a quarter to half a second behind the room. The tile starts the sound and opens a page over the theme laid out for a hand at arm's length: the device's own volume as a thick slider with a large knob and its number across the left, and one large Stop card at the right (Play while the sound stands); the page leaves by itself eight seconds after the last touch, the sound playing on, and the tile on the sheet wears the accent and says "Playing here" until Stop. The sound is the player's own stream as it is, at its full level before the player's volume control. A **Play here** button at the top of the page, beside Full screen, with a slider of its own, does the same for a look whose bar leaves the screen; the Manager's Face tab has both.

@@ -216,6 +216,8 @@ The Manager's System tab has a Performance panel: a profile sets the frame rate,
 | Light | 20 | Low, `rotation.fps` 4 | on | Raspberry Pi 3 and Compute Module 3; any other board with fewer than four cores |
 | Minimal | 15 | Low, `rotation.fps` 4 | off | Raspberry Pi Zero 2 W and older boards; a Raspberry Pi 3 with a theme taller than 720 pixels |
 
+A profile also decides whether the picture of a video file may be shown: Full and Standard let it through, Light and Minimal hold it off whatever the switch says, since their boards cannot decode a movie beside the meters; `screen.movie` in `[current]` is written as the switch and the profile say, and the Status tab's Movie row says which holds.
+
 A profile writes `frame.rate`, `rotation.quality` with `rotation.fps`, and `transition.type` with `start.animation` into `[current]` of the meter configuration. The display parses the rotation quality's redraw rate and does not use it: a record or a reel turns at every frame.
 
 Auto reads the board from the device tree and the processor count, takes the theme's height from `screen.height` (720 when the key is absent), applies the row, and says which board it saw and which row it chose. Custom is what the settings page says: a frame rate, rotation or transition changed there by hand makes the profile Custom, and the panel shows which profile the values are, if any. The rows for the Raspberry Pi 3 and the Zero 2 W are estimates from the Pi 5 figures until one is on the bench.

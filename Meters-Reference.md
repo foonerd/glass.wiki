@@ -182,6 +182,29 @@ fanart.zorder = background
 
 A `background` box lies behind the needles or bars and the texts, and over album art, the record and the reels: a full screen backdrop suits a meter that has none of those, and beside them the box is kept clear of theirs. `overlay` suits a small framed photo above the meters.
 
+## The movie
+
+A theme offers a box for the picture of a video file the player plays (its sound through the player as any file's; the picture decoded beside it and held to the sound by the player's own clock); the listener turns the picture on in the Manager's Appearance tab, Display section, or on the settings page, and the Light and Minimal performance profiles hold it off. A meter without the box shows no picture.
+
+```ini
+video.pos = 400,120
+video.dimension = 1120,630
+video.scale = fit
+video.zorder = overlay
+```
+
+| Key | Meaning |
+| --- | --- |
+| `video.pos`, `video.dimension` | The box. Both are required; a box of nothing is none. |
+| `video.scale` | `fit` (the picture kept in proportion within the box, the rest of the box left to the theme), `stretch` or `cover` (the box filled keeping the shape, the middle cut out). Default `fit`. |
+| `video.zorder` | `overlay` (default): the picture over everything the theme drew in the box. `background`: under the theme, where the theme leaves the box clear, so meters with transparent pictures can sit over the film. |
+
+The picture is drawn by the screen's own scaler at the box's size, whatever the file's; a 1080p film in a box of 1120 by 630 costs the player its decode and nothing more. The box follows the theme's placement: fitted, scaled or placed, it lands where the theme lands, and turns with the screen's rotation. With `fit`, a picture of another shape than the box leaves bands at its sides or its top and bottom, and what the theme places beneath the box shows there, as it shows in the whole box while a sound-only track plays.
+
+The [[Catalog]]'s `1280x720_glass_movie` is the reference theme for the movie, the sibling of `1280x720_glass_analyser` with the same strip: the main area is the movie's box, 16:9, with the fanart beneath it for a sound-only track, and the box beside it holds one spectrum variant per meter (studio, lamps, glow, wire, orbit, trace, pair); a touch on the spectrum brings the next. Its `meters.txt` is a few lines under a comment that names the keys.
+
+<p align="center"><img src="images/movie-reference.png" width="640" alt="The movie reference theme's seven meters, the film in the box beside a spectrum"></p>
+
 ## Turntable: the record
 
 ```ini

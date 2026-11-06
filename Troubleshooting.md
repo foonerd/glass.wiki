@@ -37,6 +37,21 @@ Find a problem has a symptom for it, **Play here is silent or missing**, and say
 
 The sound reaches the page over the Manager's port alone; a page that opens Anymote at all can take it, and a phone keeps playing with its screen locked.
 
+## The movie's picture does not show
+
+Find a problem has a symptom for it, **The movie's picture does not show**, and says which of these it is:
+
+| Finding | What to do |
+| --- | --- |
+| The picture is off | The Manager's Appearance tab, Display section, **Show the picture of a video file**; the settings page has the same switch. |
+| Held off by the performance profile | Light and Minimal hold it off, since their boards cannot decode a movie beside the meters; Standard or Full on the System tab lets it through. |
+| No decoder on the player | The image carries no `ffmpeg`, and the player's own decoder has not been fetched: the Appearance tab, Display section, **Fetch the decoder**. |
+| The picture shows through the image's own ffmpeg | A note, not a fault: the player's own decoder, evovpeg, is built for the player and verified; fetch it on the Display section and the display takes it. |
+| The meter on show gives the picture no box | A theme shows the picture only where its meter names `video.pos` and `video.dimension` ([[Meters-Reference]]); choose such a theme or add the keys to this one. |
+| The player plays and the display says nothing of a picture | The file carries no video stream (the sound of a music file), or the display has not opened it yet. |
+
+The picture runs behind the player's reported position by design, about a second and a half on a Raspberry Pi with the image's buffers: that is the sound's own delay on the way to the DAC, measured from the film and applied, so the lips and the words meet; where they do not, the Display section's Sound output delay sets the number by hand and the player keeps it. A screen whose own processing runs behind the sound, a television over HDMI, takes the same **Meters ahead of the sound** setting as the meters do.
+
 ## Fit and Position do nothing on the Face
 
 They are for the player's own screen: how big the theme is drawn on it and where. The Face is a browser window looking at the same theme, and a browser window has no fixed size, so the Face always shows the whole theme sized to the window; there is nothing for an offset to act on. Expect the settings to work on the player and the Face to fill itself.
