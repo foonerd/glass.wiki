@@ -59,7 +59,7 @@ glass --tailor 1280x720 --theme /data/INTERNAL/glass/templates/3840x2160_Amber -
 
 ## Package: a theme for the collection
 
-**Package** on a theme's card makes the zip the [[Catalog]] takes: the theme, its spectrum twin and a `preview.png`. For the preview the display shows every meter of the theme for three seconds, headless, with the player's state and levels as they are, and tiles the pictures, up to three across and nine in all, so start a track you like first. The job row on the tab counts the meters shown and says how long is left; when it is done the zip downloads on its own and a Download link stays in the row.
+**Package** on a theme's card makes the zip the [[Catalog]] takes: the theme, its spectrum twin and a `preview.png`. For the preview the display shows every meter of the theme for three seconds, headless, with the player's state and levels as they are, and tiles the pictures, up to three across and the first nine in all, a card for the Catalog rather than an inventory, so start a track you like first. The Themes tab's switch **Every meter in a package's preview** tiles every meter instead: a theme of thirty meters makes a picture ten rows tall, and the packaging takes three seconds a meter. The job row on the tab counts the meters shown and says how long is left; when it is done the zip downloads on its own and a Download link stays in the row.
 
 <p align="center"><img src="images/tailor-package-preview.png" width="720" alt="A package's preview: nine meters of a theme, tiled"></p>
 

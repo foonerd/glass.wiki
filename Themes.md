@@ -140,7 +140,7 @@ The switch can follow the sun instead of the two times. The player reckons sunri
 
 ## Previews
 
-The Manager draws a preview of every meter with the display itself, so a theme needs no preview picture for the Themes tab. A `preview.png` in the folder is still worth adding: the [[Catalog]] index uses it as the thumbnail of a contributed theme.
+The Manager draws a preview of every meter with the display itself, so a theme needs no preview picture for the Themes tab. The [[Catalog]]'s thumbnail of a contributed theme is the `preview.png` at the top of its zip: the one **Package** makes ([[Tailor]]), or, for a zip made by hand without it, a `preview.png` the author put there.
 
 ## Fonts and styles
 
