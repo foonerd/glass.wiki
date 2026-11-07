@@ -17,7 +17,7 @@ A player with no screen of its own, a headless box in a rack, sets its display t
 A remote comes in two flavours. Both are the same display with the same settings page, configuration and menu entries, and one is installed in the other's place whenever wanted: the settings stay.
 
 - **Standalone**, from [Glass's releases](https://github.com/foonerd/glass/releases): the player's theme and nothing over it.
-- **Bundle**, from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases): the same display with the Glass interface in it, a clock and the date when the player stands still and a bar of controls (previous, play or pause, next, volume, and more), in the player's look. It shows them where the player's own screen shows them, which is when glass-evo holds that screen; the remote's settings page can have them always, or never. The controls need a touch screen or a mouse on the remote; the clock needs neither. The player needs Glass 0.8.20 or later. The glass-evo wiki's [On a remote display](https://github.com/foonerd/glass-evo/wiki/On-a-Remote-Display) page has the bundle in full.
+- **Bundle**, from [glass-evo's releases](https://github.com/foonerd/glass-evo/releases): the same display with the Glass interface in it, a clock and the date when the player stands still and a bar of controls (previous, play or pause, next, volume, and more), in the player's look. It shows them where the player's own screen shows them, which is when glass-evo holds that screen; the remote's settings page can have them always, or never. The controls need a touch screen or a mouse on the remote; the clock needs neither. The glass-evo wiki's [On a remote display](https://github.com/foonerd/glass-evo/wiki/On-a-Remote-Display) page has the bundle in full.
 
 | | Standalone | Bundle |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ A remote on Linux and on Windows brings itself up to date from its own settings 
 3. puts it in place of the one that runs, the one before kept beside it as `glass.prev`;
 4. starts the display again as the new version, in its own process, however it was started: from the desktop entry, from a terminal, or by the user service, which sees its process go on. The settings page says "starting again as the new version" and follows: when the remote answers again the page reloads itself as the new version's, on the new port where the settings moved it.
 
-The top bar has **Restart** and **Quit** beside Apply, for a panel with no keyboard, where Escape and Q cannot be pressed: Restart starts the display again as the binary in its place; Quit closes the window and the remote leaves, and where it runs under the user service the service is stopped, so nothing starts it again until asked. Each must be pressed twice within six seconds, so a touch by accident does nothing. On the remote's own screen, for a panel with only its touch screen and no other device at hand: hold a finger still for two seconds anywhere on the picture, and the display shows a page of its own over it with **Leave full screen**, **Quit the remote** and **Cancel**; Quit asks once more. It is there whatever the theme shows and whether or not the Glass interface is on, and the screen says so where the user looks: the status screen shown with no player carries the words, and a theme on show carries them along its bottom for the first ten seconds after the remote starts, gone at the first touch. The top bar's **Close window** closes this page's own browser window: the remote opens its settings page in a Chromium or Chrome of its own where one is installed, in app mode with a profile of the remote's own, so that window is the remote's to close, and a second "Glass Remote Settings" launch asks the running remote to open it the same way; `GLASS_BROWSER` in the remote's environment names another program to open the page with. Where the page was opened the system's way instead, in the default browser, the page closes itself if its browser allows a page to do that, and says so if not. A remote at 0.11.1 or earlier that was started from the desktop entry leaves at an upgrade's restart without starting again, once: start it from the menu after that upgrade, and every upgrade from then on restarts it.
+The top bar has **Restart** and **Quit** beside Apply, for a panel with no keyboard, where Escape and Q cannot be pressed: Restart starts the display again as the binary in its place; Quit closes the window and the remote leaves, and where it runs under the user service the service is stopped, so nothing starts it again until asked. Each must be pressed twice within six seconds, so a touch by accident does nothing. On the remote's own screen, for a panel with only its touch screen and no other device at hand: hold a finger still for two seconds anywhere on the picture, and the display shows a page of its own over it with **Leave full screen**, **Quit the remote** and **Cancel**; Quit asks once more. It is there whatever the theme shows and whether or not the Glass interface is on, and the screen says so where the user looks: the status screen shown with no player carries the words, and a theme on show carries them along its bottom for the first ten seconds after the remote starts, gone at the first touch. The top bar's **Close window** closes this page's own browser window: the remote opens its settings page in a Chromium or Chrome of its own where one is installed, in app mode with a profile of the remote's own, so that window is the remote's to close, and a second "Glass Remote Settings" launch asks the running remote to open it the same way; `GLASS_BROWSER` in the remote's environment names another program to open the page with. Where the page was opened the system's way instead, in the default browser, the page closes itself if its browser allows a page to do that, and says so if not.
 
 The settings, the players and the cache stay as they are. A remote is offered the latest release, never a test release, unless **Offer test releases** on its Version panel is on: then, as on the player's System tab, it is offered the newest of the repository's last ten releases, a test release among them and said so, as soon as it is published; the switch is applied with the other settings.
 
@@ -119,9 +119,9 @@ A new version that cannot hold on does not stay. Until a start has lived a minut
 
 What the page can ask for is narrow on purpose. Its two routes take nothing from the request: the repository, the archive's name and the file inside it are fixed by what the display is, and the address must be the release's own on GitHub. Anyone who reaches the page on the network can start an upgrade, to the latest release and to nothing else.
 
-On Windows the release's zip takes the archive's place, the display that runs is renamed to `glass.prev.exe` (a running program can be renamed there, not written over), the new one takes its name and is started while the old one leaves; `glass.failed.exe` is the one given up; `SDL2.dll` stays as installed. Tried under Wine, not yet on a Windows machine.
+On Windows the release's zip takes the archive's place, the display that runs is renamed to `glass.prev.exe` (a running program can be renamed there, not written over), the new one takes its name and is started while the old one leaves; `glass.failed.exe` is the one given up; `SDL2.dll` stays as installed.
 
-A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. On Android the panel says when a later release is out and links its package: opening it hands it to Android's own installer, which asks, checks the package's signature against the installed app's, and installs it over the app with the settings kept. The app installs nothing by itself. Not yet tried on a device.
+A remote and its player still read one protocol: after a player's upgrade that changes it, upgrade the remotes too. On Android the panel says when a later release is out and links its package: opening it hands it to Android's own installer, which asks, checks the package's signature against the installed app's, and installs it over the app with the settings kept. The app installs nothing by itself.
 
 ### Signed releases
 
@@ -144,7 +144,7 @@ The remote's page has a **Connection** panel, so a remote that shows nothing can
 | The player's Manager, TCP 5582 | a connect with a three second limit | open, with the time it took; refused (the player is not listening there: serving is off, or the ports on its Remotes tab are others); timed out (dropped on the way: a firewall on the player, or a router between networks); unreachable (no route, or a name that does not resolve) |
 | The player's channel, TCP 5581 | the same | the same |
 | The player's own web, TCP 3000 | the same | the same; album art comes this way |
-| The player's frames, UDP to this remote's port | the player is asked, over the channel, to send three probe datagrams to this remote's frames port | OPEN: they arrived; BLOCKED: the player sent them and none arrived, so a firewall on this machine drops UDP in on that port (or a router between networks does); NOT TESTED: the player's Glass is older than 0.9.10 and could not send, or the channel is down |
+| The player's frames, UDP to this remote's port | the player is asked, over the channel, to send three probe datagrams to this remote's frames port | OPEN: they arrived; BLOCKED: the player sent them and none arrived, so a firewall on this machine drops UDP in on that port (or a router between networks does); NOT TESTED: the player could not send, or the channel is down |
 | The player's beacon, UDP 5579 | not tried | used only to find players on the network; a player added by name needs it not |
 | This page, TCP 5583 | not tried | reached from another device only where a firewall here allows it in |
 
@@ -225,7 +225,7 @@ When the player's ring goes quiet the daemon sends one frame of silence, which a
 
 ### Subscribe (UDP, remote to player, to the frames port)
 
-JSON, every five seconds: `{"glass":"subscribe","protocol":2,"id":"<stable id>","name":"<shown name>","release":"0.7.0"}`. Frames go to the datagram's source address until fifteen seconds pass without one; a subscribe of another protocol is dropped. A datagram from any other address than the player's is ignored by the remote.
+JSON, every five seconds: `{"glass":"subscribe","protocol":2,"id":"<stable id>","name":"<shown name>","release":"0.11.27"}`. Frames go to the datagram's source address until fifteen seconds pass without one; a subscribe of another protocol is dropped. A datagram from any other address than the player's is ignored by the remote.
 
 ### Beacon (UDP broadcast to the beacon port, from the player)
 
@@ -234,7 +234,7 @@ JSON, every five seconds and when the configuration changes, to the network broa
 ```json
 {"glass":"player","protocol":2,"name":"living-room","host":"living-room.local",
  "frames_port":5580,"channel_port":5581,"manager_port":5582,"player_port":3000,
- "release":"0.7.0","config":"9746a5ec","theme":"1280x720_custom_3","meter":"random"}
+ "release":"0.11.27","config":"9746a5ec","theme":"1280x720_custom_3","meter":"random"}
 ```
 
 A remote talks to the address the beacon came from. A beacon with another protocol is not a player of this build.
@@ -244,10 +244,10 @@ A remote talks to the address the beacon came from. A beacon with another protoc
 The [[Contracts]] page's channel, line for line, on the channel port; that page lists every line. The ones a remote adds or leans on are these. Up, once after connecting, from a remote:
 
 ```json
-{"kind":"hello","remote":{"id":"kitchen-pi","name":"Kitchen","page":"http://192.168.1.31:5583/","release":"0.7.3","screen":[1280,720]}}
+{"kind":"hello","remote":{"id":"hall-pi","name":"Hall","page":"http://192.168.1.31:5583/","release":"0.11.27","screen":[1280,720]}}
 ```
 
-`page` is the remote's settings page, left out when it serves none. A bundle adds `"face":"glass-evo 0.1.18"`, the face it was built with; the standalone remote leaves it out.
+`page` is the remote's settings page, left out when it serves none. A bundle adds `"face":"glass-evo 0.11.27"`, the face it was built with; the standalone remote leaves it out.
 
 Down, when the configuration changes:
 

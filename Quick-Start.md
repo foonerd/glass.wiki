@@ -77,6 +77,7 @@ Open the plugin's settings and press "Open the manager here". The [[Manager]] is
 - **Appearance** turns the artist fanart slideshow on for themes that have a place for it, and sets the fonts the text is drawn in, fonts of your own uploaded there among them.
 - **Backups** keeps named snapshots of your settings, and moves them between players.
 - **Screen** says what the display draws on and whose the screen is, sets rotation, pointer and touch on a screen Glass draws on itself, and, where glass-evo is installed, hands the screen to the Glass interface and back, sets how it looks, and says what the Face tab and Anymote show. The [[Screen]] page has it.
+- **Video** shows the picture of a video file the player plays, in the box the theme gives it, with the decoder the player uses and the sound's delay it measures.
 - **System** upgrades Glass to the latest release with one press and offers test releases when asked, gets, updates and removes glass-evo, the Glass interface, sets a performance profile for the player, whether a theme's controls act when tapped, whether computers on the network may edit the themes, and what Glass writes to the journal.
 - **Remotes** serves the meters to other screens on the network.
 - **Status** shows what plays, what is measured, the display's state, and the rest of the player at a glance: theme folders, fonts, the network share, Car Dash, the controls, the performance profile.

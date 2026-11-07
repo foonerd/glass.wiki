@@ -31,7 +31,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 
 ```json
 {
-  "version": "0.7.40",
+  "version": "0.11.27",
   "arch": "arm",
   "binary": true,
   "running": true,
@@ -52,7 +52,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "interactive": "theme",
   "face": { "pages": 1, "frames": true, "hops": 1234 },
   "sheet": { "player": { "volumio": "4.204", "hardware": "pi", "board": "Raspberry Pi 5 Model B Rev 1.1", "backendUptimeS": 5400, "build": { "commit": "a19ee43", "built": "<ISO time>" } }, "addresses": [{ "name": "eth0", "address": "192.168.1.20" }], "screen": { "size": "1280x720", "mouse": false, "since": "<ISO time>" }, "audio": { "tapInChain": true, "output": "...", "service": "mpd", "trackType": "flac", "samplerate": "44.1 kHz", "bitdepth": "16 bit" }, "housekeeping": { "newestBackup": { "name": "before-0.7.43", "at": "<ISO time>" }, "problems": [] } },
-  "upgrade": { "last": { "from": "0.7.42", "to": "0.7.43", "at": "<ISO time>", "phase": "done" }, "previous": { "version": "0.7.42", "at": "<ISO time>", "bytes": 69804357 } },
+  "upgrade": { "last": { "from": "0.11.26", "to": "0.11.27", "at": "<ISO time>", "phase": "done" }, "previous": { "version": "0.11.26", "at": "<ISO time>", "bytes": 69804357 } },
   "themeSize": "1280x720",
   "measured": true,
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
