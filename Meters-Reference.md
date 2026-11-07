@@ -184,7 +184,7 @@ A `background` box lies behind the needles or bars and the texts, and over album
 
 ## The movie
 
-A theme offers a box for the picture of a video file the player plays (its sound through the player as any file's; the picture decoded beside it and held to the sound by the player's own clock); the listener turns the picture on in the Manager's Appearance tab, Display section, or on the settings page, and the Light and Minimal performance profiles hold it off. A meter without the box shows no picture.
+A theme offers a box for the picture of a video file the player plays (its sound through the player as any file's; the picture decoded beside it and held to the sound by the player's own clock); the listener turns the picture on in the Manager's Video tab, or on the settings page, and the Light and Minimal performance profiles hold it off. A meter without the box shows no picture.
 
 ```ini
 video.pos = 400,120

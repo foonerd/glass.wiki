@@ -43,9 +43,9 @@ Find a problem has a symptom for it, **The movie's picture does not show**, and 
 
 | Finding | What to do |
 | --- | --- |
-| The picture is off | The Manager's Appearance tab, Display section, **Show the picture of a video file**; the settings page has the same switch. |
+| The picture is off | The Manager's Video tab, **Show the picture of a video file**; the settings page has the same switch. |
 | Held off by the performance profile | Light and Minimal hold it off, since their boards cannot decode a movie beside the meters; Standard or Full on the System tab lets it through. |
-| No decoder on the player | The image carries no `ffmpeg`, and the player's own decoder has not been fetched: the Appearance tab, Display section, **Fetch the decoder**. |
+| No decoder on the player | The image carries no `ffmpeg`, and the player's own decoder has not been fetched: the Video tab, **Fetch the decoder**. |
 | The picture shows through the image's own ffmpeg | A note, not a fault: the player's own decoder, evovpeg, is built for the player and verified; fetch it on the Display section and the display takes it. |
 | The meter on show gives the picture no box | A theme shows the picture only where its meter names `video.pos` and `video.dimension` ([[Meters-Reference]]); choose such a theme or add the keys to this one. |
 | The player plays and the display says nothing of a picture | The file carries no video stream (the sound of a music file), or the display has not opened it yet. |
@@ -91,7 +91,7 @@ The Status tab's Player line says "measured" or "not measured". Not measured mea
 
 The needles' response is the Meter section's: Smooth needle for inertia, Meter sensitivity for quiet material.
 
-The meters move a beat behind the sound on a TV over HDMI, or on any screen whose own processing runs behind the sound: **Meters ahead of the sound** in the Manager's Appearance tab under Display, 0 to 200 milliseconds. The tap publishes each measurement that much before its audio is heard, so the needles and the sound meet at the eye; the Status tab's Screen row says the lead in force, and remote displays follow it. A measurement itself is never late: the tap times each hop to the moment its audio leaves the player.
+The meters move a beat behind the sound on a TV over HDMI, or on any screen whose own processing runs behind the sound: **Meters ahead of the sound** in the Manager's Screen tab, under **The screen and the sound**, 0 to 200 milliseconds. The tap publishes each measurement that much before its audio is heard, so the needles and the sound meet at the eye; the Status tab's Screen row says the lead in force, and remote displays follow it. A measurement itself is never late: the tap times each hop to the moment its audio leaves the player.
 
 ## One meter reloads at every interval
 
