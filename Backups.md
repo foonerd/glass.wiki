@@ -1,6 +1,6 @@
 # Backups
 
-The Backups tab of the [[Manager]] keeps named snapshots of the settings: every setting of the settings page and of the Manager, and the two configuration files the display reads. A backup moves as a zip from one player to another.
+The Backups tab of the [[Manager]] keeps named snapshots of the settings: every setting of the settings page and of the Manager, the two configuration files the display reads, and the forecast's place. A backup moves as a zip from one player to another.
 
 Backups live in the player's internal storage and stay through every upgrade. They stay through an uninstall of the plugin too: a backup is what a player is put back from after one. Download a backup to keep it off the player as well.
 
@@ -13,6 +13,7 @@ Backups live in the player's internal storage and stay through every upgrade. Th
 | `config.json` | The plugin's settings: the settings page and the Manager's own. |
 | `peppymeter_config.txt` | The display's meter configuration: the theme on show, the meter selection, rotation, scrolling, animation and gain; each text style's font; the interactive controls; where the picture is placed and whether it is fitted; the frame rate governor; and, for a screen that is Glass's own, its rotation, the pointer, the touch mapping with its calibration, the face size and the look chosen on the Screen tab. |
 | `spectrum_config.txt` | The spectrum configuration. |
+| `weather.json` | The forecast's place and unit, when a place has been chosen. A backup made before this file rode along says nothing of the place, and restoring one leaves the place as it stands. |
 | `manifest.json` | The backup's name, when it was made, and by which version. |
 
 What the Manager keeps as files is not part of a backup: the themes, fonts uploaded to the player, face themes of your own, glass-evo itself. Themes live in their own trees and stay through an uninstall when "Do not delete themes" is on.
