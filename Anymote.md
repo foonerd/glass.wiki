@@ -59,6 +59,8 @@ When the player plays a video file and the picture is on (the [[Manager]]'s Vide
 
 What the browser plays by itself is what the page can show: MP4 and WebM files with H.264, VP8, VP9 or AV1 in every browser, HEVC where the device has the block (Safari, and Chrome on such a device); an MKV or AVI file plays in no browser, and the page says so in the corner while the player's own screen shows it. Off, the player serves no file.
 
+A tap in the film's box brings it to the whole stage, the picture kept in proportion with a blurred copy of it behind, the theme and the face hidden under it; the next tap brings the box back. While the film shows, a tap in its box is the film's and not the face's controls'. The player's own screen and the native remotes answer the same tap the same way, each on its own.
+
 ## Play here
 
 An extra, off unless the player's [[Manager]] turns it on (System tab, **Play here**): a **Play here** tile in the face's More sheet, beside Mute, plays what the player plays on the device that shows the page, a quarter to half a second behind the room. The tile starts the sound and opens a page over the theme laid out for a hand at arm's length: the device's own volume as a thick slider with a large knob and its number across the left, and one large Stop card at the right (Play while the sound stands); the page leaves by itself eight seconds after the last touch, the sound playing on, and the tile on the sheet wears the accent and says "Playing here" until Stop. The sound is the player's own stream as it is, at its full level before the player's volume control. A **Play here** button at the top of the page, beside Full screen, with a slider of its own, does the same for a look whose bar leaves the screen; the Manager's Face tab has both.
