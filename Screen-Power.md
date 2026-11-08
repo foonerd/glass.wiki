@@ -16,7 +16,7 @@ The backlight comes first where there is one, the power state second, black last
 
 Off holds through playback. Music starting does not wake a panel that was switched off by hand; only the Manager, the endpoint or a touch does. A look of glass-evo that goes black after its idle minutes switches the panel off the same way, and its own waking, music or a touch, switches it back on; a panel switched off by hand stays off until a hand or the endpoint says otherwise.
 
-The state survives a restart of the display: the plugin holds what was asked and tells a display that starts anew. A reboot of the player starts with the panel on.
+The state survives a restart of the display: the plugin holds what was asked and tells a display that starts anew. A reboot of the player starts with the panel on, and with the dim on and the player standing still it dims to the brightness when idle after the same delay as after a stop.
 
 The player's own screen alone is switched. A remote display, the Face tab and Anymote are never touched.
 

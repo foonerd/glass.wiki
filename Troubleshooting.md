@@ -391,7 +391,7 @@ sudo systemctl restart volumio
 
 ## Starting over
 
-Restore a backup from the Backups tab, or remove the plugin and install it again. The themes and the backups are under `/data/INTERNAL/glass/`. The settings backups stay through an uninstall always; the themes stay when "Do not delete themes" is on and are removed when it is off.
+Restore a backup from the Backups tab, or remove the plugin and install it again. The themes and the backups are under `/data/INTERNAL/glass/`. The settings backups stay through an uninstall always. With "Do not delete themes" on, the themes stay too, the meter and spectrum themes, the face themes and the uploaded fonts; everything else of Glass's Internal Storage goes either way, glass-evo and the decoder (fetched again at a press), the catalogue's cache, the previews, the kept zips and the Manager's own state. With the switch off the themes go as well. A reinstall takes its settings from the newest backup, so a player comes back as it was; to start truly afresh, remove the backups from the Backups tab before the uninstall.
 
 ## Reporting a problem
 
