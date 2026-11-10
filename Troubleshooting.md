@@ -45,7 +45,7 @@ Find a problem has a symptom for it, **The movie's picture does not show**, and 
 | --- | --- |
 | The picture is off | The Manager's Video tab, **Show the picture of a video file**; the settings page has the same switch. |
 | Held off by the performance profile | Light and Minimal hold it off, since their boards cannot decode a movie beside the meters; Standard or Full on the System tab lets it through. |
-| No decoder on the player | The image carries no `ffmpeg`, and the player's own decoder has not been fetched: the Video tab, **Fetch the decoder**. |
+| No decoder on the player | The image carries no `ffmpeg`, and the player's own decoder has not landed yet: the player fetches it by itself when the picture is wanted and tries again an hour after a failure; the Video tab's **Fetch the decoder** fetches it now, and the Status tab's Movie row says what stands. A player without a way to GitHub cannot fetch it and shows the picture through the image's own ffmpeg where the image has one. |
 | The picture shows through the image's own ffmpeg | A note, not a fault: the player's own decoder, evovpeg, is built for the player and verified; fetch it on the Display section and the display takes it. |
 | The meter on show gives the picture no box | A theme shows the picture only where its meter names `video.pos` and `video.dimension` ([[Meters-Reference]]); choose such a theme or add the keys to this one. |
 | The picture fills the whole screen and the theme is gone | A tap in the movie's box brought the picture to the whole screen, the theme and the face hidden under it by design; the Status tab's Movie row says so and Find a problem notes it. A tap on the screen brings the box, the theme and the controls back. |
