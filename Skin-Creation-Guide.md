@@ -65,14 +65,16 @@ From the back to the front:
 1. The screen picture and the meter background.
 2. Reels, each with its lens, then the record, then album art, then the record's lens and the art's lens.
 3. Artwork with `zorder = background`: folder layers, then fanart.
-4. The needles or bars, then the spectrum.
-5. Texts and times.
-6. The tonearm.
-7. Indicators and buttons, then the format's type area.
-8. Artwork with `zorder = overlay`: folder layers, then fanart.
-9. The foreground picture.
+4. The movie's box with `video.zorder = background`: the film, or its idle picture while no film plays.
+5. The needles or bars, then the spectrum.
+6. Texts and times.
+7. The tonearm.
+8. Indicators and buttons, then the format's type area.
+9. Artwork with `zorder = overlay`: folder layers, then fanart.
+10. The foreground picture.
+11. The movie's box with `video.zorder = overlay`: the film, or its idle picture; and the film at the whole screen after a tap, over everything.
 
-Design the pictures with this in mind: a needle passes under the foreground, album art sits on the record, the arm sits on the art, background artwork lies over the record and the art, and texts lie under the arm.
+Design the pictures with this in mind: a needle passes under the foreground, album art sits on the record, the arm sits on the art, background artwork lies over the record and the art, and texts lie under the arm. A film with `video.zorder = background` lies over the background artwork and under the meters, the texts and the foreground, so a bezel or a glass drawn in the foreground frames it; with `overlay` the film covers whatever the theme drew in its box.
 
 A lens (`vinyl.lens.filename`, `albumart.lens.filename`, `reel.<side>.lens.filename`) is a picture with alpha laid on a turning picture and under everything that comes after it: grooves over the label, a glass glint, a cassette window. It stands still while the picture turns under it, or turns with it when `<element>.lens.turning = True`. A texture that must lie over the art but under the arm goes in a lens, not in the foreground, which is the top of everything.
 

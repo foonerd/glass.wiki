@@ -61,12 +61,14 @@ From the back to the front:
 1. The screen picture and the meter background.
 2. Reels, then the record, then album art.
 3. Artwork with `zorder = background`: folder layers, then fanart.
-4. The needles or bars, then the spectrum.
-5. Texts and times.
-6. The tonearm.
-7. Indicators and buttons, then the format's type area.
-8. Artwork with `zorder = overlay`: folder layers, then fanart.
-9. The foreground picture.
+4. The movie's box with `video.zorder = background`: the film, or its idle picture while no film plays.
+5. The needles or bars, then the spectrum.
+6. Texts and times.
+7. The tonearm.
+8. Indicators and buttons, then the format's type area.
+9. Artwork with `zorder = overlay`: folder layers, then fanart.
+10. The foreground picture.
+11. The movie's box with `video.zorder = overlay`: the film, or its idle picture; and the film at the whole screen after a tap, over everything.
 
 Glass repaints only the boxes whose content changed, so a large still background costs nothing per frame; what moves is what is paid for.
 
