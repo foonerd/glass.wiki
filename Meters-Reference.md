@@ -795,7 +795,7 @@ button.nextmeter.action = meter.next
 | `toggle` (also `playpause`, `play.pause`) | Play or pause. |
 | `play`, `pause`, `stop` | As named. |
 | `next`, `previous` (also `prev`) | The next or the previous track. |
-| `meter.next`, `meter.previous` (also `meter.prev`) | The next or the previous meter of the theme's rotation; in a random rotation another meter. Pressed on the player's screen, the Manager's Face tab and every remote that follows the player move with it; pressed in the Face tab, the player's screen moves too and the other views with it. |
+| `meter.next`, `meter.previous` (also `meter.prev`) | A step by hand to the meter after or before the one on show, round at either end: in the list's order where a list of meters is set, in the order of the theme's `meters.txt` where all meters play at random (the rotation goes on from there at its next change) and where one meter is set. With one meter set, the meter stepped to becomes that one, saved, and nothing starts again for it. Pressed on the player's screen, in the Manager's Face tab, on Anymote or on a remote that shows the player's meter, every one of them moves with it; a remote that keeps a meter of its own steps for itself alone. The More sheet's arrows of glass-evo step by the same rule. |
 | `mute` | Mute or unmute. |
 | `random` (also `shuffle`) | Random on or off. |
 | `repeat` | Off, all, single, round again. |
