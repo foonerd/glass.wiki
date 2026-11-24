@@ -157,7 +157,7 @@ A job:
 | `tailor` | `queued`, `cutting`, `unpacking`, then `done` or `failed`; `folders` names the copy and its twin. The previews are drawn after `done`. |
 | `package` | `queued`, `packaging`, then `done` or `failed`; `progress` counts the meters shown of the theme's count, `settle` is the seconds a meter, and `file` the zip's path on the player when done. |
 
-`error` on a failed job is `{ "error": "<code>", "message": "..." }`: `checksum`, `size`, `bad-theme`, `units-differ`, `network`, and the like. A download reports `network` only after it has been made again three times; each new attempt is a line in the player's log. Installs, uploads and upgrades run one at a time; a job waits in `queued` for its turn.
+`error` on a failed job is `{ "error": "<code>", "message": "..." }`: `checksum`, `size`, `bad-theme`, `units-differ`, `network`, and the like. A download is carried on from where it stood when its connection breaks, and reports `network` only after three tries in a row that brought next to nothing; each carrying on is a line in the player's log, and so is a download that carried on from what an earlier try had left. Installs, uploads and upgrades run one at a time; a job waits in `queued` for its turn.
 
 ## Artwork
 
