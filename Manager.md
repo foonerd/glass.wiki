@@ -40,6 +40,7 @@ Each theme's card offers:
 - **Details**: its meters with their previews, the meter rotation (all meters at random, a list, or one, moving on a timer or with the title), and **Render previews again**.
 - **Tailor**: a copy of the theme cut to another screen size and installed beside it, the size of the theme on show offered first, with a switch to stretch to the screen's shape instead of keeping the theme's. The [[Tailor]] page has what the cutter does, with pictures.
 - **Package**: the theme's zip for the collection, with a preview of its meters tiled in one picture (the first nine where it has more), handed to the browser when the job is done and kept behind a Download link in the job's row.
+- **Even out the bars**: there where the sections of the theme's spectrum name different numbers of bars, which the card says ("64 to 256 bars"). Each section shows its own number; this sets every section to the theme's biggest, as a theme written before a section followed its own number looked. The [[Spectrum]] page has the rule.
 - **Remove theme**: the last theme stays, and removing the one on show moves the display to another first.
 
 Tailor and Package run as jobs the tab follows, the package counting the meters shown with the seconds to go, and the theme's card says which job runs on it.
