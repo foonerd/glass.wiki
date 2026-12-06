@@ -90,7 +90,7 @@ The install copies PeppyMeter Screensaver's themes and the four bundled ones int
 
 ## The meters show but do not move
 
-The Status tab's Player line says "measured" or "not measured". Not measured means the source plays below the audio tap, so it is heard but not seen. This happens when a source's own player was started before the tap joined the sound path, or picked its device while the player's ALSA file was half written at boot.
+The Status tab's Player line says "measured", or why what plays is not measured, and Find a problem names the same. **The source plays below the tap**: it is heard but not seen. This happens when a source's own player was started before the tap joined the sound path, or picked its device while the player's ALSA file was half written at boot; the table says what to do by source. **The sound passes the tap, the measuring has stopped**: the tap hands the sound on and its measuring stands still, which is a fault in Glass. Stop and play again to bring the meters back, and make a report from Find a problem. **A format the tap does not measure**: the stream reaches the tap in a format it passes on untouched and does not read; Find a problem says which.
 
 | Source | What to do |
 | --- | --- |

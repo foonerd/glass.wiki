@@ -55,6 +55,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "upgrade": { "last": { "from": "0.11.26", "to": "0.11.27", "at": "<ISO time>", "phase": "done" }, "previous": { "version": "0.11.26", "at": "<ISO time>", "bytes": 69804357 } },
   "themeSize": "1280x720",
   "measured": true,
+  "measuring": { "state": "measured", "format": null },
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
   "catalog": { "fetchedAt": "...", "updated": "...", "count": 179, "installed": 1 },
@@ -73,7 +74,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `running` | Whether the display is up (its run flag stands). |
 | `showing` | The meter the player's own display shows at the moment, as it last reported it, or `null`. |
 | `display`, `headless` | The X display chosen, and whether the player has no screen of its own. |
-| `measured` | While the player reports play: whether a live ring exists, so what plays passes the tap. |
+| `measured` | While the player reports play: whether a measurement ring is written, so what plays is measured. |
+| `measuring` | While the player reports play, what the rings say of the sound, `null` otherwise. `state` is `measured`; `stopped`, the sound passes a tap (its audio ring is written) whose own measurement ring stands still; `format`, it passes a tap that has no measurement ring, as for a format the tap passes on and does not measure; or `below`, no ring is written and the sound reaches the card below the tap. `format` is the stream's format where an audio ring says it. |
 | `rings` | Every ring under `/dev/shm`, with its stream and how long ago it was written; `live` within three seconds. |
 | `remotes` | Whether remotes are served, the ports, how many receive frames, how many are connected, any problem the daemon or the channel reported. |
 | `fonts` | Each text style's face as `/api/fonts` reports it, without the lists, and how many fonts were uploaded. |
