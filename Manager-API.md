@@ -285,6 +285,14 @@ A job:
 | `POST /api/movie/decoder/upload` | The decoder's release archive as the request body (`application/gzip`, at most 64 MB): the file `GET /api/movie/decoder` names in `file`, and no other. It is held to the signature it carries inside with no network, then put in place as a fetch puts it; answers with the decoder's facts. 403 `switch-off` while install from a file is off, 409 `busy` while a fetch runs, 413 for a larger body, and 400 with `wanted` (the file's name) and why for a file that is not the one: `decoder-not-archive` (no gzipped tar), `decoder-not-decoder` (another product's archive), `decoder-signature` (not the release as published), `decoder-other-arch`, `decoder-other-version`. Nothing is touched by a refusal. |
 | `DELETE /api/movie/decoder` | Removes the player's own decoder; the image's ffmpeg serves again where the image has one. 409 `busy` while a fetch runs. |
 
+## The player
+
+| Route | What it does |
+| --- | --- |
+| `POST /api/system/restart-backend` | Starts Volumio's own service again, the player's interface and this Manager with it. 202 with `{ "ok": true, "restarting": true }`. |
+| `POST /api/system/reboot` | Reboots the player through the backend's own call, a second and a half after the answer. 202 with `{ "ok": true, "rebooting": true }`; 500 `no-reboot` where the backend offers no such call. |
+| `POST /api/system/shutdown` | Shuts the player down through the backend's own call, a second and a half after the answer. 202 with `{ "ok": true, "shuttingDown": true }`; 500 `no-shutdown` where the backend offers no such call. The player starts again only at the player itself. |
+
 ## Logging
 
 | Route | What it does |
