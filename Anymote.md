@@ -71,6 +71,8 @@ The first tap also unlocks the browser's audio, which a phone allows only on a t
 
 The sound travels over the Manager's port only, the one the page already uses; nothing else is opened on the player. A small server on the player starts when the first listener asks and leaves half a minute after the last one. Off, the button is hidden and the player refuses the sound. A remote display ([[Remotes]]) plays the sound too, through its own audio output, from its page or from the face's tile.
 
+The sound follows the player. When the player is switched off, restarts or loses its power, Play here stays on and its button stays in place: the page waits for the player as it does for the picture, and takes up the sound again by itself within seconds of the player's return. Only the player's own switch going off ends it. The player, for its part, lets go of a listener whose device went without a word (a phone out of the network's reach, a laptop asleep) within about half a minute, so none of the eight places is held by a listener that is gone, and the small server leaves when nobody listens. A page that finds the eight places taken says so and stays on: it asks again by itself, a second later, then two, then every four seconds, and plays within seconds of a place coming free.
+
 ## On a phone
 
 The page speaks to the player over plain HTTP, and browsers allow a page to keep the screen awake only over HTTPS; the phone's own screen timeout therefore still applies. Set it longer in the phone's display settings while Anymote is the display. Anymote costs the phone what the theme costs: the frame rate on the settings page and the theme's size decide; a large turntable theme at 60 frames a second is the most a phone will be asked, a bar meter at 30 the least.
