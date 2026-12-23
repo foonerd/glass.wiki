@@ -252,10 +252,10 @@ A remote talks to the address the beacon came from. A beacon with another protoc
 The [[Contracts]] page's channel, line for line, on the channel port; that page lists every line. The ones a remote adds or leans on are these. Up, once after connecting, from a remote:
 
 ```json
-{"kind":"hello","remote":{"id":"hall-pi","name":"Hall","page":"http://192.168.1.31:5583/","release":"0.11.27","screen":[1280,720]}}
+{"kind":"hello","remote":{"id":"hall-pi","name":"Hall","page":"http://192.168.1.31:5583/","release":"0.11.27","screen":[1280,720]},"clock":1798002446}
 ```
 
-`page` is the remote's settings page, left out when it serves none. A bundle adds `"face":"glass-evo 0.11.27"`, the face it was built with; the standalone remote leaves it out.
+`page` is the remote's settings page, left out when it serves none. Beside `remote` the line carries `"clock"`, the remote's own clock in seconds since 1970 as the line is written: the player holds it against its own, and Find a problem names a remote whose clock is more than five minutes from the player's. A bundle adds `"face":"glass-evo 0.11.27"`, the face it was built with; the standalone remote leaves it out.
 
 Down, when the configuration changes:
 
@@ -294,6 +294,10 @@ The page's routes, on the remote's own port, answer JSON: `GET /api/state` (`con
 ## Artwork on a remote
 
 Album art comes from the player as it does on the player's own screen, and so does the artist fanart slideshow. Pictures a theme takes from the playing track's folder, folder layers and a record or reel picture from the album, are brought from the player's manager into the remote's cache home, under `track/`, once per track folder and off the frame loop, so they appear a moment after the track starts and a track change costs no frame. A bundle also brings the picture when nothing plays, where the player's look names one, to `backgrounds/` under its home beside the faces, and shows it behind the clock as the player's screen does; a change of picture on the player reaches the remote with the configuration.
+
+## The forecast on a remote
+
+The forecast a bundle shows is the player's reading: the player asks the weather service, and hands each reading to every display with the moment it ends, three hours after it was read. A remote lets go of the forecast at that moment by its own clock, also with the player switched off, so a forecast is never older on a remote than on the player. Its log says so once, "the last reading is over". The next reading from the player brings the forecast back. The remote's clock should be right for this: one that is ahead lets a forecast go that much early, one that is behind keeps it that much longer once the player is away. Find a problem on the player, under the remotes and under the forecast, names a remote whose clock differs from the player's by more than five minutes.
 
 ## The movie on a remote
 
