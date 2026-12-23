@@ -176,7 +176,7 @@ The bundle behind it is `GET /api/support` on the remote's port, JSON: the remot
 
 ## The manager's Remotes tab
 
-Turns the serving of remotes on, sets the three ports, and lists the remotes connected to the channel (name, address, what the remote is, the standalone at its Glass or the bundle by its face's name and version, its screen, since when, and a link to each one's settings page; a remote for which a later release of what it is has come out is marked, with how it is brought up to date: the Manager only says so, a remote upgrades itself) and those receiving frames (with the count sent), and whether the frames daemon runs.
+Turns the serving of remotes on, sets the three ports, and lists the remotes connected to the channel (name, address, what the remote is, the standalone at its Glass or the bundle by its face's name and version, its screen, since when, and a link to each one's settings page; a remote for which a later release of what it is has come out is marked, with how it is brought up to date: the Manager only says so, a remote upgrades itself) and those receiving frames (with the count sent), and whether the frames daemon runs. A remote that went without a word, its machine switched off at the wall or asleep, leaves the list within about a quarter of a minute.
 
 <p align="center"><img src="images/manager-remotes.png" width="720" alt="The Remotes tab"></p>
 
@@ -198,7 +198,9 @@ sequenceDiagram
     Note over R: draws. A config line with another version starts the session again, a showing line switches the meter
 ```
 
-A remote that runs outlives its player's absence: while the channel is down it goes on drawing at its rate, its page says "waiting for the player", and it tries for the channel again two seconds after each try ended, beside its drawing, so a player that answers nothing holds nothing up. After a player's shutdown or restart it follows the player again within a few seconds of its return.
+A remote that runs outlives its player's absence: while the channel is down it goes on drawing at its rate, its page says "waiting for the player", and it tries for the channel again two seconds after each try ended, beside its drawing, so a player that answers nothing holds nothing up. It follows the player again within a few seconds of its return.
+
+The link itself checks that its other end is still there, at both ends. A machine whose power went, or that fell asleep or out of the network's reach, says no goodbye. So after five seconds of silence the link asks the other end for a sign of life, and when the asks stay unanswered the link is over: a remote says "waiting for the player" some ten seconds after its player's last word and tries for it from then on, and the player's Remotes tab lets go of a remote about a quarter of a minute after that remote's last word. The asking is TCP's own keepalive, done by the two systems with nothing said on the channel, so a remote and a player of different releases check each other, and one that is only busy is never taken for gone. One case takes longer: a line the player wrote to a remote that went in the same seconds is the system's to give up on, and that remote stays listed until it does.
 
 The configuration's version covers the theme, the meter configuration, whose the player's screen is and the look chosen for glass-evo, so a remote starts its session again when any of them changes: a bundle following the player's screen puts its face on, or takes it off, within a few seconds of the screen changing hands.
 
