@@ -198,6 +198,8 @@ sequenceDiagram
     Note over R: draws. A config line with another version starts the session again, a showing line switches the meter
 ```
 
+A remote that runs outlives its player's absence: while the channel is down it goes on drawing at its rate, its page says "waiting for the player", and it tries for the channel again two seconds after each try ended, beside its drawing, so a player that answers nothing holds nothing up. After a player's shutdown or restart it follows the player again within a few seconds of its return.
+
 The configuration's version covers the theme, the meter configuration, whose the player's screen is and the look chosen for glass-evo, so a remote starts its session again when any of them changes: a bundle following the player's screen puts its face on, or takes it off, within a few seconds of the screen changing hands.
 
 ## The wire, protocol 2

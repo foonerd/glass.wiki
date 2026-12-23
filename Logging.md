@@ -85,7 +85,7 @@ While it runs, each meter it moves to (`glass: meter=...`), the governor's steps
 
 ## Where each frame's time goes
 
-With `GLASS_PROFILE` set in the display's environment, the display prints one line every sixty frames with the frames a second achieved, how many threads painted, what share of the screen was repainted in how many boxes, and the time spent polling, stepping, in the raster (its two parts, prep and paint) and showing, and a second line with the memory moving with the meter. The memory kept for the meter is printed once, at the start. To see it, run the display by hand as the player's user with the plugin's display stopped:
+With `GLASS_PROFILE` set in the display's environment, the display prints one line every sixty frames with the frames a second achieved, how many threads painted, what share of the screen was repainted in how many boxes, and the time spent polling, stepping, in the raster (its two parts, prep and paint) and showing, then the longest of the sixty frames, which shows a loop that stood still for a moment where the averages hide it, and a second line with the memory moving with the meter. The memory kept for the meter is printed once, at the start. To see it, run the display by hand as the player's user with the plugin's display stopped:
 
 ```sh
 sudo -u volumio DISPLAY=:0 GLASS_PROFILE=1 /data/plugins/user_interface/glass/bin/arm/glass

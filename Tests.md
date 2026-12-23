@@ -16,7 +16,7 @@ The file is JSON with three keys, `skin`, `input` and `scene`. Name it after wha
 
 ## Profiling
 
-`GLASS_PROFILE=1 glass` prints a line every 60 frames with the frames a second achieved and the average time of one frame's parts in microseconds: the poll (the ring and the channel), the plot step, the raster with its two stages (prep, where what moves is advanced, type is set and the changed boxes are found, and paint, where those boxes are painted), and the show, the upload to the window. Compare runs on the same device, theme and frame rate. The [[Performance]] page has the figures.
+`GLASS_PROFILE=1 glass` prints a line every 60 frames with the frames a second achieved and the average time of one frame's parts in microseconds: the poll (the ring and the channel), the plot step, the raster with its two stages (prep, where what moves is advanced, type is set and the changed boxes are found, and paint, where those boxes are painted), and the show, the upload to the window; and last the longest of the sixty frames, from its start to its showing. Compare runs on the same device, theme and frame rate. The [[Performance]] page has the figures.
 
 ## Reviewing themes on a player
 
