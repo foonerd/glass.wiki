@@ -8,6 +8,8 @@ The tap publishes through files under `/dev/shm`, one per writing process and pe
 
 The tap is a filter PCM (`type evotap`) with a `slave`, placed in Volumio's chain through the plugin contribution API before `softvolume`, so what it sees is the stream at full level, whatever the player's volume. Glass's own snippet is `pcm.Glass` with the tag `ring "glass"`; Spotify and AirPlay name their own PCMs and are tapped the same way. Several tap instances may stand in one chain, each with its own tag, each at the cost of one copy of the frames per transfer and of memory for its stream's buffer on the way to the measuring (a megabyte for most streams, sixteen at the most); another plugin ships the same library under its own folder with its own snippet and tag.
 
+The plugins' contributions are not the head of the chain. Above them Volumio places the switch of its own outputs (`pcm.volumioMultiRoomServer`, `type volumioswitch`), which reads the name of its target from a file: the player's own output, which leads on to the contributions and so to the tap, or Volumio's stream for a browser, a Cast or Sonos speaker or a multiroom group, which does not. With Volumio's own Play here in a browser on, the switch names the stream, no tap in the chain is handed the sound and no ring is written. The [[Manager]] follows the path as Volumio wrote it, from `pcm.volumio` through each PCM's slave and through the switch's current target, and says where it leads ([[Manager-API]], `soundPath`).
+
 Keys in the PCM node beside `slave`:
 
 | Key | Meaning |

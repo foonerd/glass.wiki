@@ -56,6 +56,7 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
   "themeSize": "1280x720",
   "measured": true,
   "measuring": { "state": "measured", "format": null },
+  "soundPath": { "route": "tap", "switch": { "pcm": "volumioMultiRoomServer", "target": "volumioLocalPlayback" }, "steps": ["volumio", "volumioMultiRoomServer", "volumioLocalPlayback", "postMultiRoom", "Glass"] },
   "remotes": { "enabled": true, "serving": true, "ports": { "frames": 5580, "channel": 5581, "beacon": 5579, "manager": 5582 }, "receiving": 1, "connected": 1, "problem": null },
   "manager": { "port": 5582, "url": "http://volumio.local:5582/", "uptimeS": 780 },
   "catalog": { "fetchedAt": "...", "updated": "...", "count": 179, "installed": 1 },
@@ -75,7 +76,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"mode":"random","interval"
 | `showing` | The meter the player's own display shows at the moment, as it last reported it, or `null`. |
 | `display`, `headless` | The X display chosen, and whether the player has no screen of its own. |
 | `measured` | While the player reports play: whether a measurement ring is written, so what plays is measured. |
-| `measuring` | While the player reports play, what the rings say of the sound, `null` otherwise. `state` is `measured`; `stopped`, the sound passes a tap (its audio ring is written) whose own measurement ring stands still; `format`, it passes a tap that has no measurement ring, as for a format the tap passes on and does not measure; or `below`, no ring is written and the sound reaches the card below the tap. `format` is the stream's format where an audio ring says it. |
+| `measuring` | While the player reports play, what the rings say of the sound, `null` otherwise. `state` is `measured`; `stopped`, the sound passes a tap (its audio ring is written) whose own measurement ring stands still; `format`, it passes a tap that has no measurement ring, as for a format the tap passes on and does not measure; `elsewhere`, no ring is written and the switch of Volumio's own outputs leads past the tap, with `to` the switch's target; or `below`, no ring is written and the sound reaches the card below the tap. `format` is the stream's format where an audio ring says it. A live ring always decides: sound that reaches a tap is measured whatever the switch says. |
+| `soundPath` | The player's sound path as Volumio wrote it in `/etc/asound.conf`, followed from `pcm.volumio` through each PCM's slave and through the current target of a switch (`type volumioswitch`, its target read from the switch's `target_file`): `route` is `tap` where the path reaches `pcm.Glass`, `away` where a switch on it names a target that does not lead there (one of Volumio's own outputs is on), `unknown` where the path could not be followed, and nothing is claimed then; `switch` is `{ pcm, target }` for the first switch on the path or `null`; `steps` are the PCM names passed, in order. Read at every ask, playing or not. |
 | `rings` | Every ring under `/dev/shm`, with its stream and how long ago it was written; `live` within three seconds. |
 | `remotes` | Whether remotes are served, the ports, how many receive frames, how many are connected, any problem the daemon or the channel reported. |
 | `fonts` | Each text style's face as `/api/fonts` reports it, without the lists, and how many fonts were uploaded. |
