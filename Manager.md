@@ -268,7 +268,7 @@ It asks nothing and takes the suggested answers: the latest stable Glass in plac
 
 Themes land in the trees the display reads, `base.folder` of the meter and spectrum configurations, `/data/INTERNAL/glass/templates` and `templates_spectrum` by default. Folders and files unpacked by the Manager belong to the player's user.
 
-An uninstall of the plugin removes `/data/INTERNAL/glass` unless "Do not delete themes" is on, all but the settings backups in `backups/`, which stay through an uninstall always.
+An uninstall of the plugin removes what is under `/data/INTERNAL/glass`, all but the settings backups in `backups/`, which stay through an uninstall always. With "Do not delete themes" on it removes only what Glass made and can make again (glass-evo, the decoder, the catalogue's cache, the previews, the kept downloads and the Manager's own state): the themes, the face themes, the fonts and your own files stay.
 
 ## The API
 

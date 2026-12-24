@@ -27,8 +27,8 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | Blurred album art behind the theme | off | Where the theme does not cover the screen, the album art blurred and dimmed instead of the dark colour, as Volumio's own page shows it behind its controls. Nothing the theme paints changes: a theme's own screen picture and everything over it stay as they are, so a theme that fills the screen looks the same either way. Without a cover the colour stays: Volumio's own stand-in picture, which it answers where a track has no cover, counts as none. The Manager's Screen tab sets it too. The Status tab says which of the two shows behind a theme that leaves the screen bare, and Find a problem names the switch when such a theme shows the dark colour. |
 | Show the picture of a video file | off | When the player plays a video file from a NAS, a USB drive or the internal storage, its picture is shown where the theme gives it a box (the theme's `video.*` keys, [[Meters-Reference]]), in step with the sound: the sound's own delay on the player is measured from the film's own loudness against what the tap hears, and the meters' lead applies to the picture too. The Light and Minimal performance profiles hold it off. The same switch is on the Manager's Video tab. |
 | Scale | 100 | The theme at a share of its own size, 10 to 100 percent, never larger: a theme on a screen bigger than it is can sit smaller still, with the backdrop around it. Below 100, Fit to screen is off. |
-| Place | center | Where a theme that does not fill the screen sits when the position is centred: the centre, an edge or a corner. The Manager's Appearance tab has the same, with a margin that insets a fitted theme on every edge and keeps a placed theme off the edges. |
-| Meter Position | centered | Where the theme goes, fitted or not: centred (then placed as Place says), or its top left at Position X and Y, a fitted theme pushed to the top or a corner as much as anywhere else. |
+| Place | centred | Where a theme that does not fill the screen sits when the position is centred: the centre, an edge or a corner. The Manager's Appearance tab has the same, with a margin that insets a fitted theme on every edge and keeps a placed theme off the edges. |
+| Meter Position | centred | Where the theme goes, fitted or not: centred (then placed as Place says), or its top left at Position X and Y, a fitted theme pushed to the top or a corner as much as anywhere else. |
 | Position X, Position Y | 0, 0 | The window's top left when the position is manual: X from -3840 to 3840, Y from -2160 to 2160 on this page (the Manager's Appearance tab takes twice that). Either may be negative, to start a theme left of the screen's corner or above it. |
 | Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
 | Interactive controls | As the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. Remote displays and the browser face ([[Anymote]]) follow this setting. The [[Meters-Reference]] has the theme keys. |
@@ -44,7 +44,7 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | Active meter folder | the theme on show | The home theme: the one shown when no edition tag rule matches. The Manager's Themes tab sets it too, with previews. The plugin ships with its bundled `800x480` theme on show. |
 | Edition tag themes | empty | Rules that pick a theme from a bracketed tag in the album or folder name, so a vinyl rip opens a turntable theme and a tape rip a cassette, or from the source the music plays from where the name carries no tag, so a web radio stream opens a radio theme; 800 characters at most. See below. |
 | Do not switch themes by edition tag | off | For reviewing a theme: on, the edition tag rules are kept and not applied, so the theme on show stays whatever plays; the Status tab's theme row says "the edition tag rules are held" and Find a problem notes it. Off, the rules apply again at once. |
-| Do not delete themes | off | On: an uninstall leaves `/data/INTERNAL/glass` as it is, with the themes, the settings backups, the uploaded fonts and everything else Glass keeps there. Off: the uninstall removes that folder. An install or an upgrade never overwrites a theme that is there, either way. |
+| Do not delete themes | off | On: an uninstall keeps the themes, the face themes, the uploaded fonts and your own pictures under `/data/INTERNAL/glass`, and removes only what Glass made and can make again: glass-evo, the decoder, the catalogue's cache, the previews, the kept downloads and the Manager's own state. Off: an uninstall removes them too. The settings backups stay either way, and an install or an upgrade never overwrites a theme that is there. |
 
 ### Edition tag themes
 
@@ -139,12 +139,12 @@ Scrolling direction and the ticker are the theme's; the [[Meters-Reference]] has
 | Start/Stop Animation | on | Fade the meters in when they appear and out when they leave. |
 | Transition effect | Fade | Fade, or none. |
 | Transition duration | 0.5 s | 0.1 to 5 seconds. |
-| Transition color | Black | The colour faded through, black or white. |
+| Transition colour | Black | The colour faded through, black or white. |
 | Transition opacity | 100 percent | How solid the fade is, 0 to 100. |
 
 The same fade plays between meters when the theme rotates them.
 
-## Playback Behavior
+## Playback Behaviour
 
 | Setting | Default | Meaning |
 | --- | --- | --- |

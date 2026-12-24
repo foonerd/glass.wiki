@@ -262,7 +262,7 @@ tonearm.lift.duration = 1.2
 | `tonearm.angle.end` | On the last groove, at the end. Default 25. |
 | `tonearm.drop.duration`, `tonearm.lift.duration` | The two moves, in seconds. Defaults 1.5 and 1.0. |
 
-`tonearm.filename`, `tonearm.pivot.screen` and `tonearm.pivot.image` are all three required; without one of them no arm is drawn. Angles: 0 points right, negative angles turn clockwise, -90 points down. The Playback Behavior section of the [[Settings]] page decides whether the arm follows one track or the whole queue.
+`tonearm.filename`, `tonearm.pivot.screen` and `tonearm.pivot.image` are all three required; without one of them no arm is drawn. Angles: 0 points right, negative angles turn clockwise, -90 points down. The Playback Behaviour section of the [[Settings]] page decides whether the arm follows one track or the whole queue.
 
 ## Cassette reels
 
@@ -288,7 +288,7 @@ spool.adaptive = true
 | `reel.left.lens.dimension`, `reel.right.lens.dimension` | The lens is stretched to this. Absent, the picture's own size. |
 | `reel.left.lens.turning`, `reel.right.lens.turning` | `True` turns the lens with its reel. Absent or `False`, the lens stands still and the reel turns under it. |
 
-With adaptive spools the reels turn as real ones do: the tape runs over the head at one speed, so a full reel turns slowly and an empty one fast. In `ccw` the left reel starts full and slow and ends empty and fast, the right one the other way round; in `cw` the roles are swapped. Progress is the track's, or the queue's when the Playback Behavior section says so.
+With adaptive spools the reels turn as real ones do: the tape runs over the head at one speed, so a full reel turns slowly and an empty one fast. In `ccw` the left reel starts full and slow and ends empty and fast, the right one the other way round; in `cw` the roles are swapped. Progress is the track's, or the queue's when the Playback Behaviour section says so.
 
 Reels are drawn in a section that has neither a complete tonearm nor a `vinyl.center`. In a section with a tonearm and no `vinyl.filename`, the left reel, or the right one when there is no left, is the record under the arm: it turns about its `center` at `albumart.rotation.speed`, or at `reel.rotation.speed` when that is absent.
 
@@ -496,7 +496,7 @@ time.total.fontsize = 30
 | `time.<field>.font` | A font file for the digital style: an absolute path, a file in the theme folder (`fonts/font.ttf`), or a file under the display's `font.path`. Absent, the digital font. A text style (`light`, `regular`, `bold`) draws in that style's font and ignores this key. The Face tab and Anymote draw it. A font with no outline for the colon draws the time without one: the glyph is the font's own. |
 | `time.<field>.fontsize` | The size in the digital style; absent, `font.size.digi`. A text style takes `font.size.<style>` and ignores this key. |
 
-A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. The countdown turns red in a track's last ten seconds. With "Time display during persist" set to the countdown, in the Playback Behavior section of the [[Settings]] page, the remaining time field counts down in orange to when the display leaves, while playback is paused or stopped. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`.
+A track with a length counts down from it, from the whole seconds the player reports. A stream with no length clears the countdown; the previous track's time does not linger. The countdown turns red in a track's last ten seconds. With "Time display during persist" set to the countdown, in the Playback Behaviour section of the [[Settings]] page, the remaining time field counts down in orange to when the display leaves, while playback is paused or stopped. Older themes that set only positions and colours draw all three in the digital font at `font.size.digi`.
 
 ## Fonts
 
