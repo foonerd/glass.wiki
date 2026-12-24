@@ -27,11 +27,11 @@ While PeppyMeter Screensaver is still enabled on the player, the page opens with
 | Blurred album art behind the theme | off | Where the theme does not cover the screen, the album art blurred and dimmed instead of the dark colour, as Volumio's own page shows it behind its controls. Nothing the theme paints changes: a theme's own screen picture and everything over it stay as they are, so a theme that fills the screen looks the same either way. Without a cover the colour stays: Volumio's own stand-in picture, which it answers where a track has no cover, counts as none. The Manager's Screen tab sets it too. The Status tab says which of the two shows behind a theme that leaves the screen bare, and Find a problem names the switch when such a theme shows the dark colour. |
 | Show the picture of a video file | off | When the player plays a video file from a NAS, a USB drive or the internal storage, its picture is shown where the theme gives it a box (the theme's `video.*` keys, [[Meters-Reference]]), in step with the sound: the sound's own delay on the player is measured from the film's own loudness against what the tap hears, and the meters' lead applies to the picture too. The Light and Minimal performance profiles hold it off. The same switch is on the Manager's Video tab. |
 | Scale | 100 | The theme at a share of its own size, 10 to 100 percent, never larger: a theme on a screen bigger than it is can sit smaller still, with the backdrop around it. Below 100, Fit to screen is off. |
-| Place | centred | Where a theme that does not fill the screen sits when the position is centred: the centre, an edge or a corner. The Manager's Appearance tab has the same, with a margin that insets a fitted theme on every edge and keeps a placed theme off the edges. |
-| Meter position | centered | Where the theme goes, fitted or not: centred (then placed as Place says), or its top left at Position X and Y, a fitted theme pushed to the top or a corner as much as anywhere else. |
+| Place | center | Where a theme that does not fill the screen sits when the position is centred: the centre, an edge or a corner. The Manager's Appearance tab has the same, with a margin that insets a fitted theme on every edge and keeps a placed theme off the edges. |
+| Meter Position | centered | Where the theme goes, fitted or not: centred (then placed as Place says), or its top left at Position X and Y, a fitted theme pushed to the top or a corner as much as anywhere else. |
 | Position X, Position Y | 0, 0 | The window's top left when the position is manual: X from -3840 to 3840, Y from -2160 to 2160 on this page (the Manager's Appearance tab takes twice that). Either may be negative, to start a theme left of the screen's corner or above it. |
 | Mouse support | on | On a touch screen, a touch dismisses the meters. Off for an HDMI screen without touch, so no pointer shows. |
-| Interactive controls | as the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. Remote displays and the browser face ([[Anymote]]) follow this setting. The [[Meters-Reference]] has the theme keys. |
+| Interactive controls | As the theme says | Whether a theme's play, mute, shuffle and repeat indicators, its volume and progress bars and its buttons act when tapped: as the theme says (the meters that ask for it), on for every theme that draws them, or off for a pure screensaver. A tap outside a control still does what the touch settings say. Remote displays and the browser face ([[Anymote]]) follow this setting. The [[Meters-Reference]] has the theme keys. |
 | Displayport | Display=0 | Which X display the window opens on: `Display=0` is the player's own screen, `Display=1` a second one; a change holds from the display's next start. "No screen of its own: remote displays only" opens no window at all: the tap measures as ever and the player serves remote displays, for a player in a rack. |
 | Format / type display | Icon | How a theme's type area shows the format or service: an icon, a text label, or both. A theme may fix its own with `playinfo.type.mode`. |
 
@@ -98,10 +98,10 @@ A match puts that theme on show for the album, as choosing it in the Manager wou
 | --- | --- | --- |
 | VU-Meter | Random | Which meter of the theme shows: one by name, `Random` for all of them in turn, or `List` for the ones named below. The Manager's Themes tab sets the same with previews. |
 | VU-Meters for list | empty | The meters for `List`, separated by commas; the available names are listed under the field. |
-| Random mode | On title change | Whether the next meter comes with the next title or after the interval. Shown while the meter is Random or List. |
-| Random interval | 60 s | Seconds between meters, 15 to 1000. |
-| Smooth needle | 2 | The needles' inertia, 2 (quick) to 15 (lazy): how many measurements are averaged. |
-| Meter sensitivity | 0 dB | -12 to 12 dB. Adds to or takes from the needles' deflection without touching the sound: positive for quiet or ReplayGain-normalised material, negative for hot masters. |
+| Random Mode | On Title Change | Whether the next meter comes with the next title or after the interval ("Interval"). Shown while the meter is Random or List. |
+| Random Interval | 60 s | Seconds between meters, 15 to 1000. |
+| Smooth Needle | 2 | The needles' inertia, 2 (quick) to 15 (lazy): how many measurements are averaged. |
+| Meter sensitivity (dB) | 0 | -12 to 12 dB. Adds to or takes from the needles' deflection without touching the sound: positive for quiet or ReplayGain-normalised material, negative for hot masters. |
 
 ## Frame rate
 
@@ -128,7 +128,7 @@ The Manager's System tab sets the frame rate, the rotation quality and the trans
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | Scrolling mode | Custom | Where the scrolling speed comes from: the theme's `meters.txt` (40 when it says nothing), the default of 40, or the three values below. |
-| Artist, Title, Album scrolling speed | 10, 8, 8 | Pixels a second, 5 to 200, with Custom mode. |
+| Artist scrolling speed, Title scrolling speed, Album scrolling speed | 10, 8, 8 | Pixels a second, 5 to 200, with Custom mode. |
 
 Scrolling direction and the ticker are the theme's; the [[Meters-Reference]] has them.
 
@@ -148,9 +148,9 @@ The same fade plays between meters when the theme rotates them.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Keep display active after pause/stop | 30 s | How long the meters stay after playback pauses or stops, so a track change (which the player reports as stop then play) does not blink the screen, and a short pause does not restart the display. Disabled, 5 s, 15 s, 30 s, 1, 2 or 5 minutes. |
-| Time display during persist | Freeze | While paused: keep the track's time as it was, or count down to when the display leaves. |
-| Queue progress mode | Single track | Whether reels and the tonearm follow the track or the whole queue. A stream, or an empty queue, follows the track. |
+| Keep display active after pause/stop | 30 seconds | How long the meters stay after playback pauses or stops, so a track change (which the player reports as stop then play) does not blink the screen, and a short pause does not restart the display. "Disabled (stop immediately)", 5 seconds, 15 seconds, 30 seconds, 1 minute, 2 minutes or 5 minutes. |
+| Time display during persist | Freeze track time | While paused: "Freeze track time" keeps the track's time as it was, "Show persist countdown" counts down to when the display leaves. |
+| Queue progress mode | Single Track | Whether reels and the tonearm follow the track ("Single Track") or the whole queue ("Full Queue"). A stream, or an empty queue, follows the track. |
 
 ## Where the settings live
 

@@ -63,7 +63,7 @@ The keys, in the display's configuration: `screen.driver`, `screen.rotation`, `s
 
 ## Rotation with the display plugins
 
-Two plugins may turn a screen before Glass draws on it: the **Touch Display** plugin on a Pi (its angle, through the kiosk's X server) and **Display Configuration** on x86 (an output's orientation through the X server, a touch matrix and a resolution in `/etc/X11/xorg.conf.d`, the boot console too), and on a Pi the **Pi Screen Setup** plugin writes the panel's turn into the kernel command line (`video=…,rotate=`). Glass sits on whatever they set; it never fights a turn the system made. Every case:
+Two plugins may turn a screen before Glass draws on it: the **Touch Display** plugin on a Pi (its angle, through the kiosk's X server) and **Display Configuration** on x86 (an output's orientation through the X server, a touch matrix and a resolution in `/etc/X11/xorg.conf.d`, the boot console too), and on a Pi the **Pi Screen Setup** plugin writes the panel's turn into the kernel command line (a `rotate=` in its `video=` entry). Glass sits on whatever they set; it never fights a turn the system made. Every case:
 
 | The screen | Who turns it | What Glass does | What to set |
 | --- | --- | --- | --- |
@@ -145,9 +145,9 @@ The Forecast section has three more switches. **Skies in colour** (on unless the
 
 <p align="center"><img src="images/look-forecast-skies.png" width="720" alt="The Forecast section with Skies in colour, Skies move and Thunder flashes, and the likeness drawing the week's skies in colour"></p>
 
-The **picture when nothing plays** reaches the Face tab, [[Anymote]] and the [[Remotes|remote displays]], behind the clock as on the player's screen.
+The **picture when nothing plays** reaches the Face tab, [[Anymote]] and the [[remote displays|Remotes]], behind the clock as on the player's screen.
 
-The Backgrounds section has **When the player stops**: "The clock at once" (unless the look says) or "After the persist period", with which the screen glass-evo holds keeps the theme, with its countdown where the plugin's Keep Display Active After Pause/Stop says so, and shows the clock, the date, the forecast and the picture when that period ends. Kept with the look as every setting is.
+The Backgrounds section has **When the player stops**: "The clock at once" (unless the look says) or "After the persist period", with which the screen glass-evo holds keeps the theme, with its countdown where the plugin's "Keep display active after pause/stop" says so, and shows the clock, the date, the forecast and the picture when that period ends. Kept with the look as every setting is.
 
 <p align="center"><img src="images/look-idle-wait.png" width="720" alt="The Backgrounds section with When the player stops set to After the persist period"></p>
 

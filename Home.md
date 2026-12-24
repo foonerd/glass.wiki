@@ -1,6 +1,6 @@
 # Glass
 
-This wiki describes Glass 0.11.92 with glass-evo 0.11.92, the latest releases. What changed and when is in the [changelog](https://github.com/foonerd/glass/blob/main/CHANGELOG.md).
+This wiki describes Glass 0.12.0 with glass-evo 0.12.0, the latest releases. What changed and when is in the [changelog](https://github.com/foonerd/glass/blob/main/CHANGELOG.md).
 
 Glass shows VU meters, spectrum analysers, turntables and cassette decks on a Volumio player's screen, moving with the music. It is a Volumio plugin with a native display, written in Rust, that reads the theme format of PeppyMeter Screensaver and takes its place: the same themes, about half the processor time, a tenth of the memory, every source measured through an audio tap that never touches the sound, a manager page for themes, the catalog, artwork and fonts, backups and upgrades, a day and night schedule, touch controls on the themes that offer them, the meters live in any browser, and remote displays on other screens.
 
@@ -62,6 +62,7 @@ flowchart LR
 
 | Page | What it is for |
 | --- | --- |
+| [[Tap]] | The audio tap: where it stands in the chain, its two rings, `evotap-cat`, and getting the tap for another plugin. |
 | [[Stations]] | What each crate reads and writes. |
 | [[Contracts]] | The ring's layout, the theme keys as drawn, and the player boundary Glass consumes. |
 | [[Tests]] | Scene checks that need no display, and the review workflow. |

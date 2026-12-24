@@ -4,7 +4,7 @@ The Manager is a web application the plugin serves on its own port, 5582 unless 
 
 A tab can be named in the address, `http://<player>.local:5582/#catalog`; otherwise the page opens on the tab last looked at in this browser.
 
-Volumio's interface opens every `openUrl` button in a new tab; the "open here" button therefore uses the interface's `oauth` button type, the one it navigates in place, with the iframe page as its performer URL (the two query parameters it appends are ignored). Inside Volumio's page the Manager's inputs take the kiosk's on-screen keyboard through the `volumio-input-focus` and `volumio-keystroke` messages.
+Volumio's interface opens every `openUrl` button in a new tab; the "Open the manager here" button therefore uses the interface's `oauth` button type, the one it navigates in place, with the iframe page as its performer URL (the two query parameters it appends are ignored). Inside Volumio's page the Manager's inputs take the kiosk's on-screen keyboard through the `volumio-input-focus` and `volumio-keystroke` messages.
 
 The port and the address are set on the settings page (`managerPort`, `managerHost` in the plugin's configuration). A new port is taken at once and the buttons follow; a port something else holds is refused and the old one stays. The address is the name the buttons and the status page use: empty is the player's name with `.local`, or an IP address or host name where `.local` names do not resolve.
 

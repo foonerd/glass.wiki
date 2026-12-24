@@ -43,7 +43,7 @@ xychart-beta
 
 The bars are Glass, the line is the Python engine on the same meters. On power the two engines read 4.00 W against 4.49 W, a difference near the reading's noise; the processor share and the memory are the differences that matter, and on a Raspberry Pi 3 or a Zero 2 W they decide whether a theme runs at all.
 
-The chart was measured on Glass 0.4.24, the release that introduced painting by row bands. The releases after it took the same meters lower: the table below is two releases on, 0.4.26 against 0.4.27, which paints only the boxes that change, so its first column already stands below the chart's bars for the same meters. Measured on the same board at 30 frames a second:
+The chart was measured on Glass 0.4.24, which paints turning pictures by row bands. The table below was measured two releases later and sets 0.4.26 against 0.4.27, which paints only the boxes that change, so its first column already stands below the chart's bars for the same meters. Measured on the same board at 30 frames a second:
 
 | Meter | 0.4.26 | 0.4.27 | Painted per frame | Boxes | Raster, ms | Upload, ms |
 | --- | --- | --- | --- | --- | --- | --- |
